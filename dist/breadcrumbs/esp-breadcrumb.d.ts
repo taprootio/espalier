@@ -38,13 +38,14 @@ import { LitElement } from "lit";
  * @cssprop --esp-breadcrumb-hover-background - The background behind a hovered link.
  * Defaults to `var(--esp-color-link-hover-bg)`.
  * @cssprop --esp-breadcrumb-current-color - The text color of the current-page crumb, which
- * is not a link. Defaults to `--esp-breadcrumb-color` when that is set, then to
- * `var(--esp-color-headings)`, keeping the current page distinct from the links beside it.
+ * is not a link. Defaults to `var(--esp-breadcrumb-color, var(--esp-color-headings))`, keeping
+ * the current page distinct from the links beside it.
  * @cssprop --esp-breadcrumb-separator-color - The color of the separator icons. Defaults to
- * `oklch(from var(--esp-color-link) l c calc(h + 90))`, an accent that takes the link ink's
- * scheme-adapted lightness and chroma at a different hue, so the arrows are their own color
- * rather than the heading color. Set it on `esp-breadcrumbs` to recolor a whole trail, or on
- * one `esp-breadcrumb` to recolor a single arrow.
+ * `color-mix(in oklch, var(--esp-breadcrumb-color, var(--esp-color-link)) 70%, transparent)`.
+ * Set it on `esp-breadcrumbs` to recolor a whole trail or on one `esp-breadcrumb`
+ * to recolor a single icon.
+ * @cssprop --esp-breadcrumb-separator-size - Width and height of a separator icon.
+ * Defaults to `var(--esp-size-normal-to-medium)`. The settable range is 0.5rem to 2rem.
  * @docPageTitle Breadcrumb
  * @docUrl /components/breadcrumbs/breadcrumb
  * @menuGroup Navigation
@@ -59,17 +60,15 @@ export declare class EspalierBreadcrumb extends LitElement {
      **/
     url: string;
     /**
-     * Used to override the SVG separator displayed after the
-     * breadcrumb.
-     * @type {string}
+     * The effective SVG separator. Write SVG markup here to override the trail's choice.
+     * @default ""
      */
-    separator: string;
+    get separator(): string;
+    set separator(value: string);
     /**
      * Marks this crumb as the end of the trail. The parent
-     * `esp-breadcrumbs` sets it to pick the down-arrow separator and
-     * the current-crumb styling. It does not decide link versus label —
-     * a crumb that carries a `url` stays clickable wherever it sits, so
-     * a trail can end at its deepest folder.
+     * `esp-breadcrumbs` sets it alongside the end separator. A crumb
+     * with a `url` stays clickable wherever it sits.
      * @type {boolean}
      */
     isLastElement: boolean;

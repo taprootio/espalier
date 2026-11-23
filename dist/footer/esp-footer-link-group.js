@@ -42,7 +42,7 @@ var n=function(a,e,r,o){var s=arguments.length,l=s<3?e:o===null?o=Object.getOwnP
             var(--_esp-font-body-effective, var(--esp-font-body, var(--_esp-font-body-fallback)))
           )
         );
-        font-size: var(--esp-type-normal);
+        font-size: var(--esp-footer-heading-font-size, var(--esp-type-normal));
         font-weight: var(--esp-font-weight-headings);
         line-height: 1.25;
         overflow-wrap: anywhere;

@@ -1,3 +1,14 @@
+# 7.3.0
+
+Theme individual component details by color scheme and context, and see where semantic colors are painted.
+
+- Set supported `componentProperties` in a theme or a named context. The token manifest describes accepted values, defaults and contrast pairings. Theme fit reports show authored and resolved values, including contrast adjustments.
+- Look up `paints` on each semantic color in the token manifest to find the components, parts and states it reaches. Read `ROLE_DERIVED_SURFACE` and `ROLE_DERIVED_INK` from `@taprootio/espalier/shared/theme`.
+- Set the decorative quote bar and opening mark colors independently, and theme native document headings from h1 through h4.
+- Neutral badges use the local layer 2 background, semantic text and border by default. Status badges continue to use their intent colors.
+- Set footer link decoration for each role and adjust footer heading size. The default heading size is `normal`, including the aside heading.
+- Pick a breadcrumb separator and trail-end glyph independently. The default separator uses 70% of the crumb color mixed with transparency, and its size is themeable.
+
 # 7.2.0
 
 Measure the contrast of text, icons and focus indicators as Espalier actually paints them.

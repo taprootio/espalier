@@ -106,8 +106,8 @@ export declare function googleFontStylesheetUrl(family: string, weight?: string)
  * The caller owns only its stable key, so unrelated roots and picker instances
  * cannot replace or clean up one another's links.
  */
-export declare function syncRuntimeGoogleFontLink(options: RuntimeGoogleFontLinkOptions): HTMLLinkElement | null;
+export declare function syncRuntimeGoogleFontLink(options: RuntimeGoogleFontLinkOptions, doc?: Document): HTMLLinkElement | null;
 /** Remove one shared runtime font link by its exact owner key. */
-export declare function removeRuntimeGoogleFontLink(owner: string): void;
+export declare function removeRuntimeGoogleFontLink(owner: string, doc?: Document): void;
 /** Remove all shared runtime font links whose owner begins with `ownerPrefix`. */
-export declare function removeRuntimeGoogleFontLinks(ownerPrefix: string): void;
+export declare function removeRuntimeGoogleFontLinks(ownerPrefix: string, doc?: Document): void;

@@ -54,8 +54,28 @@
       "description": "Width and height of the avatar. Automatically set by the `size` attribute."
     },
     {
+      "name": "--esp-badge-background",
+      "description": "Background of a neutral badge. Defaults to `var(--esp-color-layer-2)`."
+    },
+    {
+      "name": "--esp-badge-border-color",
+      "description": "Border color of a neutral badge. Defaults to `var(--esp-color-border)`."
+    },
+    {
       "name": "--esp-badge-border-radius",
       "description": "Border radius of the badge shell. Defaults to `999px`."
+    },
+    {
+      "name": "--esp-badge-color",
+      "description": "Text color of a neutral badge. Defaults to `var(--esp-color-text)`. The theme fits it against the neutral badge background at APCA Lc 75 when either property is set in the theme."
+    },
+    {
+      "name": "--esp-blockquote-bar-color",
+      "description": "Color of the quote's inline-start border. Defaults to `var(--esp-color-border)`."
+    },
+    {
+      "name": "--esp-blockquote-glyph-color",
+      "description": "Ink of the opening quote mark. Defaults to `var(--esp-blockquote-bar-color, var(--esp-color-border))`."
     },
     {
       "name": "--esp-box-background",
@@ -83,7 +103,7 @@
     },
     {
       "name": "--esp-breadcrumb-current-color",
-      "description": "The text color of the current-page crumb, which is not a link. Defaults to `--esp-breadcrumb-color` when that is set, then to `var(--esp-color-headings)`, keeping the current page distinct from the links beside it."
+      "description": "The text color of the current-page crumb, which is not a link. Defaults to `var(--esp-breadcrumb-color, var(--esp-color-headings))`, keeping the current page distinct from the links beside it."
     },
     {
       "name": "--esp-breadcrumb-hover-background",
@@ -95,7 +115,11 @@
     },
     {
       "name": "--esp-breadcrumb-separator-color",
-      "description": "The color of the separator icons. Defaults to `oklch(from var(--esp-color-link) l c calc(h + 90))`, an accent that takes the link ink's scheme-adapted lightness and chroma at a different hue, so the arrows are their own color rather than the heading color. Set it on `esp-breadcrumbs` to recolor a whole trail, or on one `esp-breadcrumb` to recolor a single arrow."
+      "description": "The color of the separator icons. Defaults to `color-mix(in oklch, var(--esp-breadcrumb-color, var(--esp-color-link)) 70%, transparent)`. Set it on `esp-breadcrumbs` to recolor a whole trail or on one `esp-breadcrumb` to recolor a single icon."
+    },
+    {
+      "name": "--esp-breadcrumb-separator-size",
+      "description": "Width and height of a separator icon. Defaults to `var(--esp-size-normal-to-medium)`. The settable range is 0.5rem to 2rem."
     },
     {
       "name": "--esp-button-group-divider",
@@ -714,12 +738,24 @@
       "description": "Heading and configured-brand color. Defaults to `var(--esp-color-headings)`."
     },
     {
+      "name": "--esp-footer-heading-font-size",
+      "description": "Font size derived from the authored heading step. Defaults to `var(--esp-type-normal)`."
+    },
+    {
+      "name": "--esp-footer-heading-size",
+      "description": "Size step for link-group headings and slotted `h2` headings: `small`, `normal`, `medium`, `big`, or `large`. Defaults to `normal`."
+    },
+    {
       "name": "--esp-footer-light-brand-logo-aspect-ratio",
       "description": "Pending or failed natural logo ratio in the light scheme; validated hint, then the generic ratio, then 3 / 1. Loaded intrinsic dimensions win."
     },
     {
       "name": "--esp-footer-link-color",
       "description": "Link color. Defaults to `var(--esp-color-link)`."
+    },
+    {
+      "name": "--esp-footer-link-decoration",
+      "description": "Resting decoration of bare footer links and the configured brand link: `none` or `underline`. Bare links default to `underline` and the brand defaults to `none`. All supported links underline on hover."
     },
     {
       "name": "--esp-footer-link-group-gap",
@@ -732,6 +768,14 @@
     {
       "name": "--esp-footer-link-hover-color",
       "description": "Hovered link color. Defaults to `var(--esp-color-link-hover)`."
+    },
+    {
+      "name": "--esp-footer-link-underline-offset",
+      "description": "Underline offset of supported links, from `0em` to `0.5em`. Defaults to `0.18em` for group links and brand hover, and `auto` elsewhere."
+    },
+    {
+      "name": "--esp-footer-link-underline-thickness",
+      "description": "Underline thickness of supported links, from `0em` to `0.2em` or `auto`. Defaults to `auto`."
     },
     {
       "name": "--esp-footer-padding-block",
@@ -1052,6 +1096,22 @@
     {
       "name": "--esp-header-z-index",
       "description": "The z-index of the header host. Defaults to `20`."
+    },
+    {
+      "name": "--esp-heading-1-color",
+      "description": "Color of native light-DOM h1 headings. Defaults to `var(--esp-color-headings)`."
+    },
+    {
+      "name": "--esp-heading-2-color",
+      "description": "Color of native light-DOM h2 headings. Defaults to `var(--esp-color-headings)`."
+    },
+    {
+      "name": "--esp-heading-3-color",
+      "description": "Color of native light-DOM h3 headings. Defaults to `var(--esp-color-headings)`."
+    },
+    {
+      "name": "--esp-heading-4-color",
+      "description": "Color of native light-DOM h4 headings. Defaults to `var(--esp-color-headings)`."
     },
     {
       "name": "--esp-image-banner-block-size",

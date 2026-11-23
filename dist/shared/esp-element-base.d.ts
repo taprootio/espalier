@@ -1,5 +1,6 @@
 import { LitElement, type PropertyValues } from "lit";
 import { type SeedColorRoot } from "./bus-events.js";
+import { type EspalierRoot } from "../root/esp-root.js";
 import { type EspalierIntentVariant } from "./intent-values.js";
 /**
  * Shared base class for Espalier elements.
@@ -69,6 +70,8 @@ export declare class EspalierElementBase extends LitElement implements SeedColor
     connectedCallback(): void;
     disconnectedCallback(): void;
     protected firstUpdated(_changedProperties: PropertyValues): void;
+    /** Called when this host gains, loses or changes its nearest root. */
+    protected governingRootChanged(_root: EspalierRoot | null): void;
     constructor();
     /**
      * Traverse up the DOM tree to find the closest element that

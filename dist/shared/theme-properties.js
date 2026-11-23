@@ -1,1 +1,1 @@
-import{computeThemeProperties as t}from"../root/helpers/compute-theme-properties.js";function p(e,r,o={}){return t(e,r,void 0,o)}export{p as computeThemeProperties};
+import{computeThemeProperties as t}from"../root/helpers/compute-theme-properties.js";import{getComponentPropertyAnalysis as p}from"./component-property-normalizer.js";function s(e,o,r={}){const n=e.componentProperties===void 0?void 0:{surface:p(e).root};return t(e,o,void 0,r,n)}export{s as computeThemeProperties};

@@ -17,7 +17,7 @@
  * The module is side-effect free: importing it registers no custom element and
  * touches no DOM.
  */
-import type { EspalierTheme } from "./theme.js";
+import type { EspalierTheme } from "./theme-core.js";
 /** The two color schemes a theme resolves for. */
 export type ThemeScheme = "light" | "dark";
 /** Optional instance-level scale preview settings; no DOM measurement is performed. */
@@ -35,6 +35,8 @@ export interface ThemePropertyOptions {
  * data colors, the lightness ramp, APCA-enforced semantic colors, data
  * companions, the type and space scales, font families and weights, and the
  * optional background-image and vellum properties a theme declares.
+ * Valid component properties are computed for the supplied surface. Pass
+ * a theme returned by `resolveContextTheme` to compute a named context.
  *
  * Pass a **resolved** theme — one merged over `DEFAULT_LIGHT_THEME` or
  * `DEFAULT_DARK_THEME` with `mergeTheme` from `./shared/theme`. An unparseable

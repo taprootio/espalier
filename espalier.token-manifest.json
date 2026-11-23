@@ -80,10 +80,55 @@
       "description": "Width and height of the avatar. Automatically set by the `size` attribute."
     },
     {
+      "name": "--esp-badge-background",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Background of a neutral badge. Defaults to `var(--esp-color-layer-2)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-layer-2)"
+    },
+    {
+      "name": "--esp-badge-border-color",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Border color of a neutral badge. Defaults to `var(--esp-color-border)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-border)"
+    },
+    {
       "name": "--esp-badge-border-radius",
       "category": "component",
       "component": "esp-badge",
       "description": "Border radius of the badge shell. Defaults to `999px`."
+    },
+    {
+      "name": "--esp-badge-color",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Text color of a neutral badge. Defaults to `var(--esp-color-text)`. The theme fits it against the neutral badge background at APCA Lc 75 when either property is set in the theme.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-text)",
+      "pairsWith": "--esp-badge-background",
+      "targetLc": 75
+    },
+    {
+      "name": "--esp-blockquote-bar-color",
+      "category": "shared-hook",
+      "description": "Color of the quote's inline-start border. Defaults to `var(--esp-color-border)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-border)"
+    },
+    {
+      "name": "--esp-blockquote-glyph-color",
+      "category": "shared-hook",
+      "description": "Ink of the opening quote mark. Defaults to `var(--esp-blockquote-bar-color, var(--esp-color-border))`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-blockquote-bar-color, var(--esp-color-border))"
     },
     {
       "name": "--esp-box-background",
@@ -117,31 +162,64 @@
       "name": "--esp-breadcrumb-color",
       "category": "component",
       "component": "esp-breadcrumb",
-      "description": "The text color of the breadcrumb link. Defaults to `var(--esp-color-link)`, so a trail reads as navigation in the same ink as the links in the surrounding content."
+      "description": "The text color of the breadcrumb link. Defaults to `var(--esp-color-link)`, so a trail reads as navigation in the same ink as the links in the surrounding content.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link)",
+      "pairsWith": "--esp-color-background",
+      "targetLc": 75
     },
     {
       "name": "--esp-breadcrumb-current-color",
       "category": "component",
       "component": "esp-breadcrumb",
-      "description": "The text color of the current-page crumb, which is not a link. Defaults to `--esp-breadcrumb-color` when that is set, then to `var(--esp-color-headings)`, keeping the current page distinct from the links beside it."
+      "description": "The text color of the current-page crumb, which is not a link. Defaults to `var(--esp-breadcrumb-color, var(--esp-color-headings))`, keeping the current page distinct from the links beside it.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-breadcrumb-color, var(--esp-color-headings))",
+      "pairsWith": "--esp-color-background",
+      "targetLc": 60
     },
     {
       "name": "--esp-breadcrumb-hover-background",
       "category": "component",
       "component": "esp-breadcrumb",
-      "description": "The background behind a hovered link. Defaults to `var(--esp-color-link-hover-bg)`."
+      "description": "The background behind a hovered link. Defaults to `var(--esp-color-link-hover-bg)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link-hover-bg)"
     },
     {
       "name": "--esp-breadcrumb-hover-color",
       "category": "component",
       "component": "esp-breadcrumb",
-      "description": "The text color on hover. Defaults to `var(--esp-color-link-hover)`."
+      "description": "The text color on hover. Defaults to `var(--esp-color-link-hover)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link-hover)",
+      "pairsWith": "--esp-breadcrumb-hover-background",
+      "targetLc": 75
     },
     {
       "name": "--esp-breadcrumb-separator-color",
       "category": "component",
       "component": "esp-breadcrumb",
-      "description": "The color of the separator icons. Defaults to `oklch(from var(--esp-color-link) l c calc(h + 90))`, an accent that takes the link ink's scheme-adapted lightness and chroma at a different hue, so the arrows are their own color rather than the heading color. Set it on `esp-breadcrumbs` to recolor a whole trail, or on one `esp-breadcrumb` to recolor a single arrow."
+      "description": "The color of the separator icons. Defaults to `color-mix(in oklch, var(--esp-breadcrumb-color, var(--esp-color-link)) 70%, transparent)`. Set it on `esp-breadcrumbs` to recolor a whole trail or on one `esp-breadcrumb` to recolor a single icon.",
+      "settable": true,
+      "syntax": "color",
+      "default": "color-mix(in oklch, var(--esp-breadcrumb-color, var(--esp-color-link)) 70%, transparent)"
+    },
+    {
+      "name": "--esp-breadcrumb-separator-size",
+      "category": "component",
+      "component": "esp-breadcrumb",
+      "description": "Width and height of a separator icon. Defaults to `var(--esp-size-normal-to-medium)`. The settable range is 0.5rem to 2rem.",
+      "settable": true,
+      "syntax": "length",
+      "default": "var(--esp-size-normal-to-medium)",
+      "unit": "rem",
+      "min": 0.5,
+      "max": 2
     },
     {
       "name": "--esp-button-group-divider",
@@ -187,12 +265,144 @@
     {
       "name": "--esp-color-action-background",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-action-background",
+          "component": "esp-button",
+          "part": "esp-field",
+          "state": "default",
+          "label": "esp field background",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-action-background",
+          "component": "esp-button",
+          "part": "esp-field",
+          "state": "hover or focus-within",
+          "label": "button hover or focus background",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-action-background",
+          "component": "esp-button",
+          "part": "esp-field",
+          "state": "disabled hover or focus-within",
+          "label": "disabled button hover or focus background",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-action-background",
+          "component": "esp-date-picker",
+          "part": "day and jump cells",
+          "state": "selected",
+          "label": "selected day or jump cell background",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-action-background",
+          "component": "esp-focus-picker",
+          "part": "marker",
+          "state": "default",
+          "label": "marker background",
+          "folder": "focus-picker"
+        },
+        {
+          "token": "--esp-color-action-background",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "dragging",
+          "label": "drag preview border",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-action-background",
+          "component": "esp-progress",
+          "part": "fill",
+          "state": "default",
+          "label": "fill background",
+          "folder": "progress"
+        },
+        {
+          "token": "--esp-color-action-background",
+          "component": "esp-progress",
+          "part": "circle-fill",
+          "state": "default",
+          "label": "circle fill stroke",
+          "folder": "progress"
+        },
+        {
+          "token": "--esp-color-action-background",
+          "component": "esp-slider",
+          "part": "track-fill",
+          "state": "default",
+          "label": "track fill background",
+          "folder": "slider"
+        },
+        {
+          "token": "--esp-color-action-background",
+          "component": "esp-switch",
+          "part": "track",
+          "state": "checked",
+          "label": "track checked background",
+          "folder": "switch"
+        },
+        {
+          "token": "--esp-color-action-background",
+          "component": "esp-switch",
+          "part": "text-control",
+          "state": "default",
+          "label": "text control background",
+          "folder": "switch"
+        }
+      ]
     },
     {
       "name": "--esp-color-action-text",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-action-text",
+          "component": "esp-button",
+          "part": "esp-field",
+          "state": "default",
+          "label": "esp field ink",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-action-text",
+          "component": "esp-date-picker",
+          "part": "day and jump cells",
+          "state": "selected",
+          "label": "selected day or jump cell ink",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-action-text",
+          "component": "esp-date-picker",
+          "part": "focused",
+          "state": "focus-within",
+          "label": "focused focus within outline color",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-action-text",
+          "component": "esp-date-picker",
+          "part": "today",
+          "state": "selected",
+          "label": "today selected box shadow",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-action-text",
+          "component": "esp-switch",
+          "part": "text-option",
+          "state": "active",
+          "label": "text option active ink",
+          "folder": "switch"
+        }
+      ]
     },
     {
       "name": "--esp-color-analogous-left",
@@ -207,12 +417,1024 @@
     {
       "name": "--esp-color-background",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-background",
+          "component": "esp-avatar",
+          "part": "presence",
+          "state": "default",
+          "label": "presence border",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-button",
+          "part": "incognito",
+          "state": "hover",
+          "label": "incognito hover background",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-button",
+          "part": "incognito",
+          "state": "focus-within",
+          "label": "incognito focus within background",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-flyout",
+          "part": "panel",
+          "state": "default",
+          "label": "panel background",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-image",
+          "part": "banner-band",
+          "state": "default",
+          "label": "static banner band background",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-image",
+          "part": "banner-band",
+          "state": "light",
+          "label": "static banner light band background",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-image",
+          "part": "banner-band",
+          "state": "dark",
+          "label": "static banner dark band background",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-image",
+          "part": "frame",
+          "state": "dark",
+          "label": "frame dark scrim ink",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-image",
+          "part": "frame",
+          "state": "dark",
+          "label": "frame dark texture ink",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-image",
+          "part": "frame",
+          "state": "light",
+          "label": "frame light scrim ink",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-image",
+          "part": "frame",
+          "state": "light",
+          "label": "frame light texture ink",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-image",
+          "part": "frame",
+          "state": "matching-scheme",
+          "label": "banner matching scheme scrim ink",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-image",
+          "part": "frame",
+          "state": "matching-scheme",
+          "label": "banner matching scheme texture ink",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-button",
+          "part": "wrapper",
+          "state": "focus",
+          "label": "preview action focus box shadow",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-image-preview",
+          "part": "button",
+          "state": "focus-visible",
+          "label": "button focus visible box shadow",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-page",
+          "part": "esp-page",
+          "state": "default",
+          "label": "esp page background",
+          "folder": "page"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-page",
+          "part": "esp-page-preview",
+          "state": "default",
+          "label": "esp page preview background",
+          "folder": "page"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-page",
+          "part": "esp-page-footer",
+          "state": "default",
+          "label": "esp page footer background",
+          "folder": "page"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-section",
+          "part": "esp-section",
+          "state": "default",
+          "label": "esp section background",
+          "folder": "section"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-root",
+          "part": "blockquote",
+          "state": "default",
+          "label": "quote background",
+          "folder": "shared"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-video",
+          "part": "play-icon",
+          "state": "default",
+          "label": "play icon background",
+          "folder": "video"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-video",
+          "part": "message",
+          "state": "default",
+          "label": "message background",
+          "folder": "video"
+        }
+      ]
     },
     {
       "name": "--esp-color-border",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-border",
+          "component": "esp-action-menu-item",
+          "part": "icon",
+          "state": "default",
+          "label": "icon border left",
+          "folder": "action-menu"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-action-menu",
+          "part": "menu",
+          "state": "default",
+          "label": "menu border",
+          "folder": "action-menu"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-action-menu",
+          "part": "host",
+          "state": "default",
+          "label": "host border top",
+          "folder": "action-menu"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-avatar",
+          "part": "host",
+          "state": "default",
+          "label": "host presence color",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-avatar",
+          "part": "visual",
+          "state": "default",
+          "label": "visual border",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-avatar",
+          "part": "presence",
+          "state": "default",
+          "label": "presence box shadow",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-avatar",
+          "part": "offline",
+          "state": "default",
+          "label": "offline presence color",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-badge",
+          "part": "badge",
+          "state": "neutral",
+          "label": "badge neutral border color",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-button-group",
+          "part": "button-group",
+          "state": "default",
+          "label": "button group border",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-button-group",
+          "part": "host",
+          "state": "default",
+          "label": "host border left",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-button",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field border",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-button",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field border-color",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-button",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field border-color",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-color-picker",
+          "part": "preview",
+          "state": "default",
+          "label": "preview border",
+          "folder": "color-picker"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-color-picker",
+          "part": "input",
+          "state": "default",
+          "label": "input border",
+          "folder": "color-picker"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-date-picker",
+          "part": "picker-popover",
+          "state": "default",
+          "label": "picker popover border",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-date-picker",
+          "part": "today",
+          "state": "default",
+          "label": "today box shadow",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-date-picker",
+          "part": "time-picker",
+          "state": "default",
+          "label": "time picker border top",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-date-picker",
+          "part": "popover-actions",
+          "state": "default",
+          "label": "popover actions border top",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field border",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field border-color",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field border-color",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-details-group",
+          "part": "details-group",
+          "state": "default",
+          "label": "details group border",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-details",
+          "part": "details",
+          "state": "default",
+          "label": "details border",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-details",
+          "part": "content",
+          "state": "default",
+          "label": "content border top",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-details",
+          "part": "details",
+          "state": "default",
+          "label": "details border bottom",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-flyout",
+          "part": "panel",
+          "state": "default",
+          "label": "panel border inline start",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-flyout",
+          "part": "anchor-terminus",
+          "state": "default",
+          "label": "anchor terminus background",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-flyout",
+          "part": "anchored",
+          "state": "default",
+          "label": "anchored background",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-flyout",
+          "part": "anchored",
+          "state": "default",
+          "label": "anchored border block start",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-focus-picker",
+          "part": "stage",
+          "state": "default",
+          "label": "stage border",
+          "folder": "focus-picker"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-footer",
+          "part": "footer",
+          "state": "default",
+          "label": "footer border block start",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-grid",
+          "part": "host",
+          "state": "default",
+          "label": "host border",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-grid",
+          "part": "header-controls",
+          "state": "default",
+          "label": "header controls border bottom",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-grid",
+          "part": "footer-controls",
+          "state": "default",
+          "label": "footer controls border top",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-grid",
+          "part": "esp-grid",
+          "state": "default",
+          "label": "esp grid border bottom",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-grid",
+          "part": "grid-header-row",
+          "state": "default",
+          "label": "grid header row border bottom",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-header-button",
+          "part": "button",
+          "state": "default",
+          "label": "button border left",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-header",
+          "part": "header",
+          "state": "default",
+          "label": "header border value",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-header",
+          "part": "header",
+          "state": "default",
+          "label": "header extended border value",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-help-provider",
+          "part": "th",
+          "state": "default",
+          "label": "th border",
+          "folder": "help"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-image",
+          "part": "host",
+          "state": "default",
+          "label": "host border",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-image-picker",
+          "part": "preview",
+          "state": "default",
+          "label": "preview border",
+          "folder": "image-picker"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-image-preview",
+          "part": "div",
+          "state": "default",
+          "label": "div border",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field border",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field border-color",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field border-color",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "neutral",
+          "label": "neutral border",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "neutral",
+          "label": "neutral background",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field border",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field border-color",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field border-color",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-lightbox",
+          "part": "comment-bar",
+          "state": "default",
+          "label": "comment bar border top",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-menu-group",
+          "part": "group-header",
+          "state": "default",
+          "label": "group header border right",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-menu-group",
+          "part": "group-header",
+          "state": "default",
+          "label": "group header border bottom",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-menu-group",
+          "part": "group-icon",
+          "state": "default",
+          "label": "group icon border left",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-menu-group",
+          "part": "group-items",
+          "state": "open",
+          "label": "group items open border bottom",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-menu-group",
+          "part": "group-items",
+          "state": "default",
+          "label": "group items border",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-menu-item",
+          "part": "host",
+          "state": "default",
+          "label": "host border right",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-menu-item",
+          "part": "host",
+          "state": "default",
+          "label": "host border bottom",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-menu-item",
+          "part": "icon-area",
+          "state": "default",
+          "label": "icon area border left",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-menu",
+          "part": "vertical",
+          "state": "default",
+          "label": "vertical border bottom",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-page",
+          "part": "esp-page-preview",
+          "state": "default",
+          "label": "esp page preview border inline start",
+          "folder": "page"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-pick-some",
+          "part": "selected-item",
+          "state": "default",
+          "label": "selected item border",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-picker-item",
+          "part": "icon",
+          "state": "default",
+          "label": "icon border right",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-picker-menu",
+          "part": "host",
+          "state": "default",
+          "label": "host border",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-picker-menu",
+          "part": "menu-content",
+          "state": "default",
+          "label": "menu content border block start",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field border",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field border-color",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field border-color",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field border",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field border-color",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field border-color",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-progress",
+          "part": "track",
+          "state": "default",
+          "label": "track border",
+          "folder": "progress"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-progress",
+          "part": "circle-track",
+          "state": "default",
+          "label": "circle track stroke",
+          "folder": "progress"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-repeater",
+          "part": "status-footer",
+          "state": "default",
+          "label": "status footer border top",
+          "folder": "repeater"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-root",
+          "part": "code",
+          "state": "default",
+          "label": "code border",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-root",
+          "part": "pre",
+          "state": "default",
+          "label": "code block border",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-search",
+          "part": "input-row",
+          "state": "default",
+          "label": "input row border bottom",
+          "folder": "search"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-search",
+          "part": "loading-indicator",
+          "state": "default",
+          "label": "loading indicator border",
+          "folder": "search"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-search",
+          "part": "result",
+          "state": "default",
+          "label": "result border bottom",
+          "folder": "search"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-root",
+          "part": "blockquote",
+          "state": "default",
+          "label": "quote border-inline-start",
+          "folder": "shared"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-root",
+          "part": "quote-mark",
+          "state": "default",
+          "label": "quote mark background",
+          "folder": "shared"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-slider",
+          "part": "track",
+          "state": "default",
+          "label": "track background",
+          "folder": "slider"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-slider",
+          "part": "thumb",
+          "state": "default",
+          "label": "thumb border",
+          "folder": "slider"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "neutral",
+          "label": "neutral border",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-status-indicator",
+          "part": "status-popover",
+          "state": "default",
+          "label": "status popover border",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-switch",
+          "part": "track",
+          "state": "default",
+          "label": "track background",
+          "folder": "switch"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-switch",
+          "part": "text-control",
+          "state": "default",
+          "label": "text control background",
+          "folder": "switch"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-tab-group",
+          "part": "tab-container",
+          "state": "default",
+          "label": "tab container border",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-tab-group",
+          "part": "tab-list",
+          "state": "default",
+          "label": "tab list border bottom",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-tab-group",
+          "part": "tab-button",
+          "state": "selected",
+          "label": "tab button selected border left",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-tab-group",
+          "part": "tab-button",
+          "state": "selected",
+          "label": "tab button selected border right",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field border",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field border-color",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field border-color",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-tooltip",
+          "part": "tooltip-content",
+          "state": "default",
+          "label": "tooltip content border",
+          "folder": "tooltip"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-tree",
+          "part": "branch-guide",
+          "state": "default",
+          "label": "branch guide ink",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-tree",
+          "part": "row",
+          "state": "default",
+          "label": "row border",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-tree",
+          "part": "row",
+          "state": "hover",
+          "label": "row hover border color",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-tree",
+          "part": "toggle-action",
+          "state": "default",
+          "label": "toggle action border inline end",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-tree",
+          "part": "node-actions",
+          "state": "default",
+          "label": "node actions border inline start",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-tree",
+          "part": "graft-summary",
+          "state": "default",
+          "label": "graft summary border",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-tree",
+          "part": "graft-summary",
+          "state": "default",
+          "label": "graft summary border block start",
+          "folder": "tree"
+        }
+      ]
     },
     {
       "name": "--esp-color-box-background",
@@ -257,7 +1479,57 @@
     {
       "name": "--esp-color-danger-text",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-danger-text",
+          "component": "esp-badge",
+          "part": "dynamic",
+          "state": "danger",
+          "label": "danger color",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-danger-text",
+          "component": "esp-date-picker",
+          "part": "temporal-error",
+          "state": "default",
+          "label": "temporal error ink",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-danger-text",
+          "component": "esp-image-preview",
+          "part": "button",
+          "state": "default",
+          "label": "button ink",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-danger-text",
+          "component": "esp-image-upload",
+          "part": "rejection-notice",
+          "state": "default",
+          "label": "rejection notice ink",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-danger-text",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "danger",
+          "label": "danger color",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-danger-text",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "danger",
+          "label": "danger color",
+          "folder": "status-indicator"
+        }
+      ]
     },
     {
       "name": "--esp-color-dialog-bg",
@@ -268,12 +1540,498 @@
     {
       "name": "--esp-color-headings",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-action-menu-item",
+          "part": "icon",
+          "state": "default",
+          "label": "icon ink",
+          "folder": "action-menu"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-profile-chip",
+          "part": "secondary",
+          "state": "default",
+          "label": "secondary ink",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-breadcrumb",
+          "part": "span",
+          "state": "default",
+          "label": "span ink",
+          "folder": "breadcrumbs"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-data-cell",
+          "part": "icon",
+          "state": "default",
+          "label": "icon ink",
+          "folder": "data-cell"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-data-cell",
+          "part": "secondary",
+          "state": "default",
+          "label": "secondary ink",
+          "folder": "data-cell"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-date-picker",
+          "part": "cal-title",
+          "state": "default",
+          "label": "cal title ink",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-date-picker",
+          "part": "weekday-label",
+          "state": "default",
+          "label": "weekday label ink",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-date-picker",
+          "part": "time-sep",
+          "state": "default",
+          "label": "time sep ink",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "placeholder color",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-details",
+          "part": "summary",
+          "state": "default",
+          "label": "summary ink",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-details",
+          "part": "indicator",
+          "state": "default",
+          "label": "indicator border left",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-empty-state",
+          "part": "icon",
+          "state": "default",
+          "label": "icon ink",
+          "folder": "empty-state"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-empty-state",
+          "part": "body",
+          "state": "default",
+          "label": "body ink",
+          "folder": "empty-state"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-flyout",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "heading color",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-footer-link-group",
+          "part": "h2",
+          "state": "default",
+          "label": "h2 ink",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-footer",
+          "part": "configured-brand",
+          "state": "default",
+          "label": "configured brand ink",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-grid",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "heading color",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-header",
+          "part": "header",
+          "state": "default",
+          "label": "header brand resolved color",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-header",
+          "part": "scroll-transparent",
+          "state": "default",
+          "label": "scroll transparent ink",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-help-provider",
+          "part": "h1",
+          "state": "default",
+          "label": "h1 ink",
+          "folder": "help"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-image",
+          "part": "banner-copy",
+          "state": "default",
+          "label": "static banner copy ink",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-image",
+          "part": "banner-copy",
+          "state": "light",
+          "label": "static banner light copy ink",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-image",
+          "part": "banner-copy",
+          "state": "dark",
+          "label": "static banner dark copy ink",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-image",
+          "part": "frame",
+          "state": "dark",
+          "label": "frame dark overlay ink",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-image",
+          "part": "frame",
+          "state": "light",
+          "label": "frame light overlay ink",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-image",
+          "part": "frame",
+          "state": "matching-scheme",
+          "label": "banner matching scheme overlay ink",
+          "folder": "image"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-image-upload",
+          "part": "previews",
+          "state": "default",
+          "label": "previews border left",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-image-upload",
+          "part": "previews",
+          "state": "default",
+          "label": "previews border right",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "heading color",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "placeholder color",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-menu",
+          "part": "drawer-brand",
+          "state": "default",
+          "label": "drawer brand ink",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-picker-menu",
+          "part": "status-message",
+          "state": "default",
+          "label": "status message ink",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "placeholder color",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "placeholder color",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-root",
+          "part": "h5",
+          "state": "default",
+          "label": "h5 ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-root",
+          "part": "h4",
+          "state": "default",
+          "label": "h4 ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-root",
+          "part": "h3",
+          "state": "default",
+          "label": "h3 ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-root",
+          "part": "h2",
+          "state": "default",
+          "label": "h2 ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-root",
+          "part": "h1",
+          "state": "default",
+          "label": "h1 ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-footer",
+          "part": "heading",
+          "state": "default",
+          "label": "footer heading ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-search",
+          "part": "result-title",
+          "state": "default",
+          "label": "result title ink",
+          "folder": "search"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-search",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "placeholder color",
+          "folder": "search"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-section",
+          "part": "decoration",
+          "state": "default",
+          "label": "decoration overlay texture color",
+          "folder": "section"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-tab-group",
+          "part": "tab-button",
+          "state": "default",
+          "label": "tab button ink",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-tab-group",
+          "part": "tab-button",
+          "state": "selected",
+          "label": "tab button selected border bottom color",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-tab-group",
+          "part": "tab-button",
+          "state": "focus-visible",
+          "label": "tab button focus visible box shadow",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "placeholder color",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-tree",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "heading color",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-button",
+          "part": "icon",
+          "state": "incognito",
+          "label": "node action icon ink",
+          "folder": "tree",
+          "alias": "--esp-color-text"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-button",
+          "part": "icon",
+          "state": "incognito",
+          "label": "node action menu icon ink",
+          "folder": "tree",
+          "alias": "--esp-color-text"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-tree",
+          "part": "unselectable",
+          "state": "default",
+          "label": "unselectable ink",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-tree",
+          "part": "icon-action",
+          "state": "default",
+          "label": "icon action ink",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-tree",
+          "part": "node-icon",
+          "state": "default",
+          "label": "node icon ink",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-tree",
+          "part": "loading",
+          "state": "default",
+          "label": "loading border",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-tree",
+          "part": "graft-add",
+          "state": "default",
+          "label": "graft add ink",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-tree",
+          "part": "graft-add",
+          "state": "hover or focus-visible",
+          "label": "graft add hover or focus ink",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-headings",
+          "component": "esp-tree",
+          "part": "graft-summary",
+          "state": "default",
+          "label": "graft summary ink",
+          "folder": "tree"
+        }
+      ]
     },
     {
       "name": "--esp-color-headings-hover",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-headings-hover",
+          "component": "esp-header",
+          "part": "configured-brand",
+          "state": "hover",
+          "label": "brand hover",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-headings-hover",
+          "component": "esp-menu-item",
+          "part": "indicator",
+          "state": "hover",
+          "label": "nav hover indicator",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-headings-hover",
+          "component": "esp-menu-item",
+          "part": "link",
+          "state": "hover",
+          "label": "vertical menu hover text",
+          "folder": "menu"
+        }
+      ]
     },
     {
       "name": "--esp-color-info",
@@ -283,52 +2041,2385 @@
     {
       "name": "--esp-color-input-caret",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-input-caret",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field caret-color",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-input-caret",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field caret-color",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-input-caret",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field caret-color",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-input-caret",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field caret-color",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-input-caret",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field caret-color",
+          "folder": "textarea"
+        }
+      ]
     },
     {
       "name": "--esp-color-input-selection",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-input-selection",
+          "component": "esp-button",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field color",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-input-selection",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field color",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-input-selection",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field color",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-input-selection",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field color",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-input-selection",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field color",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-input-selection",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field color",
+          "folder": "textarea"
+        }
+      ]
     },
     {
       "name": "--esp-color-input-selection-bg",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-input-selection-bg",
+          "component": "esp-button",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field background",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-input-selection-bg",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field background",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-input-selection-bg",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field background",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-input-selection-bg",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field background",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-input-selection-bg",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field background",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-input-selection-bg",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field background",
+          "folder": "textarea"
+        }
+      ]
     },
     {
       "name": "--esp-color-layer-1",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-action-menu",
+          "part": "menu",
+          "state": "default",
+          "label": "menu background",
+          "folder": "action-menu"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-box",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "box"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-date-picker",
+          "part": "picker-popover",
+          "state": "default",
+          "label": "picker popover background",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-details",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "details body background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-details",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "summary background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-details",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "disabled summary hover background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-details",
+          "part": "host",
+          "state": "default",
+          "label": "host resolved summary hover background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-dialog",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "dialog"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-footer",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-grid",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-grid",
+          "part": "esp-grid",
+          "state": "default",
+          "label": "esp grid background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-grid",
+          "part": "grid-row-odd",
+          "state": "default",
+          "label": "grid row odd background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-grid",
+          "part": "pinned-left",
+          "state": "default",
+          "label": "virtual body pinned left background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-header",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-button",
+          "part": "label",
+          "state": "ordinary",
+          "label": "retry upload label ink",
+          "folder": "image-upload",
+          "alias": "--esp-color-action-text"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-button",
+          "part": "wrapper",
+          "state": "ordinary",
+          "label": "retry upload border",
+          "folder": "image-upload",
+          "alias": "--esp-color-border"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-button",
+          "part": "wrapper",
+          "state": "hover",
+          "label": "retry upload border",
+          "folder": "image-upload",
+          "alias": "--esp-color-border"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-button",
+          "part": "wrapper",
+          "state": "focus",
+          "label": "retry upload border",
+          "folder": "image-upload",
+          "alias": "--esp-color-border"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-button",
+          "part": "label",
+          "state": "ordinary",
+          "label": "retry image label ink",
+          "folder": "image-upload",
+          "alias": "--esp-color-action-text"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-button",
+          "part": "wrapper",
+          "state": "ordinary",
+          "label": "retry image border",
+          "folder": "image-upload",
+          "alias": "--esp-color-border"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-button",
+          "part": "wrapper",
+          "state": "hover",
+          "label": "retry image border",
+          "folder": "image-upload",
+          "alias": "--esp-color-border"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-button",
+          "part": "wrapper",
+          "state": "focus",
+          "label": "retry image border",
+          "folder": "image-upload",
+          "alias": "--esp-color-border"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-progress",
+          "part": "circle-text",
+          "state": "ordinary",
+          "label": "upload progress percentage ink",
+          "folder": "image-upload",
+          "alias": "--esp-progress-text-color"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-image-preview",
+          "part": "failed",
+          "state": "default",
+          "label": "failed ink",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-image-preview",
+          "part": "alert-icon",
+          "state": "default",
+          "label": "alert icon stroke",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-lightbox",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-menu-group",
+          "part": "group-header",
+          "state": "default",
+          "label": "group header background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-menu-group",
+          "part": "group-items",
+          "state": "default",
+          "label": "group items background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-menu-item",
+          "part": "vertical-item",
+          "state": "default",
+          "label": "vertical menu item background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-menu-item",
+          "part": "nested-item",
+          "state": "default",
+          "label": "nested menu item background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-menu",
+          "part": "vertical",
+          "state": "default",
+          "label": "vertical background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-menu",
+          "part": "drawer",
+          "state": "default",
+          "label": "drawer background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-root",
+          "part": "code",
+          "state": "default",
+          "label": "code background",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-root",
+          "part": "pre",
+          "state": "default",
+          "label": "code block background",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-search",
+          "part": "panel",
+          "state": "default",
+          "label": "panel background",
+          "folder": "search"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-root",
+          "part": "blockquote",
+          "state": "default",
+          "label": "quote background",
+          "folder": "shared"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-slider",
+          "part": "thumb",
+          "state": "default",
+          "label": "thumb background",
+          "folder": "slider"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-status-indicator",
+          "part": "status-popover",
+          "state": "default",
+          "label": "status popover background",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-switch",
+          "part": "thumb",
+          "state": "default",
+          "label": "thumb background",
+          "folder": "switch"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-switch",
+          "part": "text-option",
+          "state": "default",
+          "label": "text option ink",
+          "folder": "switch"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-tab-group",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "tab container background",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-tab-group",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "tab strip background",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-tab-group",
+          "part": "host",
+          "state": "default",
+          "label": "host tab resolved button hover",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-tooltip",
+          "part": "tooltip-content",
+          "state": "default",
+          "label": "tooltip content background",
+          "folder": "tooltip"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-tree",
+          "part": "row",
+          "state": "default",
+          "label": "row background",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-tree",
+          "part": "graft-add",
+          "state": "default",
+          "label": "graft add background",
+          "folder": "tree"
+        }
+      ]
     },
     {
       "name": "--esp-color-layer-2",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-action-menu-item",
+          "part": "icon",
+          "state": "default",
+          "label": "icon background",
+          "folder": "action-menu"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-action-menu-item",
+          "part": "item",
+          "state": "hover",
+          "label": "item hover background",
+          "folder": "action-menu"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-avatar",
+          "part": "visual",
+          "state": "default",
+          "label": "visual background",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-badge",
+          "part": "badge",
+          "state": "neutral",
+          "label": "badge neutral background",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-box",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "box"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "field surface layer fill",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-details",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "details body background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-details",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "summary background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-details",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "disabled summary hover background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-details",
+          "part": "summary",
+          "state": "open",
+          "label": "summary open background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-dialog",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "dialog"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-focus-picker",
+          "part": "stage",
+          "state": "default",
+          "label": "stage background",
+          "folder": "focus-picker"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-footer",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-grid",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-grid",
+          "part": "esp-grid",
+          "state": "default",
+          "label": "esp grid background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-grid",
+          "part": "grid-row-even",
+          "state": "default",
+          "label": "grid row even background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-grid",
+          "part": "pinned-left",
+          "state": "default",
+          "label": "virtual body pinned left background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-header",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-image-picker",
+          "part": "preview",
+          "state": "default",
+          "label": "preview background",
+          "folder": "image-picker"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "neutral",
+          "label": "neutral background",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "neutral",
+          "label": "neutral color",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "field surface layer fill",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-lightbox",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-menu-group",
+          "part": "group-header",
+          "state": "hover",
+          "label": "group header hover background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-menu-group",
+          "part": "group-icon",
+          "state": "default",
+          "label": "group icon background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-menu-item",
+          "part": "host",
+          "state": "hover",
+          "label": "host hover background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-menu-item",
+          "part": "host",
+          "state": "active",
+          "label": "host active background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-menu-item",
+          "part": "icon-area",
+          "state": "default",
+          "label": "icon area background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-picker-item",
+          "part": "div",
+          "state": "default",
+          "label": "div background",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-picker-menu",
+          "part": "status-message",
+          "state": "default",
+          "label": "status message background",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-picker-menu",
+          "part": "menu-content",
+          "state": "default",
+          "label": "menu content background",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-repeater",
+          "part": "state-panel",
+          "state": "default",
+          "label": "state panel background",
+          "folder": "repeater"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-search",
+          "part": "result",
+          "state": "active",
+          "label": "result active background",
+          "folder": "search"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "neutral",
+          "label": "neutral background",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-tab-group",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "tab container background",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-tab-group",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "tab strip background",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-tab-group",
+          "part": "tab-button",
+          "state": "selected",
+          "label": "tab button selected background",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "field surface layer fill",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-tree",
+          "part": "row",
+          "state": "hover",
+          "label": "row hover background",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-tree",
+          "part": "icon-action",
+          "state": "hover",
+          "label": "icon action hover background",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-tree",
+          "part": "toggle-action",
+          "state": "default",
+          "label": "toggle action background",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-tree",
+          "part": "toggle-action",
+          "state": "hover or focus-visible",
+          "label": "toggle action hover or focus background",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-layer-2",
+          "component": "esp-tree",
+          "part": "node-actions",
+          "state": "default",
+          "label": "node actions background",
+          "folder": "tree"
+        }
+      ]
     },
     {
       "name": "--esp-color-layer-3",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-action-menu-item",
+          "part": "icon",
+          "state": "hover",
+          "label": "icon hover background",
+          "folder": "action-menu"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-avatar",
+          "part": "fallback",
+          "state": "default",
+          "label": "fallback background",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-box",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "box"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-date-picker",
+          "part": "nav-btn",
+          "state": "hover",
+          "label": "nav btn hover background",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-date-picker",
+          "part": "day-cell",
+          "state": "hover",
+          "label": "day cell hover background",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-date-picker",
+          "part": "in-range",
+          "state": "default",
+          "label": "in range background",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "field surface layer fill",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-details",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "details body background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-details",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "summary background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-details",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "disabled summary hover background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-dialog",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "dialog"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-flyout",
+          "part": "vellum",
+          "state": "forced-overlay",
+          "label": "overlay vellum background color",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-flyout",
+          "part": "vellum",
+          "state": "compact-overlay",
+          "label": "overlay vellum background color",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-footer",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "sortable-header",
+          "state": "hover",
+          "label": "sortable table header hover background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "sorted-asc",
+          "state": "default",
+          "label": "table sorted asc background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "sorted-desc",
+          "state": "default",
+          "label": "table sorted desc background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "sorted-asc",
+          "state": "hover",
+          "label": "table sorted asc hover background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "esp-grid",
+          "state": "default",
+          "label": "esp grid border right",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "pinned-right",
+          "state": "default",
+          "label": "table pinned right border left",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "body-row",
+          "state": "hover",
+          "label": "table row hover background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "loading-overlay-content",
+          "state": "default",
+          "label": "loading overlay content border",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "loading-indicator",
+          "state": "default",
+          "label": "loading indicator border",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "grid-header-cell",
+          "state": "default",
+          "label": "grid header cell border right",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "grid-header-cell",
+          "state": "hover",
+          "label": "grid header cell hover background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "sorted-asc",
+          "state": "default",
+          "label": "virtual header sorted asc background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "sorted-desc",
+          "state": "default",
+          "label": "virtual header sorted desc background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "sorted-asc",
+          "state": "hover",
+          "label": "virtual header sorted asc hover background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "pinned-right",
+          "state": "default",
+          "label": "virtual header pinned right border left",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "grid-cell",
+          "state": "default",
+          "label": "grid cell border right",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "grid-row",
+          "state": "hover",
+          "label": "grid row hover background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "pinned-left",
+          "state": "hover",
+          "label": "virtual body pinned left hover background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-grid",
+          "part": "pinned-right",
+          "state": "default",
+          "label": "virtual body pinned right border left",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-header-button",
+          "part": "button",
+          "state": "default",
+          "label": "button background",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-header",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "field surface layer fill",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-lightbox",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-lightbox",
+          "part": "comment-bar",
+          "state": "default",
+          "label": "comment bar background",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-lightbox",
+          "part": "drawer-body",
+          "state": "default",
+          "label": "drawer body background",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-picker-item",
+          "part": "host",
+          "state": "hover",
+          "label": "host hover background",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-picker-item",
+          "part": "icon",
+          "state": "default",
+          "label": "icon background",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-tab-group",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "tab container background",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-tab-group",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "tab strip background",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "field surface layer fill",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-layer-3",
+          "component": "esp-tree",
+          "part": "row",
+          "state": "selected",
+          "label": "row selected background",
+          "folder": "tree"
+        }
+      ]
     },
     {
       "name": "--esp-color-layer-4",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-box",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "box"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "field surface layer fill",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-details",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "details body background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-details",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "summary background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-details",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "disabled summary hover background",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-dialog",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "dialog"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-footer",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-grid",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-grid",
+          "part": "esp-grid",
+          "state": "default",
+          "label": "esp grid background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-grid",
+          "part": "pinned-left",
+          "state": "default",
+          "label": "table pinned left background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-grid",
+          "part": "esp-grid",
+          "state": "hover",
+          "label": "esp grid hover border color",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-grid",
+          "part": "grid-header-row",
+          "state": "default",
+          "label": "grid header row background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-grid",
+          "part": "loading-overlay-content",
+          "state": "default",
+          "label": "loading overlay content background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-grid",
+          "part": "pinned-left",
+          "state": "default",
+          "label": "virtual header pinned left background",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-grid",
+          "part": "grid-row",
+          "state": "hover",
+          "label": "grid row hover border color",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-header-button",
+          "part": "button",
+          "state": "hover",
+          "label": "button hover background",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-header",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-image-upload",
+          "part": "previews",
+          "state": "default",
+          "label": "previews background",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "field surface layer fill",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-lightbox",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "surface layer fill",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-picker-item",
+          "part": "host",
+          "state": "hover",
+          "label": "host hover background",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-tab-group",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "tab container background",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-tab-group",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "tab strip background",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field surface layer fill",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "field surface layer fill",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "field surface layer fill",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-layer-4",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "disabled",
+          "label": "field surface layer fill",
+          "folder": "textarea"
+        }
+      ]
     },
     {
       "name": "--esp-color-link",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-link",
+          "component": "esp-action-menu-item",
+          "part": "item",
+          "state": "focus-visible",
+          "label": "item focus visible box shadow",
+          "folder": "action-menu"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-breadcrumb",
+          "part": "a",
+          "state": "default",
+          "label": "a ink",
+          "folder": "breadcrumbs"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-breadcrumb",
+          "part": "svg",
+          "state": "default",
+          "label": "svg ink",
+          "folder": "breadcrumbs"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-flyout",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-focus-picker",
+          "part": "marker",
+          "state": "focus-visible",
+          "label": "marker focus visible outline",
+          "folder": "focus-picker"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-footer-link-group",
+          "part": "host",
+          "state": "default",
+          "label": "host ink",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-footer-link-group",
+          "part": "host",
+          "state": "focus-visible",
+          "label": "host focus visible outline",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-footer",
+          "part": "configured-brand",
+          "state": "focus-visible",
+          "label": "configured brand focus visible outline",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-grid",
+          "part": "esp-grid",
+          "state": "default",
+          "label": "esp grid ink",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-grid",
+          "part": "infinite-scroll-container",
+          "state": "default",
+          "label": "infinite scroll container ink",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-header",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "configured brand focus outline",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-header",
+          "part": "scroll-progress",
+          "state": "default",
+          "label": "scroll progress background",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-help-button",
+          "part": "button",
+          "state": "default",
+          "label": "button ink",
+          "folder": "help"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-help-button",
+          "part": "button",
+          "state": "focus-visible",
+          "label": "button focus visible outline",
+          "folder": "help"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-menu-group",
+          "part": "current-page",
+          "state": "active",
+          "label": "current page active ink",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-menu-group",
+          "part": "group-toggle",
+          "state": "focus-visible",
+          "label": "group toggle focus visible outline color",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-menu-item",
+          "part": "a",
+          "state": "focus-visible",
+          "label": "a focus visible outline color",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-menu-item",
+          "part": "host",
+          "state": "active",
+          "label": "host active ink",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-menu-item",
+          "part": "host",
+          "state": "active",
+          "label": "host active box shadow",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-menu",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "configured brand focus outline",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-menu",
+          "part": "drawer-close",
+          "state": "focus-visible",
+          "label": "drawer close focus visible outline color",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-page",
+          "part": "esp-page-workspace-resize-handle",
+          "state": "focus-visible",
+          "label": "esp page workspace resize handle focus visible border inline start",
+          "folder": "page"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-page",
+          "part": "esp-page-workspace-resize-handle",
+          "state": "focus-visible",
+          "label": "esp page workspace resize handle focus visible box shadow",
+          "folder": "page"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "mobile picker dismiss focus ring",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "mobile picker dismiss focus ring",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-root",
+          "part": "link",
+          "state": "default",
+          "label": "bare link ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-root",
+          "part": "link",
+          "state": "default",
+          "label": "link ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-footer",
+          "part": "link",
+          "state": "default",
+          "label": "footer bare link ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-footer",
+          "part": "link",
+          "state": "focus-visible",
+          "label": "footer link focus visible outline",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-status-indicator",
+          "part": "indicator",
+          "state": "focus-visible",
+          "label": "indicator focus visible outline",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-tooltip",
+          "part": "trigger",
+          "state": "focus-visible",
+          "label": "trigger focus visible outline",
+          "folder": "tooltip"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-tree",
+          "part": "row",
+          "state": "focus",
+          "label": "row focus border color",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-tree",
+          "part": "icon-action",
+          "state": "focus-visible",
+          "label": "icon action focus visible border color",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-tree",
+          "part": "graft-add",
+          "state": "hover or focus-visible",
+          "label": "graft add hover or focus border color",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-video",
+          "part": "video",
+          "state": "focus-visible",
+          "label": "video focus visible outline",
+          "folder": "video"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-video",
+          "part": "play-icon",
+          "state": "focus-visible",
+          "label": "play icon focus visible outline",
+          "folder": "video"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-video",
+          "part": "message",
+          "state": "focus-visible",
+          "label": "message focus visible outline",
+          "folder": "video"
+        }
+      ]
     },
     {
       "name": "--esp-color-link-hover",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-breadcrumb",
+          "part": "a",
+          "state": "hover",
+          "label": "a hover ink",
+          "folder": "breadcrumbs"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-footer-link-group",
+          "part": "host",
+          "state": "hover",
+          "label": "host hover ink",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-footer",
+          "part": "configured-brand",
+          "state": "hover",
+          "label": "configured brand hover ink",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-grid",
+          "part": "esp-grid",
+          "state": "hover",
+          "label": "esp grid hover text decoration color",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-grid",
+          "part": "infinite-scroll-container",
+          "state": "hover",
+          "label": "infinite scroll container hover text decoration color",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-help-button",
+          "part": "button",
+          "state": "hover",
+          "label": "button hover ink",
+          "folder": "help"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-menu-item",
+          "part": "a",
+          "state": "hover",
+          "label": "a hover ink",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-menu-group",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "link color",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-root",
+          "part": "link",
+          "state": "hover",
+          "label": "link hover ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-footer",
+          "part": "link",
+          "state": "hover",
+          "label": "footer link hover ink",
+          "folder": "root"
+        }
+      ]
     },
     {
       "name": "--esp-color-link-hover-bg",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-link-hover-bg",
+          "component": "esp-breadcrumb",
+          "part": "a",
+          "state": "hover",
+          "label": "a hover background",
+          "folder": "breadcrumbs"
+        },
+        {
+          "token": "--esp-color-link-hover-bg",
+          "component": "esp-footer",
+          "part": "configured-brand",
+          "state": "hover",
+          "label": "configured brand hover background",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-link-hover-bg",
+          "component": "esp-help-button",
+          "part": "button",
+          "state": "hover",
+          "label": "button hover background",
+          "folder": "help"
+        },
+        {
+          "token": "--esp-color-link-hover-bg",
+          "component": "esp-menu-item",
+          "part": "a",
+          "state": "hover",
+          "label": "a hover background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-link-hover-bg",
+          "component": "esp-menu",
+          "part": "dynamic",
+          "state": "hover",
+          "label": "link background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-link-hover-bg",
+          "component": "esp-root",
+          "part": "link",
+          "state": "hover",
+          "label": "link hover background",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-link-hover-bg",
+          "component": "esp-footer",
+          "part": "link",
+          "state": "hover",
+          "label": "footer link hover background",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-link-hover-bg",
+          "component": "esp-search",
+          "part": "result-excerpt",
+          "state": "default",
+          "label": "result excerpt background",
+          "folder": "search"
+        }
+      ]
     },
     {
       "name": "--esp-color-picker-bg",
@@ -522,7 +4613,620 @@
     {
       "name": "--esp-color-shadow",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-action-menu",
+          "part": "menu",
+          "state": "default",
+          "label": "menu box shadow",
+          "folder": "action-menu"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-box",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "box elevation shadow",
+          "folder": "box",
+          "alias": "--esp-shadow-1"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-box",
+          "part": "esp-box",
+          "state": "default",
+          "label": "esp box shadow",
+          "folder": "box"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-button",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "incognito contextual focus shadow",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-button",
+          "part": "incognito",
+          "state": "focus-within",
+          "label": "incognito focus within box shadow",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-button",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-button",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "contextual focus shadow",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-checkbox",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
+          "folder": "checkbox"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-date-picker",
+          "part": "picker-popover",
+          "state": "default",
+          "label": "picker popover box shadow",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-details-group",
+          "part": "details-group",
+          "state": "default",
+          "label": "details group box shadow",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-details",
+          "part": "details",
+          "state": "default",
+          "label": "details box shadow",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-flyout",
+          "part": "panel",
+          "state": "forced-overlay",
+          "label": "overlay panel box shadow",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-flyout",
+          "part": "panel",
+          "state": "compact-overlay",
+          "label": "overlay panel box shadow",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-flyout",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-button",
+          "part": "slotted-field",
+          "state": "error-focus",
+          "label": "error field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-date-picker",
+          "part": "slotted-field",
+          "state": "error-focus",
+          "label": "error field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-image-upload",
+          "part": "slotted-field",
+          "state": "error-focus",
+          "label": "error field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-input",
+          "part": "slotted-field",
+          "state": "error-focus",
+          "label": "error field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-input",
+          "part": "icon-action",
+          "state": "error-focus",
+          "label": "error icon action focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-input",
+          "part": "icon-action",
+          "state": "error-focus",
+          "label": "error icon action focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-pick-one",
+          "part": "slotted-field",
+          "state": "error-focus",
+          "label": "error field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-pick-some",
+          "part": "slotted-field",
+          "state": "error-focus",
+          "label": "error field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-textarea",
+          "part": "slotted-field",
+          "state": "error-focus",
+          "label": "error field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-tree",
+          "part": "row",
+          "state": "error-focus",
+          "label": "error row focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-tree",
+          "part": "icon-action",
+          "state": "error-focus",
+          "label": "error icon action focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-button",
+          "part": "slotted-field",
+          "state": "warning-focus",
+          "label": "warning field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-date-picker",
+          "part": "slotted-field",
+          "state": "warning-focus",
+          "label": "warning field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-image-upload",
+          "part": "slotted-field",
+          "state": "warning-focus",
+          "label": "warning field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-input",
+          "part": "slotted-field",
+          "state": "warning-focus",
+          "label": "warning field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-input",
+          "part": "icon-action",
+          "state": "warning-focus",
+          "label": "warning icon action focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-input",
+          "part": "icon-action",
+          "state": "warning-focus",
+          "label": "warning icon action focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-pick-one",
+          "part": "slotted-field",
+          "state": "warning-focus",
+          "label": "warning field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-pick-some",
+          "part": "slotted-field",
+          "state": "warning-focus",
+          "label": "warning field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-textarea",
+          "part": "slotted-field",
+          "state": "warning-focus",
+          "label": "warning field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-tree",
+          "part": "row",
+          "state": "warning-focus",
+          "label": "warning row focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-tree",
+          "part": "icon-action",
+          "state": "warning-focus",
+          "label": "warning icon action focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-header-button",
+          "part": "button",
+          "state": "default",
+          "label": "button box shadow",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-header",
+          "part": "header",
+          "state": "default",
+          "label": "header box shadow",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-header",
+          "part": "scroll-elevate",
+          "state": "default",
+          "label": "scroll elevate box shadow",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-button",
+          "part": "wrapper",
+          "state": "ordinary",
+          "label": "preview action box shadow",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-image-preview",
+          "part": "button",
+          "state": "default",
+          "label": "button box shadow",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-image-preview",
+          "part": "upload-overlay",
+          "state": "default",
+          "label": "upload overlay background",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-input",
+          "part": "icon-action",
+          "state": "focus-visible",
+          "label": "icon action focus visible box shadow",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-input",
+          "part": "icon-action",
+          "state": "focus-visible",
+          "label": "icon action focus visible box shadow",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-lightbox",
+          "part": "comment-bar",
+          "state": "default",
+          "label": "comment bar box shadow",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-menu-group",
+          "part": "group-items",
+          "state": "default",
+          "label": "group items box shadow",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-menu",
+          "part": "vertical",
+          "state": "default",
+          "label": "vertical box shadow",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-menu",
+          "part": "scrim",
+          "state": "default",
+          "label": "scrim background",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-menu",
+          "part": "drawer",
+          "state": "default",
+          "label": "drawer box shadow",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-page",
+          "part": "preview",
+          "state": "preview-visible",
+          "label": "visible preview edge shadow",
+          "folder": "page",
+          "alias": "--esp-page-preview-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-page",
+          "part": "surface",
+          "state": "wide",
+          "label": "page surface trailing edge shadow",
+          "folder": "page",
+          "alias": "--esp-page-surface-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-page",
+          "part": "surface",
+          "state": "wide",
+          "label": "page surface leading edge shadow",
+          "folder": "page",
+          "alias": "--esp-page-surface-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-flyout",
+          "part": "panel",
+          "state": "match-surface",
+          "label": "matched flyout panel edge shadow",
+          "folder": "page",
+          "alias": "--esp-flyout-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "mobile picker dismiss focus ring",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "mobile picker dismiss focus ring",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-picker-menu",
+          "part": "host",
+          "state": "default",
+          "label": "host box shadow",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-radio-button",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
+          "folder": "radio-button"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-search",
+          "part": "panel",
+          "state": "default",
+          "label": "panel box shadow",
+          "folder": "search"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-slider",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
+          "folder": "slider"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-status-indicator",
+          "part": "status-popover",
+          "state": "default",
+          "label": "status popover box shadow",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-switch",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "track switch focus ring",
+          "folder": "switch"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-switch",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "text switch focus ring",
+          "folder": "switch"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-tab-group",
+          "part": "tab-container",
+          "state": "default",
+          "label": "tab container box shadow",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-toaster",
+          "part": "toaster",
+          "state": "default",
+          "label": "toaster box shadow",
+          "folder": "toaster"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-tooltip",
+          "part": "tooltip-content",
+          "state": "default",
+          "label": "tooltip content box shadow",
+          "folder": "tooltip"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-tree",
+          "part": "row",
+          "state": "focus",
+          "label": "tree row focus shadow",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-tree",
+          "part": "icon-action",
+          "state": "focus",
+          "label": "tree icon action focus shadow",
+          "folder": "tree"
+        }
+      ]
     },
     {
       "name": "--esp-color-split-complementary-left",
@@ -542,7 +5246,826 @@
     {
       "name": "--esp-color-text",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-text",
+          "component": "esp-action-menu-item",
+          "part": "host",
+          "state": "default",
+          "label": "host ink",
+          "folder": "action-menu"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-action-menu",
+          "part": "menu",
+          "state": "default",
+          "label": "menu ink",
+          "folder": "action-menu"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-avatar",
+          "part": "fallback",
+          "state": "default",
+          "label": "fallback ink",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-profile-chip",
+          "part": "profile-chip",
+          "state": "default",
+          "label": "profile chip ink",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-profile-chip",
+          "part": "name",
+          "state": "default",
+          "label": "name ink",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-badge",
+          "part": "badge",
+          "state": "neutral",
+          "label": "badge neutral color",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-burger",
+          "part": "line",
+          "state": "default",
+          "label": "line stroke",
+          "folder": "burger"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-burger",
+          "part": "line",
+          "state": "hover",
+          "label": "line hover stroke",
+          "folder": "burger"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-burger",
+          "part": "close-glyph",
+          "state": "open",
+          "label": "close glyph stroke",
+          "folder": "burger"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-burger",
+          "part": "close-glyph",
+          "state": "open-hover",
+          "label": "close glyph hover stroke",
+          "folder": "burger"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-button",
+          "part": "incognito",
+          "state": "default",
+          "label": "incognito ink",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-checkbox",
+          "part": "checkbox-control",
+          "state": "default",
+          "label": "checkbox control ink",
+          "folder": "checkbox"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-checkbox",
+          "part": "icon",
+          "state": "default",
+          "label": "icon ink",
+          "folder": "checkbox"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-data-cell",
+          "part": "cell",
+          "state": "default",
+          "label": "cell ink",
+          "folder": "data-cell"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-data-cell",
+          "part": "primary",
+          "state": "default",
+          "label": "primary ink",
+          "folder": "data-cell"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-date-picker",
+          "part": "picker-popover",
+          "state": "default",
+          "label": "picker popover ink",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-date-picker",
+          "part": "cal-title-part",
+          "state": "focus-visible",
+          "label": "cal title part focus visible outline",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-date-picker",
+          "part": "nav-btn",
+          "state": "default",
+          "label": "nav btn ink",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-date-picker",
+          "part": "nav-btn",
+          "state": "focus-visible",
+          "label": "nav btn focus visible outline",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-date-picker",
+          "part": "focused",
+          "state": "focus-within",
+          "label": "focused focus within outline",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-date-picker",
+          "part": "day-cell",
+          "state": "default",
+          "label": "day cell ink",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-date-picker",
+          "part": "day-cell",
+          "state": "focus-visible",
+          "label": "day cell focus visible outline",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-date-picker",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field color",
+          "folder": "date-picker"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-details",
+          "part": "content",
+          "state": "default",
+          "label": "content ink",
+          "folder": "details"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-empty-state",
+          "part": "host",
+          "state": "default",
+          "label": "host ink",
+          "folder": "empty-state"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-empty-state",
+          "part": "heading",
+          "state": "default",
+          "label": "heading ink",
+          "folder": "empty-state"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-flyout",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "close control ink",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-flyout",
+          "part": "panel",
+          "state": "default",
+          "label": "panel ink",
+          "folder": "flyout"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-focus-picker",
+          "part": "figcaption",
+          "state": "default",
+          "label": "figcaption ink",
+          "folder": "focus-picker"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-footer-link-group",
+          "part": "nav",
+          "state": "default",
+          "label": "nav ink",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-footer",
+          "part": "footer",
+          "state": "default",
+          "label": "footer ink",
+          "folder": "footer"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-form-item",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "form label ink",
+          "folder": "form-item",
+          "alias": "--esp-type-label-color"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-date-picker",
+          "part": "slotted-field",
+          "state": "warning",
+          "label": "warning field ink",
+          "folder": "form-item",
+          "alias": "--esp-field-text-color"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-image-upload",
+          "part": "slotted-field",
+          "state": "warning",
+          "label": "warning field ink",
+          "folder": "form-item",
+          "alias": "--esp-field-text-color"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-input",
+          "part": "slotted-field",
+          "state": "warning",
+          "label": "warning field ink",
+          "folder": "form-item",
+          "alias": "--esp-field-text-color"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-pick-one",
+          "part": "slotted-field",
+          "state": "warning",
+          "label": "warning field ink",
+          "folder": "form-item",
+          "alias": "--esp-field-text-color"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-pick-some",
+          "part": "slotted-field",
+          "state": "warning",
+          "label": "warning field ink",
+          "folder": "form-item",
+          "alias": "--esp-field-text-color"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-textarea",
+          "part": "slotted-field",
+          "state": "warning",
+          "label": "warning field ink",
+          "folder": "form-item",
+          "alias": "--esp-field-text-color"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-form-item",
+          "part": "field-label",
+          "state": "default",
+          "label": "field label ink",
+          "folder": "form-item"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-form-item",
+          "part": "hint",
+          "state": "default",
+          "label": "hint ink",
+          "folder": "form-item"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-grid",
+          "part": "esp-grid",
+          "state": "default",
+          "label": "esp grid ink",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-grid",
+          "part": "infinite-scroll-container",
+          "state": "default",
+          "label": "infinite scroll container ink",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-grid",
+          "part": "no-results",
+          "state": "default",
+          "label": "no results ink",
+          "folder": "grid"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-header-button",
+          "part": "button",
+          "state": "default",
+          "label": "button ink",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-header",
+          "part": "header",
+          "state": "default",
+          "label": "header ink",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-help-provider",
+          "part": "host",
+          "state": "default",
+          "label": "host ink",
+          "folder": "help"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-help-provider",
+          "part": "h1",
+          "state": "default",
+          "label": "h1 ink",
+          "folder": "help"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-image-picker",
+          "part": "preview",
+          "state": "default",
+          "label": "preview ink",
+          "folder": "image-picker"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-image-picker",
+          "part": "status",
+          "state": "default",
+          "label": "status ink",
+          "folder": "image-picker"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-button",
+          "part": "wrapper",
+          "state": "focus",
+          "label": "preview action focus outline",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-image-preview",
+          "part": "button",
+          "state": "focus-visible",
+          "label": "button focus visible outline",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-image-upload",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field color",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "neutral",
+          "label": "neutral color",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-input",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field color",
+          "folder": "input"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-lightbox",
+          "part": "comment-bar",
+          "state": "default",
+          "label": "comment bar ink",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-lightbox",
+          "part": "dot",
+          "state": "default",
+          "label": "dot border",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-lightbox",
+          "part": "dot",
+          "state": "active",
+          "label": "dot active background",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-lightbox",
+          "part": "dot",
+          "state": "active",
+          "label": "dot active border color",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-lightbox",
+          "part": "dot",
+          "state": "hover",
+          "label": "dot hover border color",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-lightbox",
+          "part": "dot",
+          "state": "focus-visible",
+          "label": "dot focus visible outline",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-lightbox",
+          "part": "comment-bar-toggle",
+          "state": "focus-visible",
+          "label": "comment bar toggle focus visible outline",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-lightbox",
+          "part": "drawer-body",
+          "state": "default",
+          "label": "drawer body ink",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-lightbox",
+          "part": "caption",
+          "state": "default",
+          "label": "caption ink",
+          "folder": "lightbox"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-menu-group",
+          "part": "group-header",
+          "state": "default",
+          "label": "group header ink",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-menu-item",
+          "part": "item",
+          "state": "default",
+          "label": "item ink",
+          "folder": "menu"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-page",
+          "part": "esp-page",
+          "state": "default",
+          "label": "esp page ink",
+          "folder": "page"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "close control ink",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "close control ink",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-picker-menu",
+          "part": "host",
+          "state": "default",
+          "label": "host ink",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-pick-one",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field color",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-pick-some",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field color",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-popover",
+          "part": "popover-content",
+          "state": "default",
+          "label": "popover content ink",
+          "folder": "popover"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-progress",
+          "part": "value-text",
+          "state": "default",
+          "label": "value text ink",
+          "folder": "progress"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-progress",
+          "part": "circle-text",
+          "state": "default",
+          "label": "circle text ink",
+          "folder": "progress"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-radio-button",
+          "part": "radio-control",
+          "state": "default",
+          "label": "radio control ink",
+          "folder": "radio-button"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-radio-button",
+          "part": "icon",
+          "state": "default",
+          "label": "icon ink",
+          "folder": "radio-button"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-repeater",
+          "part": "repeater-container",
+          "state": "default",
+          "label": "repeater container ink",
+          "folder": "repeater"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-repeater",
+          "part": "state-message",
+          "state": "default",
+          "label": "state message ink",
+          "folder": "repeater"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-root",
+          "part": "esp-root",
+          "state": "default",
+          "label": "document ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-root",
+          "part": "text",
+          "state": "default",
+          "label": "text ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-footer",
+          "part": "text",
+          "state": "default",
+          "label": "footer text ink",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-search",
+          "part": "search-input",
+          "state": "default",
+          "label": "search input ink",
+          "folder": "search"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-search",
+          "part": "placeholder",
+          "state": "default",
+          "label": "search input placeholder ink",
+          "folder": "search"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-search",
+          "part": "result-excerpt",
+          "state": "default",
+          "label": "result excerpt ink",
+          "folder": "search"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-search",
+          "part": "empty",
+          "state": "default",
+          "label": "empty ink",
+          "folder": "search"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-root",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "quote figure caption",
+          "folder": "shared",
+          "alias": "--esp-type-caption-color"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-root",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "quote body",
+          "folder": "shared",
+          "alias": "--esp-type-lead-color"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-root",
+          "part": "figcaption",
+          "state": "default",
+          "label": "figure caption ink",
+          "folder": "shared"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-root",
+          "part": "blockquote",
+          "state": "default",
+          "label": "quote ink",
+          "folder": "shared"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-slider",
+          "part": "label",
+          "state": "default",
+          "label": "label ink",
+          "folder": "slider"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "neutral",
+          "label": "neutral color",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-status-indicator",
+          "part": "status-popover",
+          "state": "default",
+          "label": "status popover ink",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-switch",
+          "part": "switch-control",
+          "state": "default",
+          "label": "switch control ink",
+          "folder": "switch"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-tab",
+          "part": "panel",
+          "state": "default",
+          "label": "panel ink",
+          "folder": "tabs"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-textarea",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "field color",
+          "folder": "textarea"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-tooltip",
+          "part": "tooltip-content",
+          "state": "default",
+          "label": "tooltip content ink",
+          "folder": "tooltip"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-tree",
+          "part": "tree",
+          "state": "default",
+          "label": "tree ink",
+          "folder": "tree"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-video",
+          "part": "host",
+          "state": "default",
+          "label": "host background",
+          "folder": "video"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-video",
+          "part": "play-icon",
+          "state": "default",
+          "label": "play icon ink",
+          "folder": "video"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-video",
+          "part": "play-icon",
+          "state": "default",
+          "label": "play icon box shadow",
+          "folder": "video"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-video",
+          "part": "message",
+          "state": "default",
+          "label": "message ink",
+          "folder": "video"
+        }
+      ]
     },
     {
       "name": "--esp-color-triadic-left",
@@ -557,22 +6080,72 @@
     {
       "name": "--esp-color-type-caption",
       "category": "root-theme",
-      "description": "Caption ink enforced to Lc 90 against the local background."
+      "description": "Caption ink enforced to Lc 90 against the local background.",
+      "paints": [
+        {
+          "token": "--esp-color-type-caption",
+          "component": "esp-root",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "quote figure caption",
+          "folder": "shared",
+          "alias": "--esp-type-caption-color"
+        },
+        {
+          "token": "--esp-color-type-caption",
+          "component": "esp-root",
+          "part": "figcaption",
+          "state": "default",
+          "label": "figure caption ink",
+          "folder": "shared"
+        }
+      ]
     },
     {
       "name": "--esp-color-type-label",
       "category": "root-theme",
-      "description": "Label ink enforced to Lc 75 against the local background."
+      "description": "Label ink enforced to Lc 75 against the local background.",
+      "paints": [
+        {
+          "token": "--esp-color-type-label",
+          "component": "esp-form-item",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "form label ink",
+          "folder": "form-item",
+          "alias": "--esp-type-label-color"
+        }
+      ]
     },
     {
       "name": "--esp-color-type-lead",
       "category": "root-theme",
-      "description": "Lead-paragraph ink enforced to Lc 75 against the local background."
+      "description": "Lead-paragraph ink enforced to Lc 75 against the local background.",
+      "paints": [
+        {
+          "token": "--esp-color-type-lead",
+          "component": "esp-root",
+          "part": "dynamic",
+          "state": "ordinary",
+          "label": "quote body",
+          "folder": "shared",
+          "alias": "--esp-type-lead-color"
+        },
+        {
+          "token": "--esp-color-type-lead",
+          "component": "esp-root",
+          "part": "blockquote",
+          "state": "default",
+          "label": "quote ink",
+          "folder": "shared"
+        }
+      ]
     },
     {
       "name": "--esp-color-type-overline",
       "category": "root-theme",
-      "description": "Overline ink enforced to Lc 90 against the local background."
+      "description": "Overline ink enforced to Lc 90 against the local background.",
+      "paints": []
     },
     {
       "name": "--esp-color-warning",
@@ -985,6 +6558,38 @@
       "description": "Heading and configured-brand color. Defaults to `var(--esp-color-headings)`."
     },
     {
+      "name": "--esp-footer-heading-font-size",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Font size derived from the authored heading step. Defaults to `var(--esp-type-normal)`."
+    },
+    {
+      "name": "--esp-footer-heading-size",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Size step for link-group headings and slotted `h2` headings: `small`, `normal`, `medium`, `big`, or `large`. Defaults to `normal`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "normal",
+      "allowedValues": [
+        "small",
+        "normal",
+        "medium",
+        "big",
+        "large"
+      ],
+      "derives": {
+        "property": "--esp-footer-heading-font-size",
+        "values": {
+          "small": "var(--esp-type-small)",
+          "normal": "var(--esp-type-normal)",
+          "medium": "var(--esp-type-medium)",
+          "big": "var(--esp-type-big)",
+          "large": "var(--esp-type-large)"
+        }
+      }
+    },
+    {
       "name": "--esp-footer-light-brand-logo-aspect-ratio",
       "category": "component",
       "component": "esp-footer",
@@ -995,6 +6600,19 @@
       "category": "component",
       "component": "esp-footer",
       "description": "Link color. Defaults to `var(--esp-color-link)`."
+    },
+    {
+      "name": "--esp-footer-link-decoration",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Resting decoration of bare footer links and the configured brand link: `none` or `underline`. Bare links default to `underline` and the brand defaults to `none`. All supported links underline on hover.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "underline",
+      "allowedValues": [
+        "none",
+        "underline"
+      ]
     },
     {
       "name": "--esp-footer-link-group-gap",
@@ -1013,6 +6631,33 @@
       "category": "component",
       "component": "esp-footer",
       "description": "Hovered link color. Defaults to `var(--esp-color-link-hover)`."
+    },
+    {
+      "name": "--esp-footer-link-underline-offset",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Underline offset of supported links, from `0em` to `0.5em`. Defaults to `0.18em` for group links and brand hover, and `auto` elsewhere.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0.18em",
+      "unit": "em",
+      "min": 0,
+      "max": 0.5
+    },
+    {
+      "name": "--esp-footer-link-underline-thickness",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Underline thickness of supported links, from `0em` to `0.2em` or `auto`. Defaults to `auto`.",
+      "settable": true,
+      "syntax": "length | keyword",
+      "default": "auto",
+      "unit": "em",
+      "min": 0,
+      "max": 0.2,
+      "allowedValues": [
+        "auto"
+      ]
     },
     {
       "name": "--esp-footer-padding-block",
@@ -1306,7 +6951,13 @@
       "name": "--esp-header-brand-logo-max-width",
       "category": "component",
       "component": "esp-header",
-      "description": "The configured logo maximum inline size. Defaults to `12rem`."
+      "description": "The configured logo maximum inline size. Defaults to `12rem`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "12rem",
+      "unit": "rem",
+      "min": 4,
+      "max": 32
     },
     {
       "name": "--esp-header-brand-logo-size",
@@ -1493,6 +7144,50 @@
       "category": "component",
       "component": "esp-header",
       "description": "The z-index of the header host. Defaults to `20`."
+    },
+    {
+      "name": "--esp-heading-1-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of native light-DOM h1 headings. Defaults to `var(--esp-color-headings)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-headings)",
+      "pairsWith": "--esp-color-background",
+      "targetLc": 60
+    },
+    {
+      "name": "--esp-heading-2-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of native light-DOM h2 headings. Defaults to `var(--esp-color-headings)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-headings)",
+      "pairsWith": "--esp-color-background",
+      "targetLc": 60
+    },
+    {
+      "name": "--esp-heading-3-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of native light-DOM h3 headings. Defaults to `var(--esp-color-headings)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-headings)",
+      "pairsWith": "--esp-color-background",
+      "targetLc": 60
+    },
+    {
+      "name": "--esp-heading-4-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of native light-DOM h4 headings. Defaults to `var(--esp-color-headings)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-headings)",
+      "pairsWith": "--esp-color-background",
+      "targetLc": 60
     },
     {
       "name": "--esp-image-banner-block-size",

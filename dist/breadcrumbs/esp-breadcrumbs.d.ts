@@ -1,10 +1,10 @@
 import { type PropertyValues } from "lit";
 import { EspalierElementBase } from "../shared/esp-element-base.js";
+import { type BreadcrumbSeparatorStyle, type BreadcrumbTrailEnd } from "./breadcrumb-separators.js";
 export * from "./esp-breadcrumb.js";
 /**
- * Used to display breadcrumb navigation. By default, the breadcrumbs
- * will be separated by right-arrows, with the final item having a
- * down-arrow after it.
+ * Displays breadcrumb navigation. By default, a filled right arrow separates
+ * crumbs and a filled down arrow follows the final crumb.
  * [esp-breadcrumb](/components/breadcrumbs/breadcrumb) instances
  * should be placed in the default slot to build out the navigation.
  *
@@ -48,7 +48,11 @@ export * from "./esp-breadcrumb.js";
  * </esp-breadcrumbs>
  * ```
  *
- * Custom separators can be specified in the `<esp-breadcrumb>`:
+ * Set `separator-style` to `arrow-filled`, `chevron`, `line-arrow`, `slash`,
+ * or `none`. Set `trail-end` independently to `arrow-down-filled`, `same`
+ * (use the between-crumb choice), or `none`. An unrecognized value uses the
+ * default for that setting. The `separator` attribute on an individual crumb
+ * overrides both settings for that crumb:
  *
  * ```html
  * <esp-breadcrumbs>
@@ -67,10 +71,9 @@ export * from "./esp-breadcrumb.js";
  * @customElement esp-breadcrumbs
  * @slot - `<esp-breadcrumb>` items to display.
  * @cssprop --esp-breadcrumb-separator-color - The color of the separator icons. Defaults to
- * `oklch(from var(--esp-color-link) l c calc(h + 90))`, an accent that takes the link ink's
- * scheme-adapted lightness and chroma at a different hue, so the arrows are their own color
- * rather than the heading color. Set it on `esp-breadcrumbs` to recolor a whole trail, or on
- * one `esp-breadcrumb` to recolor a single arrow.
+ * `color-mix(in oklch, var(--esp-breadcrumb-color, var(--esp-color-link)) 70%, transparent)`.
+ * Set it on `esp-breadcrumbs` to recolor a whole trail or on one `esp-breadcrumb`
+ * to recolor a single icon.
  *
  * ```html
  * <style>
@@ -104,7 +107,11 @@ export declare class EspalierBreadcrumbs extends EspalierElementBase {
      * Removing the attribute returns the name to `Breadcrumb`.
      */
     ariaLabel: string | null;
-    protected firstUpdated(changedProperties: PropertyValues): void;
+    /** Separator between crumbs. Defaults to `arrow-filled`. */
+    separatorStyle: BreadcrumbSeparatorStyle | null;
+    /** Separator after the last crumb. Defaults to `arrow-down-filled`. */
+    trailEnd: BreadcrumbTrailEnd | null;
+    protected updated(changedProperties: PropertyValues): void;
     protected render(): import("lit-html").TemplateResult<1>;
     static styles: import("lit").CSSResult[];
 }

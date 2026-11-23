@@ -20,6 +20,9 @@ import { type CSSResult } from "lit";
  * Base and child rules have zero specificity. A selected light-DOM paragraph
  * receives a color-only bridge over `esp-root`'s native paragraph ink. The
  * consumer keeps ownership of outer block rhythm, prose measure and font family.
+ *
+ * @cssprop --esp-blockquote-bar-color - Color of the quote's inline-start border. Defaults to `var(--esp-color-border)`.
+ * @cssprop --esp-blockquote-glyph-color - Ink of the opening quote mark. Defaults to `var(--esp-blockquote-bar-color, var(--esp-color-border))`.
  */
 export declare function blockquoteStyles(selector?: string, options?: {
     figureSelector?: string;

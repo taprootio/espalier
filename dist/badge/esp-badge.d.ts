@@ -23,6 +23,13 @@ export type EspalierBadgeSize = "small" | "medium";
  * @slot icon - Optional custom icon. When provided, it overrides
  * the generated SVG from the `icon` attribute.
  *
+ * @cssprop --esp-badge-background - Background of a neutral badge.
+ * Defaults to `var(--esp-color-layer-2)`.
+ * @cssprop --esp-badge-color - Text color of a neutral badge. Defaults to
+ * `var(--esp-color-text)`. The theme fits it against the neutral badge
+ * background at APCA Lc 75 when either property is set in the theme.
+ * @cssprop --esp-badge-border-color - Border color of a neutral badge.
+ * Defaults to `var(--esp-color-border)`.
  * @cssprop --esp-badge-border-radius - Border radius of the badge
  * shell. Defaults to `999px`.
  *

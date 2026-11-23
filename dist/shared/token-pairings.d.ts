@@ -1,4 +1,4 @@
-import type { SemanticColorName } from "./theme.js";
+import type { SemanticColorName } from "./theme-core.js";
 /**
  * Which semantic tokens are ink, what surface each sits on, and the
  * APCA contrast each must clear.

@@ -5,7 +5,7 @@
  * the exact requested faces, resolve only those WOFF2 sources, and embed the
  * resulting CSS in the document head before `<esp-root>` can paint.
  */
-import type { EspalierTheme } from "./theme.js";
+import type { EspalierTheme } from "./theme-core.js";
 export type FontPlanTheme = Pick<EspalierTheme, "fontBody" | "fontHeadings" | "fontBrand" | "fontMenu" | "fontMonospace" | "fontWeightBody" | "fontWeightHeadings" | "fontWeightBrand" | "fontWeightMenu" | "fontWeightMonospace">;
 export type FontPlanSlot = "body" | "headings" | "brand" | "menu" | "monospace";
 /**

@@ -49,7 +49,7 @@
  * ```
  */
 import { type ColorVisionSimulation, type DataPalette, type DataSeriesKey } from "./data-colors.js";
-import { type EspalierTheme, type LightnessReference, type MappingSource, type PartialTheme, type SemanticColorName } from "./theme.js";
+import { type ComponentPropertyValue, type EspalierTheme, type LightnessReference, type MappingSource, type PartialTheme, type SemanticColorName } from "./theme.js";
 import type { PaintEntriesByRole, PaintFitReport, PaintFitSurface } from "./paint-types.js";
 /** What APCA enforcement did to one token. */
 export interface ThemeFitApcaAction {
@@ -129,6 +129,26 @@ export interface ThemeFitToken {
      */
     pairing?: "declared" | "derived";
 }
+/** Contrast of a component ink against the ground the surface emitted. */
+export interface ThemeFitComponentApca {
+    against: string;
+    againstColor: string;
+    fromLc: number;
+    toLc: number;
+}
+/** The compiled value and authorship of one settable property on a surface. */
+export interface ThemeFitComponentProperty {
+    name: string;
+    surface: string;
+    /** Null identifies an unset ink fitted against an authored ground. */
+    authored: ComponentPropertyValue | null;
+    resolved: string;
+    overridesRoot: boolean;
+    requested?: string;
+    adjusted?: boolean;
+    apca?: ThemeFitComponentApca;
+    targetLc?: number;
+}
 /**
  * A theme's fit report — the stable JSON shape the docs site renders.
  */
@@ -144,6 +164,8 @@ export interface ThemeFitReport {
     anchors: Record<string, string>;
     /** Every semantic token, in the pipeline's derivation order. */
     tokens: ThemeFitToken[];
+    /** Settable values the selected surface emits, including fitted default inks. */
+    componentProperties: ThemeFitComponentProperty[];
     /** The tokens APCA enforcement moved — the headline of the report. */
     adjustedTokens: SemanticColorName[];
 }
@@ -201,8 +223,8 @@ export interface ThemeFitLint {
     id: "action-anchor-inversion" | "action-canvas-separation" | "apca-target-unmet" | "link-hover-ordering";
     /** Lints describe design-quality hazards, not validation failures. */
     severity: "warning";
-    /** The tokens the finding is about, recommended retune target first. */
-    tokens: SemanticColorName[];
+    /** Semantic token IDs or settable property names, recommended retune target first. */
+    tokens: string[];
     /** The measured number the lint fired on (ΔE-OK, or an Lc deficit). */
     measured: number;
     /** Human-readable finding, with the remedy phrased as a retune. */
@@ -226,7 +248,7 @@ export interface ThemeFitDataPaletteLint {
     message: string;
 }
 /** Runtime validation/comparison vocabulary used by the exported field descriptors. */
-export type ThemeFitFieldKind = "anchor" | "anchor-record" | "apca" | "boolean" | "data-palette-record" | "explicit" | "fit-lint-id" | "lint-array" | "message" | "number" | "paint-record" | "pairing" | "palette-lint-id" | "palette-lint-record" | "report-array" | "scheme" | "semantic" | "semantic-array" | "series-pair" | "simulation" | "string" | "string-array" | "token-array" | "warning";
+export type ThemeFitFieldKind = "anchor" | "anchor-record" | "apca" | "boolean" | "component-apca" | "component-property-array" | "component-property-name" | "component-property-value" | "contrast-ground" | "data-palette-record" | "explicit" | "fit-lint-id" | "fit-lint-token-array" | "lint-array" | "message" | "number" | "paint-record" | "pairing" | "palette-lint-id" | "palette-lint-record" | "report-array" | "scheme" | "semantic" | "semantic-array" | "series-pair" | "simulation" | "string" | "string-array" | "token-array" | "warning";
 /** One runtime field descriptor used by fit-suite validation and comparison. */
 export interface ThemeFitFieldDescriptor<Field extends PropertyKey = PropertyKey> {
     readonly field: Field;
@@ -251,6 +273,10 @@ export declare const THEME_FIT_TOKEN_FIELDS: readonly ThemeFitFieldDescriptor<ke
 export declare const THEME_FIT_ANCHOR_FIELDS: readonly ThemeFitFieldDescriptor<keyof ThemeFitAnchor>[];
 /** Runtime schema for every APCA-detail field. */
 export declare const THEME_FIT_APCA_FIELDS: readonly ThemeFitFieldDescriptor<keyof ThemeFitApcaAction>[];
+/** Runtime schema for component contrast details. */
+export declare const THEME_FIT_COMPONENT_APCA_FIELDS: readonly ThemeFitFieldDescriptor<keyof ThemeFitComponentApca>[];
+/** Runtime schema for every component property field. */
+export declare const THEME_FIT_COMPONENT_PROPERTY_FIELDS: readonly ThemeFitFieldDescriptor<keyof ThemeFitComponentProperty>[];
 /** Runtime schema for every surface-lint field. */
 export declare const THEME_FIT_LINT_FIELDS: readonly ThemeFitFieldDescriptor<keyof ThemeFitLint>[];
 /** Runtime schema for every categorical-palette lint field. */

@@ -1,6 +1,7 @@
 import { LitElement, type PropertyValues } from "lit";
 import { type SchemeEvents, type SeedColorRoot } from "../shared/bus-events.js";
-import { type EspalierTheme, type PartialTheme } from "../shared/theme.js";
+import { GoverningRootObserver } from "../shared/governing-root.js";
+import { type EspalierTheme, type PartialTheme } from "../shared/theme-core.js";
 import { type ImageTextureDefinition } from "../shared/image-texture-registry.js";
 export { registerImageTexture, registeredImageTextures, BUILT_IN_IMAGE_TEXTURES, type ImageTextureDefinition, } from "../shared/image-texture-registry.js";
 export type GoogleFontLoadingPolicy = "auto" | "none";
@@ -65,6 +66,10 @@ export type { SchemeEvents } from "../shared/bus-events.js";
  * @slot - Place Espalier components and content here.
  * @cssprop --esp-font-body - Always-emitted family for body and UI text. Defaults to `system-ui, sans-serif` when `fontBody` is omitted or empty.
  * @cssprop --esp-font-headings - Consumer-authored heading family. Emitted only when configured; heading recipes otherwise fall back to `--esp-font-body`.
+ * @cssprop --esp-heading-1-color - Color of native light-DOM h1 headings. Defaults to `var(--esp-color-headings)`.
+ * @cssprop --esp-heading-2-color - Color of native light-DOM h2 headings. Defaults to `var(--esp-color-headings)`.
+ * @cssprop --esp-heading-3-color - Color of native light-DOM h3 headings. Defaults to `var(--esp-color-headings)`.
+ * @cssprop --esp-heading-4-color - Color of native light-DOM h4 headings. Defaults to `var(--esp-color-headings)`.
  * @cssprop --esp-font-brand - Consumer-authored brand family. Emitted only when configured; brand recipes otherwise fall back through headings to `--esp-font-body`.
  * @cssprop --esp-font-menu - Consumer-authored navigation family. Emitted only when configured; menu items otherwise fall back to `--esp-font-body`, never to headings.
  * @cssprop --esp-font-weight-menu - Font weight for horizontal navigation menu items. Defaults to `bold`.
@@ -149,6 +154,7 @@ export declare class EspalierRoot extends LitElement implements SeedColorRoot {
     static registerTexture(name: string, definition: ImageTextureDefinition): void;
     /** Snapshot of the registered texture presets, for building pickers. */
     static registeredTextures(): Map<string, Readonly<ImageTextureDefinition>>;
+    protected readonly outerRootObserver: GoverningRootObserver;
     /** Unique ID for correlating bus events across multiple roots. */
     correlationId: `${string}-${string}-${string}-${string}-${string}`;
     /**
@@ -378,6 +384,7 @@ export declare class EspalierRoot extends LitElement implements SeedColorRoot {
      * `seedColor` value to change.
      */
     get seedColor(): string;
+    constructor();
     /** Returns the resolved theme for the active scheme. */
     get activeTheme(): EspalierTheme;
     connectedCallback(): void;

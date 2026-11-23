@@ -4,25 +4,20 @@ import { EspalierElementBase } from "../shared/esp-element-base.js";
 import { type EspalierFormField } from "../form-item/esp-form-item.js";
 import { type PropertyValues } from "lit";
 import { type FontCategory, type FontPickerFont, type FontSource, type GoogleFont } from "./font-types.js";
+import type { EspalierRoot } from "../root/esp-root.js";
 export { DEVICE_DEFAULT_WEIGHTS, SYSTEM_TEXT_WEIGHTS, WEB_SAFE_FONTS, type FontCategory, type FontPickerFont, type FontPickerValueChangedDetail, type FontSource, type GoogleFont, type WebSafeCategory, type WebSafeFont, } from "./font-types.js";
 /**
- * Load the font catalog from the build-generated `font-definitions.json`
- * file served alongside the font CSS files.  The JSON is fetched from
- * `{fontCSSRoot}font-definitions.json` where `fontCSSRoot` comes from
- * the nearest `<esp-root>` element's `font-css-root` attribute.
- *
- * Results are cached at the module level so only one fetch occurs per page.
- * A failed request is not cached: it rejects every caller waiting on it,
- * and the next call retries.
+ * Load the catalog configured on `root`. With no argument, use the first
+ * light-DOM root. Callers sharing a catalog URL share its request and result.
+ * A failed request rejects all its callers and can be retried.
  */
-export declare const getGoogleFonts: () => Promise<Array<GoogleFont>>;
+export declare const getGoogleFonts: (root?: EspalierRoot) => Promise<Array<GoogleFont>>;
 /**
- * Build the CSS `font-family` value used by picker items.
- * Consumers should reference this when setting `styles.fontFamily`
- * on picker items to match the preview `@font-face` name.
+ * Build the CSS family name used by picker items. Pass the picker's governing
+ * root to match its preview face when the page uses multiple font CSS sources.
  */
-export declare const previewFontFamily: (family: string) => string;
-export declare const getFontPreviewFamily: (font: FontPickerFont) => string;
+export declare const previewFontFamily: (family: string, root?: EspalierRoot) => string;
+export declare const getFontPreviewFamily: (font: FontPickerFont, root?: EspalierRoot) => string;
 /**
  * Font picker component backed by the Google Fonts catalog by default.
  *
@@ -134,6 +129,8 @@ export declare class EspalierFontPicker extends EspalierElementBase implements E
     protected getUpdateComplete(): Promise<boolean>;
     protected firstUpdated(_changedProperties: PropertyValues): void;
     protected updated(changedProperties: PropertyValues): void;
+    disconnectedCallback(): void;
+    protected governingRootChanged(root: EspalierRoot | null): void;
     protected render(): import("lit-html").TemplateResult<1>;
 }
 /**
