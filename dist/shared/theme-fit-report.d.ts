@@ -164,9 +164,11 @@ export interface ThemeFitReport {
     anchors: Record<string, string>;
     /** Every semantic token, in the pipeline's derivation order. */
     tokens: ThemeFitToken[];
+    /** Footer headings and links fitted to the emitted layer-2 ground. */
+    footerTokens?: ThemeFitToken[];
     /** Settable values the selected surface emits, including fitted default inks. */
     componentProperties: ThemeFitComponentProperty[];
-    /** The tokens APCA enforcement moved — the headline of the report. */
+    /** The page tokens APCA enforcement moved. Footer moves live in footerTokens. */
     adjustedTokens: SemanticColorName[];
 }
 /** One `console.table` row. */
@@ -204,7 +206,7 @@ export interface ThemeFitReportOptions {
  */
 export declare function themeFitReport(theme: EspalierTheme, scheme: "light" | "dark", options?: ThemeFitReportOptions): ThemeFitReport;
 /**
- * Render a report as `console.table` rows.
+ * Render a report as `console.table` rows, with distinct names for footer inks.
  *
  * Exposed separately from {@link printThemeFitReport} so a host can put
  * the same rows somewhere other than the console.
@@ -223,7 +225,7 @@ export interface ThemeFitLint {
     id: "action-anchor-inversion" | "action-canvas-separation" | "apca-target-unmet" | "link-hover-ordering";
     /** Lints describe design-quality hazards, not validation failures. */
     severity: "warning";
-    /** Semantic token IDs or settable property names, recommended retune target first. */
+    /** Semantic tokens, named footer inks, or settable properties, with the retune target first. */
     tokens: string[];
     /** The measured number the lint fired on (ΔE-OK, or an Lc deficit). */
     measured: number;
@@ -248,7 +250,7 @@ export interface ThemeFitDataPaletteLint {
     message: string;
 }
 /** Runtime validation/comparison vocabulary used by the exported field descriptors. */
-export type ThemeFitFieldKind = "anchor" | "anchor-record" | "apca" | "boolean" | "component-apca" | "component-property-array" | "component-property-name" | "component-property-value" | "contrast-ground" | "data-palette-record" | "explicit" | "fit-lint-id" | "fit-lint-token-array" | "lint-array" | "message" | "number" | "paint-record" | "pairing" | "palette-lint-id" | "palette-lint-record" | "report-array" | "scheme" | "semantic" | "semantic-array" | "series-pair" | "simulation" | "string" | "string-array" | "token-array" | "warning";
+export type ThemeFitFieldKind = "anchor" | "anchor-record" | "apca" | "boolean" | "component-apca" | "component-property-array" | "component-property-name" | "component-property-value" | "contrast-ground" | "data-palette-record" | "explicit" | "fit-lint-id" | "fit-lint-token-array" | "lint-array" | "message" | "number" | "optional-token-array" | "paint-record" | "pairing" | "palette-lint-id" | "palette-lint-record" | "report-array" | "scheme" | "semantic" | "semantic-array" | "series-pair" | "simulation" | "string" | "string-array" | "token-array" | "warning";
 /** One runtime field descriptor used by fit-suite validation and comparison. */
 export interface ThemeFitFieldDescriptor<Field extends PropertyKey = PropertyKey> {
     readonly field: Field;

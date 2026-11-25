@@ -115,6 +115,102 @@
       "targetLc": 75
     },
     {
+      "name": "--esp-badge-link-background",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Resting fill of a linked badge. Defaults to `var(--esp-color-background)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-background)"
+    },
+    {
+      "name": "--esp-badge-link-border-color",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Resting border of a linked badge. Defaults to `var(--esp-color-link)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link)"
+    },
+    {
+      "name": "--esp-badge-link-color",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Resting ink of a linked badge. Defaults to `var(--esp-color-link)`. The theme fits this ink against the resting fill at APCA Lc 75 when either property is set.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link)",
+      "pairsWith": "--esp-badge-link-background",
+      "targetLc": 75
+    },
+    {
+      "name": "--esp-badge-link-focus-background",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Focus fill of a linked badge. Defaults to `var(--esp-color-link-hover-bg)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link-hover-bg)"
+    },
+    {
+      "name": "--esp-badge-link-focus-border-color",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Focus border of a linked badge. Defaults to `var(--esp-color-link-hover)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link-hover)"
+    },
+    {
+      "name": "--esp-badge-link-focus-color",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Keyboard focus ink of a linked badge inside the light DOM of `esp-root`. Defaults to `var(--esp-color-link-hover)`. The theme fits this ink against the focus fill at APCA Lc 75 when either property is set.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link-hover)",
+      "pairsWith": "--esp-badge-link-focus-background",
+      "targetLc": 75
+    },
+    {
+      "name": "--esp-badge-link-focus-ring-color",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Color of the outer keyboard focus ring on a badge inside a light-DOM anchor marked `data-esp-badge-link`. Defaults to `var(--esp-color-link)`. Choose a color with at least 3:1 contrast against the surface surrounding the badge.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link)"
+    },
+    {
+      "name": "--esp-badge-link-hover-background",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Hover fill of a linked badge. Defaults to `var(--esp-color-link-hover-bg)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link-hover-bg)"
+    },
+    {
+      "name": "--esp-badge-link-hover-border-color",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Hover border of a linked badge. Defaults to `var(--esp-color-link-hover)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link-hover)"
+    },
+    {
+      "name": "--esp-badge-link-hover-color",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Hover ink of a linked badge. Defaults to `var(--esp-color-link-hover)`. The theme fits this ink against the hover fill at APCA Lc 75 when either property is set.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link-hover)",
+      "pairsWith": "--esp-badge-link-hover-background",
+      "targetLc": 75
+    },
+    {
       "name": "--esp-blockquote-bar-color",
       "category": "shared-hook",
       "description": "Color of the quote's inline-start border. Defaults to `var(--esp-color-border)`.",
@@ -220,6 +316,17 @@
       "unit": "rem",
       "min": 0.5,
       "max": 2
+    },
+    {
+      "name": "--esp-breadcrumb-separator-stroke-width",
+      "category": "component",
+      "component": "esp-breadcrumb",
+      "description": "Built-in line mark weight, from 0.5 to 6 in SVG units. Defaults to `2`.",
+      "settable": true,
+      "syntax": "number",
+      "default": "2",
+      "min": 0.5,
+      "max": 6
     },
     {
       "name": "--esp-button-group-divider",
@@ -426,6 +533,14 @@
           "state": "default",
           "label": "presence border",
           "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-badge",
+          "part": "badge",
+          "state": "default",
+          "label": "linked badge default fill",
+          "folder": "badge"
         },
         {
           "token": "--esp-color-background",
@@ -3975,6 +4090,22 @@
         },
         {
           "token": "--esp-color-link",
+          "component": "esp-badge",
+          "part": "badge",
+          "state": "default",
+          "label": "linked badge default border",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-badge",
+          "part": "badge",
+          "state": "default",
+          "label": "linked badge default ink",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-link",
           "component": "esp-breadcrumb",
           "part": "a",
           "state": "default",
@@ -4199,6 +4330,14 @@
         },
         {
           "token": "--esp-color-link",
+          "component": "esp-root",
+          "part": "badge",
+          "state": "focus-visible",
+          "label": "linked badge focus visible outline",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-link",
           "component": "esp-status-indicator",
           "part": "indicator",
           "state": "focus-visible",
@@ -4268,6 +4407,22 @@
       "category": "root-theme",
       "description": "",
       "paints": [
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-badge",
+          "part": "badge",
+          "state": "hover",
+          "label": "linked badge hover border",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-badge",
+          "part": "badge",
+          "state": "hover",
+          "label": "linked badge hover ink",
+          "folder": "badge"
+        },
         {
           "token": "--esp-color-link-hover",
           "component": "esp-breadcrumb",
@@ -4347,6 +4502,22 @@
           "state": "hover",
           "label": "footer link hover ink",
           "folder": "root"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-root",
+          "part": "badge",
+          "state": "focus-visible",
+          "label": "linked badge focus visible border",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-root",
+          "part": "badge",
+          "state": "focus-visible",
+          "label": "linked badge focus visible ink",
+          "folder": "root"
         }
       ]
     },
@@ -4355,6 +4526,14 @@
       "category": "root-theme",
       "description": "",
       "paints": [
+        {
+          "token": "--esp-color-link-hover-bg",
+          "component": "esp-badge",
+          "part": "badge",
+          "state": "hover",
+          "label": "linked badge hover fill",
+          "folder": "badge"
+        },
         {
           "token": "--esp-color-link-hover-bg",
           "component": "esp-breadcrumb",
@@ -4409,6 +4588,14 @@
           "part": "link",
           "state": "hover",
           "label": "footer link hover background",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-link-hover-bg",
+          "component": "esp-root",
+          "part": "badge",
+          "state": "focus-visible",
+          "label": "linked badge focus visible fill",
           "folder": "root"
         },
         {
@@ -6549,13 +6736,13 @@
       "name": "--esp-footer-focus-outline",
       "category": "component",
       "component": "esp-footer",
-      "description": "Focus-visible outline for footer links. Defaults to `2px solid var(--esp-footer-link-color, var(--esp-color-link))`."
+      "description": "Focus-visible outline for footer links. Defaults to a 2px solid outline in the footer link color."
     },
     {
       "name": "--esp-footer-heading-color",
       "category": "component",
       "component": "esp-footer",
-      "description": "Heading and configured-brand color. Defaults to `var(--esp-color-headings)`."
+      "description": "Heading and configured-brand color. The theme fits its headings color to the default footer surface."
     },
     {
       "name": "--esp-footer-heading-font-size",
@@ -6599,7 +6786,7 @@
       "name": "--esp-footer-link-color",
       "category": "component",
       "component": "esp-footer",
-      "description": "Link color. Defaults to `var(--esp-color-link)`."
+      "description": "Link color. The theme fits its link color to the default footer surface."
     },
     {
       "name": "--esp-footer-link-decoration",

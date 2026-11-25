@@ -46,6 +46,7 @@ import { LitElement } from "lit";
  * to recolor a single icon.
  * @cssprop --esp-breadcrumb-separator-size - Width and height of a separator icon.
  * Defaults to `var(--esp-size-normal-to-medium)`. The settable range is 0.5rem to 2rem.
+ * @cssprop --esp-breadcrumb-separator-stroke-width - Built-in line mark weight, from 0.5 to 6 in SVG units. Defaults to `2`.
  * @docPageTitle Breadcrumb
  * @docUrl /components/breadcrumbs/breadcrumb
  * @menuGroup Navigation

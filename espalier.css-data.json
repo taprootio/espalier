@@ -70,6 +70,46 @@
       "description": "Text color of a neutral badge. Defaults to `var(--esp-color-text)`. The theme fits it against the neutral badge background at APCA Lc 75 when either property is set in the theme."
     },
     {
+      "name": "--esp-badge-link-background",
+      "description": "Resting fill of a linked badge. Defaults to `var(--esp-color-background)`."
+    },
+    {
+      "name": "--esp-badge-link-border-color",
+      "description": "Resting border of a linked badge. Defaults to `var(--esp-color-link)`."
+    },
+    {
+      "name": "--esp-badge-link-color",
+      "description": "Resting ink of a linked badge. Defaults to `var(--esp-color-link)`. The theme fits this ink against the resting fill at APCA Lc 75 when either property is set."
+    },
+    {
+      "name": "--esp-badge-link-focus-background",
+      "description": "Focus fill of a linked badge. Defaults to `var(--esp-color-link-hover-bg)`."
+    },
+    {
+      "name": "--esp-badge-link-focus-border-color",
+      "description": "Focus border of a linked badge. Defaults to `var(--esp-color-link-hover)`."
+    },
+    {
+      "name": "--esp-badge-link-focus-color",
+      "description": "Keyboard focus ink of a linked badge inside the light DOM of `esp-root`. Defaults to `var(--esp-color-link-hover)`. The theme fits this ink against the focus fill at APCA Lc 75 when either property is set."
+    },
+    {
+      "name": "--esp-badge-link-focus-ring-color",
+      "description": "Color of the outer keyboard focus ring on a badge inside a light-DOM anchor marked `data-esp-badge-link`. Defaults to `var(--esp-color-link)`. Choose a color with at least 3:1 contrast against the surface surrounding the badge."
+    },
+    {
+      "name": "--esp-badge-link-hover-background",
+      "description": "Hover fill of a linked badge. Defaults to `var(--esp-color-link-hover-bg)`."
+    },
+    {
+      "name": "--esp-badge-link-hover-border-color",
+      "description": "Hover border of a linked badge. Defaults to `var(--esp-color-link-hover)`."
+    },
+    {
+      "name": "--esp-badge-link-hover-color",
+      "description": "Hover ink of a linked badge. Defaults to `var(--esp-color-link-hover)`. The theme fits this ink against the hover fill at APCA Lc 75 when either property is set."
+    },
+    {
       "name": "--esp-blockquote-bar-color",
       "description": "Color of the quote's inline-start border. Defaults to `var(--esp-color-border)`."
     },
@@ -120,6 +160,10 @@
     {
       "name": "--esp-breadcrumb-separator-size",
       "description": "Width and height of a separator icon. Defaults to `var(--esp-size-normal-to-medium)`. The settable range is 0.5rem to 2rem."
+    },
+    {
+      "name": "--esp-breadcrumb-separator-stroke-width",
+      "description": "Built-in line mark weight, from 0.5 to 6 in SVG units. Defaults to `2`."
     },
     {
       "name": "--esp-button-group-divider",
@@ -731,11 +775,11 @@
     },
     {
       "name": "--esp-footer-focus-outline",
-      "description": "Focus-visible outline for footer links. Defaults to `2px solid var(--esp-footer-link-color, var(--esp-color-link))`."
+      "description": "Focus-visible outline for footer links. Defaults to a 2px solid outline in the footer link color."
     },
     {
       "name": "--esp-footer-heading-color",
-      "description": "Heading and configured-brand color. Defaults to `var(--esp-color-headings)`."
+      "description": "Heading and configured-brand color. The theme fits its headings color to the default footer surface."
     },
     {
       "name": "--esp-footer-heading-font-size",
@@ -751,7 +795,7 @@
     },
     {
       "name": "--esp-footer-link-color",
-      "description": "Link color. Defaults to `var(--esp-color-link)`."
+      "description": "Link color. The theme fits its link color to the default footer surface."
     },
     {
       "name": "--esp-footer-link-decoration",

@@ -9,6 +9,16 @@ export type EspalierBadgeSize = "small" | "medium";
  * constrains them. Leave enough inline space for critical status text
  * that must remain fully visible.
  *
+ * Put a badge inside an anchor and set `linked` for link styling. A
+ * small chain mark identifies the link without relying on color. In the
+ * light DOM under `esp-root`, add `data-esp-badge-link` to an anchor that
+ * contains only the badge to put the interaction paint and focus ring on it.
+ * The anchor owns navigation and keyboard focus.
+ *
+ * ```html
+ * <a href="#badge" data-esp-badge-link><esp-badge linked>Soups</esp-badge></a>
+ * ```
+ *
  * ```html
  * <div style="display: flex; flex-wrap: wrap; gap: var(--esp-size-tiny);">
  *   <esp-badge>Draft</esp-badge>
@@ -28,6 +38,33 @@ export type EspalierBadgeSize = "small" | "medium";
  * @cssprop --esp-badge-color - Text color of a neutral badge. Defaults to
  * `var(--esp-color-text)`. The theme fits it against the neutral badge
  * background at APCA Lc 75 when either property is set in the theme.
+ * @cssprop --esp-badge-link-background - Resting fill of a linked badge.
+ * Defaults to `var(--esp-color-background)`.
+ * @cssprop --esp-badge-link-border-color - Resting border of a linked badge.
+ * Defaults to `var(--esp-color-link)`.
+ * @cssprop --esp-badge-link-color - Resting ink of a linked badge.
+ * Defaults to `var(--esp-color-link)`. The theme fits this ink against
+ * the resting fill at APCA Lc 75 when either property is set.
+ * @cssprop --esp-badge-link-hover-background - Hover fill of a linked badge.
+ * Defaults to `var(--esp-color-link-hover-bg)`.
+ * @cssprop --esp-badge-link-hover-border-color - Hover border of a linked badge.
+ * Defaults to `var(--esp-color-link-hover)`.
+ * @cssprop --esp-badge-link-hover-color - Hover ink of a linked badge.
+ * Defaults to `var(--esp-color-link-hover)`. The theme fits this ink
+ * against the hover fill at APCA Lc 75 when either property is set.
+ * @cssprop --esp-badge-link-focus-background - Focus fill of a linked badge.
+ * Defaults to `var(--esp-color-link-hover-bg)`.
+ * @cssprop --esp-badge-link-focus-border-color - Focus border of a linked badge.
+ * Defaults to `var(--esp-color-link-hover)`.
+ * @cssprop --esp-badge-link-focus-color - Keyboard focus ink of a linked badge
+ * inside the light DOM of `esp-root`.
+ * Defaults to `var(--esp-color-link-hover)`.
+ * The theme fits this ink against the focus fill at APCA Lc 75 when either
+ * property is set.
+ * @cssprop --esp-badge-link-focus-ring-color - Color of the outer keyboard
+ * focus ring on a badge inside a light-DOM anchor marked `data-esp-badge-link`.
+ * Defaults to `var(--esp-color-link)`. Choose a color with at least 3:1
+ * contrast against the surface surrounding the badge.
  * @cssprop --esp-badge-border-color - Border color of a neutral badge.
  * Defaults to `var(--esp-color-border)`.
  * @cssprop --esp-badge-border-radius - Border radius of the badge
@@ -52,6 +89,8 @@ export declare class EspalierBadge extends EspalierElementBase {
      */
     get size(): EspalierBadgeSize;
     set size(value: EspalierBadgeSize | string | null);
+    /** Use the linked color set in place of the neutral and intent colors inside a native anchor. */
+    linked: boolean;
     protected render(): import("lit-html").TemplateResult<1>;
     static styles: import("lit").CSSResult[];
 }

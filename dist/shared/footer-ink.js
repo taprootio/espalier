@@ -1,0 +1,1 @@
+const o={headings:"--_esp-footer-fitted-heading-color",link:"--_esp-footer-fitted-link-color"},e="--_esp-footer-ink-mode",t="footer-heading-ink",n="footer-link-ink";export{t as FOOTER_HEADING_INK,e as FOOTER_INK_MODE,o as FOOTER_INK_PROPERTIES,n as FOOTER_LINK_INK};

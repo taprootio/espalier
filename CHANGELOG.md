@@ -1,3 +1,12 @@
+# 7.5.0
+
+Refine footer contrast, personalize breadcrumb separators, and style linked badges.
+
+- Footer headings and links use branded colors fitted to the default raised footer surface in each scheme and context. Theme fit reports expose the requested and emitted colors for that surface.
+- Set `--esp-breadcrumb-separator-stroke-width` to adjust built-in line marks. Directional marks mirror in right-to-left trails, including custom marks carrying `data-mirror-rtl`.
+- Set `linked` on a badge inside an anchor for a decorative link mark and separate fill, border, and ink in the resting, hover, and keyboard focus states. Theme fitting measures the ink against the fill for each state.
+- For an anchor in the light DOM under `esp-root` whose only content is a badge, add `data-esp-badge-link` to keep interaction paint on the rounded badge. Set `--esp-badge-link-focus-ring-color` independently of focus ink. The outside ring defaults to the link color.
+
 # 7.3.0
 
 Theme individual component details by color scheme and context, and see where semantic colors are painted.
