@@ -19,6 +19,11 @@ export interface PaintEntry {
     state: string;
     kind: PaintKind;
     flags: readonly string[];
+    /**
+     * Feature flags that turn this entry off when present, for two paints that cannot both render
+     * (a focus glow and a focus outline). `flags` stay literal requirements.
+     */
+    excludeFlags?: readonly string[];
     navigation?: Partial<PaintNavigationFact>;
     indicator?: "blurred-shadow";
     /** Paint coverage applied outside the declared color, such as SVG stroke-opacity. Defaults to 1. */

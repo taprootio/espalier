@@ -122,12 +122,24 @@
       "description": "The quote's font family: `body`, `heading` or `monospace`. Unset by default, so the quote keeps the surrounding text's family. Takes effect only through a theme's `componentProperties`, which maps the keyword; a raw CSS declaration alone does nothing."
     },
     {
+      "name": "--esp-blockquote-frame",
+      "description": "Where the quote draws its bar: `bar` (the inline-start side only) or `full` (all four sides, in the bar width and color). Defaults to `bar`. Takes effect only through a theme's `componentProperties`, which maps the keyword."
+    },
+    {
       "name": "--esp-blockquote-glyph-color",
       "description": "Ink of the opening quote mark. Defaults to `var(--esp-blockquote-bar-color, var(--esp-color-border))`."
     },
     {
+      "name": "--esp-blockquote-glyph-size",
+      "description": "Size of the opening quote mark, from `0` to `2.5em`. The padding that clears the mark follows it, and `0` hides the mark and leaves only the bar's padding. Defaults to `1.6em`."
+    },
+    {
       "name": "--esp-blockquote-shadow",
       "description": "The quote's shadow: `none`, `1`, `2` or `3` as a theme elevation step. Defaults to `none`."
+    },
+    {
+      "name": "--esp-blockquote-surface",
+      "description": "Which of the zone's own layers fills the quote: `layer1`, `layer2` or `background`. Defaults to `layer1`. Takes effect only through a theme's `componentProperties`, which maps the keyword."
     },
     {
       "name": "--esp-box-background",
@@ -182,8 +194,28 @@
       "description": "The button's border width, from `0` to `0.5rem`. Defaults to `--esp-field-border-width`, then `1px`."
     },
     {
+      "name": "--esp-button-focus-color",
+      "description": "Color of an outline drawn around the button when it takes keyboard focus. Setting it replaces the soft focus glow for buttons with this outline. Unset keeps the glow. Takes effect only through a theme's `componentProperties`, which sets the private toggle that turns the outline on; a raw CSS declaration alone does nothing."
+    },
+    {
+      "name": "--esp-button-focus-offset",
+      "description": "Gap between the button and its focus outline, from `0` to `0.5rem`. Defaults to `0.125rem`. Applies only when `--esp-button-focus-color` is set."
+    },
+    {
+      "name": "--esp-button-focus-width",
+      "description": "Width of the focus outline, from `0.0625rem` to `0.25rem`. Defaults to `0.125rem`. Applies only when `--esp-button-focus-color` is set."
+    },
+    {
       "name": "--esp-button-group-divider",
       "description": "The border style between grouped buttons. Defaults to `1px dotted var(--esp-color-border)`."
+    },
+    {
+      "name": "--esp-button-hover-offset",
+      "description": "How far the button moves up and left while hovered, from `0` to `0.5rem`. A disabled button does not move, a press wins over the hover, and reduced motion skips the move. Takes effect only through a theme's `componentProperties`, which sets the toggle the move reads; a raw CSS declaration alone does nothing. Defaults to `0`."
+    },
+    {
+      "name": "--esp-button-hover-shadow",
+      "description": "The button's shadow while hovered: `none`, `1`, `2` or `3` as a theme elevation step. Unset keeps the resting `--esp-button-shadow`. A press still drops the shadow. It does not apply to `incognito` buttons, which have no resting shadow; the hover offset does."
     },
     {
       "name": "--esp-button-incognito-padding",
@@ -228,6 +260,14 @@
     {
       "name": "--esp-code-border-style",
       "description": "Border style of inline code and `pre` blocks: `dotted`, `dashed`, `solid` or `none`. Defaults to `dotted`."
+    },
+    {
+      "name": "--esp-code-border-width",
+      "description": "Border width of inline code, `pre` blocks and `tag` list numbers, from `0` to `0.25rem`. Defaults to `0.0625rem`."
+    },
+    {
+      "name": "--esp-code-shadow",
+      "description": "Shadow of inline code and `tag` list numbers: `none`, `1`, `2` or `3` as a theme elevation step. Not applied to `pre` blocks. Defaults to `none`."
     },
     {
       "name": "--esp-color-action-background",
@@ -820,6 +860,10 @@
     {
       "name": "--esp-footer-focus-outline",
       "description": "Focus-visible outline for footer links. Defaults to a 2px solid outline in the footer link color."
+    },
+    {
+      "name": "--esp-footer-heading-background",
+      "description": "Fill behind the footer's headings, both slotted headings and link-group headings, with a small inline and block padding. Unset draws no fill. Setting it fits the default heading ink to the fill instead of the footer surface; `--esp-footer-heading-color` still wins. Takes effect only through a theme's `componentProperties`, which sets the private toggle that turns the fill on; a raw CSS declaration alone does nothing."
     },
     {
       "name": "--esp-footer-heading-color",
@@ -1616,6 +1660,10 @@
     {
       "name": "--esp-menu-top-offset",
       "description": "Top offset for drawers below fixed headers."
+    },
+    {
+      "name": "--esp-ordered-list-marker-frame",
+      "description": "How native light-DOM ordered lists draw their numbers: `plain` (the browser's marker) or `tag` (each number as an inline-code tag, in the code fill, border, color and shadow and the code font; an authored `--esp-list-marker-color` colors the number). In `tag` mode Espalier owns the marker geometry of the `ol > li` items: consumer `overflow`, `list-style` and `::before` on those items are not supported, and a per-list `--esp-ordered-list-marker-style` override does not change a tag list's numbers. Labels of up to three characters align in the gutter and longer ones grow outward. Lists using `li[value]`, `reversed`, `lower-roman` or `upper-roman` styles, a `type` or `role=\"list\"` keep their native markers. Defaults to `plain`. Takes effect only through a theme's `componentProperties`, which maps the keyword."
     },
     {
       "name": "--esp-ordered-list-marker-style",

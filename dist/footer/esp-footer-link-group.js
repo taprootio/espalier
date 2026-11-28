@@ -1,16 +1,16 @@
-var n=function(o,e,r,a){var s=arguments.length,l=s<3?e:a===null?a=Object.getOwnPropertyDescriptor(e,r):a,p;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")l=Reflect.decorate(o,e,r,a);else for(var g=o.length-1;g>=0;g--)(p=o[g])&&(l=(s<3?p(l):s>3?p(e,r,l):p(e,r))||l);return s>3&&l&&Object.defineProperty(e,r,l),l};import{FooterAlignmentController as m,footerAlignmentStyles as k,footerAlignmentHostStyles as v}from"../shared/footer-alignment.js";import{css as b,html as d,nothing as c}from"lit";import{customElement as x,property as i}from"lit/decorators.js";import{footerHeadingFit as A,footerLinkFit as f}from"../shared/footer-ink-styles.js";import{EspalierElementBase as u}from"../shared/esp-element-base.js";const h="esp-footer-link-group-heading";let t=class extends u{constructor(){super(...arguments),this.alignment=new m(this,"group"),this.heading=""}get inlineAlign(){return this.alignment.get("inline-align")}set inlineAlign(e){this.alignment.set("inlineAlign","inline-align",e,"placement")}get inlineAlignWrapped(){return this.alignment.get("inline-align-wrapped")}set inlineAlignWrapped(e){this.alignment.set("inlineAlignWrapped","inline-align-wrapped",e,"placement")}get inlineAlignStacked(){return this.alignment.get("inline-align-stacked")}set inlineAlignStacked(e){this.alignment.set("inlineAlignStacked","inline-align-stacked",e,"placement")}get blockAlign(){return this.alignment.get("block-align")}set blockAlign(e){this.alignment.set("blockAlign","block-align",e,"placement")}get blockAlignWrapped(){return this.alignment.get("block-align-wrapped")}set blockAlignWrapped(e){this.alignment.set("blockAlignWrapped","block-align-wrapped",e,"placement")}get blockAlignStacked(){return this.alignment.get("block-align-stacked")}set blockAlignStacked(e){this.alignment.set("blockAlignStacked","block-align-stacked",e,"placement")}get textAlign(){return this.alignment.get("text-align")}set textAlign(e){this.alignment.set("textAlign","text-align",e,"text")}get textAlignWrapped(){return this.alignment.get("text-align-wrapped")}set textAlignWrapped(e){this.alignment.set("textAlignWrapped","text-align-wrapped",e,"text")}get textAlignStacked(){return this.alignment.get("text-align-stacked")}set textAlignStacked(e){this.alignment.set("textAlignStacked","text-align-stacked",e,"text")}render(){return d`
+var n=function(o,e,r,a){var s=arguments.length,l=s<3?e:a===null?a=Object.getOwnPropertyDescriptor(e,r):a,p;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")l=Reflect.decorate(o,e,r,a);else for(var g=o.length-1;g>=0;g--)(p=o[g])&&(l=(s<3?p(l):s>3?p(e,r,l):p(e,r))||l);return s>3&&l&&Object.defineProperty(e,r,l),l};import{FooterAlignmentController as m,footerAlignmentStyles as k,footerAlignmentHostStyles as v}from"../shared/footer-alignment.js";import{css as b,html as d,nothing as c}from"lit";import{customElement as x,property as i}from"lit/decorators.js";import{footerHeadingFit as A,footerLinkFit as f}from"../shared/footer-ink-styles.js";import{EspalierElementBase as h}from"../shared/esp-element-base.js";const u="esp-footer-link-group-heading";let t=class extends h{constructor(){super(...arguments),this.alignment=new m(this,"group"),this.heading=""}get inlineAlign(){return this.alignment.get("inline-align")}set inlineAlign(e){this.alignment.set("inlineAlign","inline-align",e,"placement")}get inlineAlignWrapped(){return this.alignment.get("inline-align-wrapped")}set inlineAlignWrapped(e){this.alignment.set("inlineAlignWrapped","inline-align-wrapped",e,"placement")}get inlineAlignStacked(){return this.alignment.get("inline-align-stacked")}set inlineAlignStacked(e){this.alignment.set("inlineAlignStacked","inline-align-stacked",e,"placement")}get blockAlign(){return this.alignment.get("block-align")}set blockAlign(e){this.alignment.set("blockAlign","block-align",e,"placement")}get blockAlignWrapped(){return this.alignment.get("block-align-wrapped")}set blockAlignWrapped(e){this.alignment.set("blockAlignWrapped","block-align-wrapped",e,"placement")}get blockAlignStacked(){return this.alignment.get("block-align-stacked")}set blockAlignStacked(e){this.alignment.set("blockAlignStacked","block-align-stacked",e,"placement")}get textAlign(){return this.alignment.get("text-align")}set textAlign(e){this.alignment.set("textAlign","text-align",e,"text")}get textAlignWrapped(){return this.alignment.get("text-align-wrapped")}set textAlignWrapped(e){this.alignment.set("textAlignWrapped","text-align-wrapped",e,"text")}get textAlignStacked(){return this.alignment.get("text-align-stacked")}set textAlignStacked(e){this.alignment.set("textAlignStacked","text-align-stacked",e,"text")}render(){return d`
       <div class="alignment-scope">
         <nav
           class="alignment-content"
           part="nav"
-          aria-labelledby=${this.heading?h:c}
+          aria-labelledby=${this.heading?u:c}
           aria-label=${this.heading?c:"Footer links"}
         >
-          ${this.heading?d`<h2 part="heading" id=${h}>${this.heading}</h2>`:c}
+          ${this.heading?d`<h2 part="heading" id=${u}>${this.heading}</h2>`:c}
           <div part="links" class="links"><slot></slot></div>
         </nav>
       </div>
-    `}};t.styles=[...u.styles,k,v,b`
+    `}};t.styles=[...h.styles,k,v,b`
       :host {
         display: block;
         min-inline-size: 0;
@@ -35,7 +35,11 @@ var n=function(o,e,r,a){var s=arguments.length,l=s<3?e:a===null?a=Object.getOwnP
       h2 {
         ${A}
         margin: 0;
-        color: var(--esp-footer-heading-color, var(--_esp-footer-local-fitted-heading-color, var(--esp-color-headings)));
+        color: var(--esp-footer-heading-color, var(--_esp-footer-heading-fill-ink, var(--_esp-footer-local-fitted-heading-color, var(--esp-color-headings))));
+        
+        background-color: var(--_esp-footer-heading-fill-on) var(--esp-footer-heading-background, transparent);
+        padding-block: var(--_esp-footer-heading-fill-on) var(--esp-size-tiny);
+        padding-inline: var(--_esp-footer-heading-fill-on) var(--esp-size-small);
         font-family: var(
           --_esp-font-headings-effective,
           var(

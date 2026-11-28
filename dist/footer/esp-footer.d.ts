@@ -214,6 +214,7 @@ import "./esp-footer-link-group.js";
  * @cssprop --esp-footer-background - Base footer color. Defaults to `var(--esp-color-layer-2)`.
  * @cssprop --esp-footer-color - Body text color. Defaults to `var(--esp-color-text)`.
  * @cssprop --esp-footer-heading-color - Heading and configured-brand color. The theme fits its headings color to the default footer surface.
+ * @cssprop --esp-footer-heading-background - Fill behind the footer's headings, both slotted headings and link-group headings, with a small inline and block padding. Unset draws no fill. Setting it fits the default heading ink to the fill instead of the footer surface; `--esp-footer-heading-color` still wins. Takes effect only through a theme's `componentProperties`, which sets the private toggle that turns the fill on; a raw CSS declaration alone does nothing.
  * @cssprop --esp-footer-heading-size - Size step for link-group headings and slotted `h2` headings: `small`, `normal`, `medium`, `big`, or `large`. Defaults to `normal`.
  * @cssprop --esp-footer-heading-font-size - Font size derived from the authored heading step. Defaults to `var(--esp-type-normal)`.
  * @cssprop --esp-footer-link-color - Link color. The theme fits its link color to the default footer surface.

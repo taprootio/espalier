@@ -82,6 +82,13 @@ export type CompiledFontPlan = {
     /** UTF-8 byte size of `css`, convenient for static-site budget checks. */
     byteLength: number;
 };
+/**
+ * The face bold body text uses, or null when there is none to add (ESP0274, ADR-027). It is the
+ * face CSS font matching picks for the `bolder` weight over the body weight among the family's
+ * faces, the body face included, and it counts only when it is heavier than the body face. A body
+ * of 900 or more keeps its weight under `bolder`, so it adds nothing.
+ */
+export declare function boldCompanionWeight(bodyWeight: number, availableWeights: readonly number[]): number | null;
 /** Return the stable source-map key for a requested target face. */
 export declare function fontFaceRequestKey(family: string, weight: number, style?: FontPlanStyle): string;
 /** Return the fallback base indexes used for one Google Fonts category. */

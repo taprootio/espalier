@@ -242,12 +242,35 @@
       ]
     },
     {
+      "name": "--esp-blockquote-frame",
+      "category": "shared-hook",
+      "description": "Where the quote draws its bar: `bar` (the inline-start side only) or `full` (all four sides, in the bar width and color). Defaults to `bar`. Takes effect only through a theme's `componentProperties`, which maps the keyword.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "bar",
+      "allowedValues": [
+        "bar",
+        "full"
+      ]
+    },
+    {
       "name": "--esp-blockquote-glyph-color",
       "category": "shared-hook",
       "description": "Ink of the opening quote mark. Defaults to `var(--esp-blockquote-bar-color, var(--esp-color-border))`.",
       "settable": true,
       "syntax": "color",
       "default": "var(--esp-blockquote-bar-color, var(--esp-color-border))"
+    },
+    {
+      "name": "--esp-blockquote-glyph-size",
+      "category": "shared-hook",
+      "description": "Size of the opening quote mark, from `0` to `2.5em`. The padding that clears the mark follows it, and `0` hides the mark and leaves only the bar's padding. Defaults to `1.6em`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "1.6em",
+      "unit": "em",
+      "min": 0,
+      "max": 2.5
     },
     {
       "name": "--esp-blockquote-shadow",
@@ -261,7 +284,22 @@
         "1",
         "2",
         "3"
-      ]
+      ],
+      "paintOnly": true
+    },
+    {
+      "name": "--esp-blockquote-surface",
+      "category": "shared-hook",
+      "description": "Which of the zone's own layers fills the quote: `layer1`, `layer2` or `background`. Defaults to `layer1`. Takes effect only through a theme's `componentProperties`, which maps the keyword.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "layer1",
+      "allowedValues": [
+        "layer1",
+        "layer2",
+        "background"
+      ],
+      "paintOnly": true
     },
     {
       "name": "--esp-box-background",
@@ -298,7 +336,8 @@
         "1",
         "2",
         "3"
-      ]
+      ],
+      "paintOnly": true
     },
     {
       "name": "--esp-breadcrumb-color",
@@ -387,10 +426,74 @@
       "max": 0.5
     },
     {
+      "name": "--esp-button-focus-color",
+      "category": "component",
+      "component": "esp-button",
+      "description": "Color of an outline drawn around the button when it takes keyboard focus. Setting it replaces the soft focus glow for buttons with this outline. Unset keeps the glow. Takes effect only through a theme's `componentProperties`, which sets the private toggle that turns the outline on; a raw CSS declaration alone does nothing.",
+      "settable": true,
+      "syntax": "color",
+      "pairsWith": "--esp-color-background",
+      "targetLc": 60
+    },
+    {
+      "name": "--esp-button-focus-offset",
+      "category": "component",
+      "component": "esp-button",
+      "description": "Gap between the button and its focus outline, from `0` to `0.5rem`. Defaults to `0.125rem`. Applies only when `--esp-button-focus-color` is set.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0.125rem",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.5,
+      "paintOnly": true
+    },
+    {
+      "name": "--esp-button-focus-width",
+      "category": "component",
+      "component": "esp-button",
+      "description": "Width of the focus outline, from `0.0625rem` to `0.25rem`. Defaults to `0.125rem`. Applies only when `--esp-button-focus-color` is set.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0.125rem",
+      "unit": "rem",
+      "min": 0.0625,
+      "max": 0.25,
+      "paintOnly": true
+    },
+    {
       "name": "--esp-button-group-divider",
       "category": "component",
       "component": "esp-button-group",
       "description": "The border style between grouped buttons. Defaults to `1px dotted var(--esp-color-border)`."
+    },
+    {
+      "name": "--esp-button-hover-offset",
+      "category": "component",
+      "component": "esp-button",
+      "description": "How far the button moves up and left while hovered, from `0` to `0.5rem`. A disabled button does not move, a press wins over the hover, and reduced motion skips the move. Takes effect only through a theme's `componentProperties`, which sets the toggle the move reads; a raw CSS declaration alone does nothing. Defaults to `0`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.5,
+      "paintOnly": true
+    },
+    {
+      "name": "--esp-button-hover-shadow",
+      "category": "component",
+      "component": "esp-button",
+      "description": "The button's shadow while hovered: `none`, `1`, `2` or `3` as a theme elevation step. Unset keeps the resting `--esp-button-shadow`. A press still drops the shadow. It does not apply to `incognito` buttons, which have no resting shadow; the hover offset does.",
+      "settable": true,
+      "syntax": "elevation",
+      "allowedValues": [
+        "none",
+        "1",
+        "2",
+        "3"
+      ],
+      "paintOnly": true
     },
     {
       "name": "--esp-button-incognito-padding",
@@ -414,7 +517,8 @@
       "default": "0",
       "unit": "rem",
       "min": 0,
-      "max": 0.5
+      "max": 0.5,
+      "paintOnly": true
     },
     {
       "name": "--esp-button-shadow",
@@ -429,7 +533,8 @@
         "1",
         "2",
         "3"
-      ]
+      ],
+      "paintOnly": true
     },
     {
       "name": "--esp-card-min",
@@ -486,6 +591,34 @@
         "solid",
         "none"
       ]
+    },
+    {
+      "name": "--esp-code-border-width",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Border width of inline code, `pre` blocks and `tag` list numbers, from `0` to `0.25rem`. Defaults to `0.0625rem`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0.0625rem",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.25
+    },
+    {
+      "name": "--esp-code-shadow",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Shadow of inline code and `tag` list numbers: `none`, `1`, `2` or `3` as a theme elevation step. Not applied to `pre` blocks. Defaults to `none`.",
+      "settable": true,
+      "syntax": "elevation",
+      "default": "none",
+      "allowedValues": [
+        "none",
+        "1",
+        "2",
+        "3"
+      ],
+      "paintOnly": true
     },
     {
       "name": "--esp-color-action-background",
@@ -1454,6 +1587,14 @@
         {
           "token": "--esp-color-border",
           "component": "esp-root",
+          "part": "list-tag",
+          "state": "default",
+          "label": "ordered list tag border",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-root",
           "part": "pre",
           "state": "default",
           "label": "code block border",
@@ -1489,6 +1630,14 @@
           "part": "blockquote",
           "state": "default",
           "label": "quote border-inline-start",
+          "folder": "shared"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-root",
+          "part": "blockquote",
+          "state": "default",
+          "label": "quote full frame border",
           "folder": "shared"
         },
         {
@@ -3023,6 +3172,14 @@
         {
           "token": "--esp-color-layer-1",
           "component": "esp-root",
+          "part": "list-tag",
+          "state": "default",
+          "label": "ordered list tag background",
+          "folder": "root"
+        },
+        {
+          "token": "--esp-color-layer-1",
+          "component": "esp-root",
           "part": "pre",
           "state": "default",
           "label": "code block background",
@@ -4522,6 +4679,38 @@
         },
         {
           "token": "--esp-color-link",
+          "component": "esp-button",
+          "part": "esp-field",
+          "state": "default",
+          "label": "outline border",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-button",
+          "part": "esp-field",
+          "state": "default",
+          "label": "outline ink",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-button",
+          "part": "esp-field",
+          "state": "disabled hover or focus-within",
+          "label": "disabled outline border",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-link",
+          "component": "esp-button",
+          "part": "esp-field",
+          "state": "disabled hover or focus-within",
+          "label": "disabled outline ink",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-link",
           "component": "esp-flyout",
           "part": "dynamic",
           "state": "focus",
@@ -4833,6 +5022,22 @@
         },
         {
           "token": "--esp-color-link-hover",
+          "component": "esp-button",
+          "part": "esp-field",
+          "state": "hover or focus-within",
+          "label": "outline hover border",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-link-hover",
+          "component": "esp-button",
+          "part": "esp-field",
+          "state": "hover or focus-within",
+          "label": "outline hover ink",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-link-hover",
           "component": "esp-footer-link-group",
           "part": "host",
           "state": "hover",
@@ -4941,6 +5146,14 @@
           "state": "hover",
           "label": "a hover background",
           "folder": "breadcrumbs"
+        },
+        {
+          "token": "--esp-color-link-hover-bg",
+          "component": "esp-button",
+          "part": "esp-field",
+          "state": "hover or focus-within",
+          "label": "outline hover background",
+          "folder": "button"
         },
         {
           "token": "--esp-color-link-hover-bg",
@@ -5246,9 +5459,9 @@
         {
           "token": "--esp-color-shadow",
           "component": "esp-button",
-          "part": "dynamic",
-          "state": "focus",
-          "label": "control focus ring",
+          "part": "esp-field",
+          "state": "focus-within",
+          "label": "button focus glow",
           "folder": "button"
         },
         {
@@ -5257,6 +5470,22 @@
           "part": "dynamic",
           "state": "focus",
           "label": "contextual focus shadow",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-button",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "own contextual focus shadow",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-button",
+          "part": "dynamic",
+          "state": "focus",
+          "label": "control focus ring",
           "folder": "button"
         },
         {
@@ -5329,6 +5558,15 @@
           "part": "slotted-field",
           "state": "error-focus",
           "label": "error field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-button",
+          "part": "slotted-field",
+          "state": "error-focus",
+          "label": "error button field focus shadow",
           "folder": "form-item",
           "alias": "--esp-field-focus-shadow"
         },
@@ -5428,6 +5666,15 @@
           "part": "slotted-field",
           "state": "warning-focus",
           "label": "warning field focus shadow",
+          "folder": "form-item",
+          "alias": "--esp-field-focus-shadow"
+        },
+        {
+          "token": "--esp-color-shadow",
+          "component": "esp-button",
+          "part": "slotted-field",
+          "state": "warning-focus",
+          "label": "warning button field focus shadow",
           "folder": "form-item",
           "alias": "--esp-field-focus-shadow"
         },
@@ -7390,6 +7637,14 @@
       "description": "Focus-visible outline for footer links. Defaults to a 2px solid outline in the footer link color."
     },
     {
+      "name": "--esp-footer-heading-background",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Fill behind the footer's headings, both slotted headings and link-group headings, with a small inline and block padding. Unset draws no fill. Setting it fits the default heading ink to the fill instead of the footer surface; `--esp-footer-heading-color` still wins. Takes effect only through a theme's `componentProperties`, which sets the private toggle that turns the fill on; a raw CSS declaration alone does nothing.",
+      "settable": true,
+      "syntax": "color"
+    },
+    {
       "name": "--esp-footer-heading-color",
       "category": "component",
       "component": "esp-footer",
@@ -7483,7 +7738,8 @@
       "default": "0.18em",
       "unit": "em",
       "min": 0,
-      "max": 0.5
+      "max": 0.5,
+      "paintOnly": true
     },
     {
       "name": "--esp-footer-link-underline-thickness",
@@ -7498,7 +7754,8 @@
       "max": 0.2,
       "allowedValues": [
         "auto"
-      ]
+      ],
+      "paintOnly": true
     },
     {
       "name": "--esp-footer-padding-block",
@@ -8076,7 +8333,8 @@
       "default": "0.35em",
       "unit": "em",
       "min": 0,
-      "max": 0.6
+      "max": 0.6,
+      "paintOnly": true
     },
     {
       "name": "--esp-image-banner-block-size",
@@ -8673,6 +8931,19 @@
       "description": "Top offset for drawers below fixed headers."
     },
     {
+      "name": "--esp-ordered-list-marker-frame",
+      "category": "component",
+      "component": "esp-root",
+      "description": "How native light-DOM ordered lists draw their numbers: `plain` (the browser's marker) or `tag` (each number as an inline-code tag, in the code fill, border, color and shadow and the code font; an authored `--esp-list-marker-color` colors the number). In `tag` mode Espalier owns the marker geometry of the `ol > li` items: consumer `overflow`, `list-style` and `::before` on those items are not supported, and a per-list `--esp-ordered-list-marker-style` override does not change a tag list's numbers. Labels of up to three characters align in the gutter and longer ones grow outward. Lists using `li[value]`, `reversed`, `lower-roman` or `upper-roman` styles, a `type` or `role=\"list\"` keep their native markers. Defaults to `plain`. Takes effect only through a theme's `componentProperties`, which maps the keyword.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "plain",
+      "allowedValues": [
+        "plain",
+        "tag"
+      ]
+    },
+    {
       "name": "--esp-ordered-list-marker-style",
       "category": "component",
       "component": "esp-root",
@@ -9171,7 +9442,8 @@
       "default": "1px 1px 4px",
       "unit": "rem",
       "min": -3,
-      "max": 3
+      "max": 3,
+      "paintOnly": true
     },
     {
       "name": "--esp-shadow-2",
@@ -9188,7 +9460,8 @@
       "default": "0 2px 8px",
       "unit": "rem",
       "min": -3,
-      "max": 3
+      "max": 3,
+      "paintOnly": true
     },
     {
       "name": "--esp-shadow-3",
@@ -9205,7 +9478,8 @@
       "default": "0 6px 20px",
       "unit": "rem",
       "min": -3,
-      "max": 3
+      "max": 3,
+      "paintOnly": true
     },
     {
       "name": "--esp-size-big",

@@ -1,3 +1,18 @@
+# 7.7.0
+
+Add an outline button, button hover and focus controls, quote and code frames, tagged list numbers and a footer heading fill, and fix quote fonts and footer heading marks.
+
+- Set `outline` on `esp-button` for a transparent button whose border and label use the link colors, with the link hover colors on hover. It keeps the filled button's border width, shadow, hover motion, press and focus outline.
+- Set `--esp-button-hover-offset` to lift a button up and left on hover, `--esp-button-hover-shadow` to change its shadow while hovered, and `--esp-button-focus-color`, `--esp-button-focus-width` and `--esp-button-focus-offset` to draw an outline on keyboard focus in place of the soft glow. A disabled button does not move, a press wins over the hover, and reduced motion skips the move. Theme fit measures the focus outline against the page background and the surface it sits on.
+- Fixed `--esp-blockquote-font-family` not reaching a quote's paragraphs and lists, which kept the body font.
+- Set `--esp-blockquote-frame` to `full` to draw the quote bar on all four sides, `--esp-blockquote-glyph-size` (from `0` to `2.5em`, where `0` hides the opening mark and its padding) and `--esp-blockquote-surface` to fill the quote with `layer1`, `layer2` or `background`.
+- Set `--esp-code-border-width` for inline code and `pre` borders, and `--esp-code-shadow` for inline code.
+- Set `--esp-ordered-list-marker-frame` to `tag` to draw each ordered-list number as an inline-code tag, sized for three characters at a monospace code font. Lists with a `type`, `role="list"`, `reversed` or `li[value]`, or numbered in a Roman marker style, keep their own markers. In `tag` mode Espalier owns the marker geometry of the `ol > li` items: consumer `overflow`, `list-style` and `::before` on those items are not supported.
+- Heading marks no longer reach headings inside `esp-footer`. Set `--esp-footer-heading-background` to fill behind both slotted and link-group footer headings; the default heading ink is fitted to the fill, and `--esp-footer-heading-color` still wins. Paint measurements use the `footerHeadingFill` flag for it, `footerActionOutline` for an outline footer action and `buttonFocusOutline` for the focus outline.
+- The token manifest marks settable properties that can only repaint, never move layout, with `paintOnly`.
+- Theme fit messages for a collision in a `contexts.<name>` that involves the action color no longer advise retuning through `intents`, which a context cannot set. A length that is out of range or written in px now says which unit is accepted, with an example.
+- `compileFontPlan` adds a bold companion face for the body font to `requests`: the face CSS weight matching selects for `bolder`, added only when it is heavier than the body face. It is declared as an ordinary `@font-face`, so it downloads only when a page shows bold body text. Do not preload it.
+
 # 7.6.0
 
 Tune shadows, buttons, quotes, lists, code, navigation and footers through settable properties, and fix several paint and reach details.
