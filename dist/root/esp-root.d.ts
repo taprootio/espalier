@@ -70,6 +70,19 @@ export type { SchemeEvents } from "../shared/bus-events.js";
  * @cssprop --esp-heading-2-color - Color of native light-DOM h2 headings. Defaults to `var(--esp-color-headings)`.
  * @cssprop --esp-heading-3-color - Color of native light-DOM h3 headings. Defaults to `var(--esp-color-headings)`.
  * @cssprop --esp-heading-4-color - Color of native light-DOM h4 headings. Defaults to `var(--esp-color-headings)`.
+ * @cssprop --esp-heading-1-mark-color - Color of a text-decoration mark beneath native light-DOM h1 headings. Unset by default, which paints no mark. Takes effect only through a theme's `componentProperties`, which sets the enable toggle; a raw CSS declaration alone paints nothing.
+ * @cssprop --esp-heading-2-mark-color - Color of a text-decoration mark beneath native light-DOM h2 headings. Unset by default. Theme `componentProperties` only; a raw CSS declaration paints nothing.
+ * @cssprop --esp-heading-3-mark-color - Color of a text-decoration mark beneath native light-DOM h3 headings. Unset by default. Theme `componentProperties` only; a raw CSS declaration paints nothing.
+ * @cssprop --esp-heading-4-mark-color - Color of a text-decoration mark beneath native light-DOM h4 headings. Unset by default. Theme `componentProperties` only; a raw CSS declaration paints nothing.
+ * @cssprop --esp-heading-mark-height - Thickness of the heading mark, from `0` (no visible mark) through thin underlines to `0.6em` (a highlighter). Defaults to `0.35em`.
+ * @cssprop --esp-ordered-list-marker-style - Numbering style of native light-DOM ordered lists: `decimal`, `decimal-leading-zero`, `lower-alpha`, `upper-alpha`, `lower-roman` or `upper-roman`. Defaults to `decimal`.
+ * @cssprop --esp-list-marker-color - Color of list bullets and numbers. Defaults to the list item's text color.
+ * @cssprop --esp-code-border-style - Border style of inline code and `pre` blocks: `dotted`, `dashed`, `solid` or `none`. Defaults to `dotted`.
+ * @cssprop --esp-code-border-color - Border color of inline code and `pre` blocks. Defaults to `var(--esp-color-border)`.
+ * @cssprop --esp-code-background - Background of inline code. Defaults to `var(--esp-color-layer-1)`.
+ * @cssprop --esp-shadow-1-geometry - Offsets and optional blur of the first elevation step, as `<inline> <block> [<blur>]` in `px`, `rem` or `em`. Defaults to `1px 1px 4px`.
+ * @cssprop --esp-shadow-2-geometry - Offsets and optional blur of the second elevation step. Defaults to `0 2px 8px`.
+ * @cssprop --esp-shadow-3-geometry - Offsets and optional blur of the third elevation step. Defaults to `0 6px 20px`.
  * @cssprop --esp-font-brand - Consumer-authored brand family. Emitted only when configured; brand recipes otherwise fall back through headings to `--esp-font-body`.
  * @cssprop --esp-font-menu - Consumer-authored navigation family. Emitted only when configured; menu items otherwise fall back to `--esp-font-body`, never to headings.
  * @cssprop --esp-font-weight-menu - Font weight for horizontal navigation menu items. Defaults to `bold`.

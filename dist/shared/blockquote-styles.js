@@ -1,4 +1,4 @@
-import{css as o,unsafeCSS as i}from"lit";function h(n="blockquote",s){const a=n.trim();if(!a)throw new RangeError("A blockquote selector must not be empty.");const t=s?.figureSelector?.trim();if(t==="")throw new RangeError("A figure selector must not be empty.");const e=i(a),l=i('url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M3%2025V15C3%208%207%204%2014%203v5c-4%201-6%203-6%206h6v11H3zm15%200V15c0-7%204-11%2011-12v5c-4%201-6%203-6%206h6v11H18z%27%2F%3E%3C%2Fsvg%3E")'),r=i(t??""),p=t===void 0?o``:o`
+import{css as t,unsafeCSS as i}from"lit";function h(s="blockquote",n){const a=s.trim();if(!a)throw new RangeError("A blockquote selector must not be empty.");const o=n?.figureSelector?.trim();if(o==="")throw new RangeError("A figure selector must not be empty.");const e=i(a),l=i('url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M3%2025V15C3%208%207%204%2014%203v5c-4%201-6%203-6%206h6v11H3zm15%200V15c0-7%204-11%2011-12v5c-4%201-6%203-6%206h6v11H18z%27%2F%3E%3C%2Fsvg%3E")'),r=i(o??""),c=o===void 0?t``:t`
     :where(${r}) {
       margin-inline: 0;
       min-inline-size: 0;
@@ -23,11 +23,15 @@ import{css as o,unsafeCSS as i}from"lit";function h(n="blockquote",s){const a=n.
       letter-spacing: inherit;
       color: inherit;
     }
-  `;return o`
+  `;return t`
     :where(${e}) {
       position: relative;
       background: var(--esp-color-layer-1, var(--esp-color-background));
-      border-inline-start: 0.3em solid var(--esp-blockquote-bar-color, var(--esp-color-border));
+      border-inline-start: var(--esp-blockquote-bar-width, 0.3em) solid var(--esp-blockquote-bar-color, var(--esp-color-border));
+      
+      box-shadow: var(--esp-blockquote-shadow, none);
+      
+      font-family: var(--_esp-blockquote-font-family);
       padding-block: var(--esp-size-small);
       padding-inline-end: var(--esp-size-small);
       padding-inline-start: calc(var(--esp-size-small) + 1.6em + var(--esp-size-tiny));
@@ -84,5 +88,5 @@ import{css as o,unsafeCSS as i}from"lit";function h(n="blockquote",s){const a=n.
       margin-block-end: 0;
     }
 
-    ${p}
+    ${c}
   `}export{h as blockquoteStyles};

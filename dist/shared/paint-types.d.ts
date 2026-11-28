@@ -70,6 +70,15 @@ export interface PaintAttribution {
     owner: Element;
     state?: (interaction: PaintInteraction) => string;
     brandColor?: string;
+    /**
+     * Leave out backdrop samples within `depth` pixels of this edge of the owner. A
+     * focus ring shares that strip with a bar drawn inside the same control, and
+     * the ring is measured against the item itself (ESP0273).
+     */
+    excludeBackdropEdge?: {
+        edge: "bottom";
+        depth: number;
+    };
     foregroundDerivations?: readonly string[];
     backgroundDerivations?: readonly string[];
     /** Semantic identifiers that are equivalent to a named foreground derivation here. */

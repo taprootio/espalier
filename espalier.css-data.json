@@ -114,8 +114,20 @@
       "description": "Color of the quote's inline-start border. Defaults to `var(--esp-color-border)`."
     },
     {
+      "name": "--esp-blockquote-bar-width",
+      "description": "Width of the quote's inline-start border, from `0` to `1em`. Defaults to `0.3em`."
+    },
+    {
+      "name": "--esp-blockquote-font-family",
+      "description": "The quote's font family: `body`, `heading` or `monospace`. Unset by default, so the quote keeps the surrounding text's family. Takes effect only through a theme's `componentProperties`, which maps the keyword; a raw CSS declaration alone does nothing."
+    },
+    {
       "name": "--esp-blockquote-glyph-color",
       "description": "Ink of the opening quote mark. Defaults to `var(--esp-blockquote-bar-color, var(--esp-color-border))`."
+    },
+    {
+      "name": "--esp-blockquote-shadow",
+      "description": "The quote's shadow: `none`, `1`, `2` or `3` as a theme elevation step. Defaults to `none`."
     },
     {
       "name": "--esp-box-background",
@@ -123,19 +135,19 @@
     },
     {
       "name": "--esp-box-background-image",
-      "description": ""
+      "description": "The theme's box background image, painted when `--esp-box-background` is unset. Defaults to `none`."
     },
     {
       "name": "--esp-box-background-image-opacity",
-      "description": ""
+      "description": "The theme's opacity for that image. Defaults to `1`."
     },
     {
       "name": "--esp-box-background-opacity",
-      "description": "The opacity of the background layer."
+      "description": "The opacity of the background layer. Defaults to `--esp-box-background-image-opacity`, then `1`."
     },
     {
       "name": "--esp-box-shadow",
-      "description": "The box's drop shadow. Defaults to the theme's `--esp-shadow-1` elevation."
+      "description": "The box's drop shadow: `none`, `1`, `2` or `3` as a theme elevation step. Defaults to `1`."
     },
     {
       "name": "--esp-breadcrumb-color",
@@ -166,6 +178,10 @@
       "description": "Built-in line mark weight, from 0.5 to 6 in SVG units. Defaults to `2`."
     },
     {
+      "name": "--esp-button-border-width",
+      "description": "The button's border width, from `0` to `0.5rem`. Defaults to `--esp-field-border-width`, then `1px`."
+    },
+    {
       "name": "--esp-button-group-divider",
       "description": "The border style between grouped buttons. Defaults to `1px dotted var(--esp-color-border)`."
     },
@@ -176,6 +192,14 @@
     {
       "name": "--esp-button-padding",
       "description": "The padding inside the button label and icon areas."
+    },
+    {
+      "name": "--esp-button-press-offset",
+      "description": "How far the button moves down and right while pressed, from `0` to `0.5rem`, with its shadow dropped. Reduced motion skips the move. Defaults to `0`."
+    },
+    {
+      "name": "--esp-button-shadow",
+      "description": "The button's resting shadow, drawn as a drop shadow. Set `none`, `1`, `2` or `3` in `componentProperties`, or raw CSS: `none` or `<x> <y> <blur> <color>` with no spread. Defaults to `none`."
     },
     {
       "name": "--esp-card-min",
@@ -192,6 +216,18 @@
     {
       "name": "--esp-checkbox-size",
       "description": "The width and height of the checkbox icon. Defaults to `var(--esp-size-normal-to-medium)`."
+    },
+    {
+      "name": "--esp-code-background",
+      "description": "Background of inline code. Defaults to `var(--esp-color-layer-1)`."
+    },
+    {
+      "name": "--esp-code-border-color",
+      "description": "Border color of inline code and `pre` blocks. Defaults to `var(--esp-color-border)`."
+    },
+    {
+      "name": "--esp-code-border-style",
+      "description": "Border style of inline code and `pre` blocks: `dotted`, `dashed`, `solid` or `none`. Defaults to `dotted`."
     },
     {
       "name": "--esp-color-action-background",
@@ -710,6 +746,14 @@
       "description": "Block-start footer border. Defaults to `1px solid var(--esp-color-border)`."
     },
     {
+      "name": "--esp-footer-brand-hover-background",
+      "description": "Hovered configured-brand background. Defaults to `--esp-footer-link-hover-bg`, so other footer links are unaffected."
+    },
+    {
+      "name": "--esp-footer-brand-hover-transform",
+      "description": "Hovered configured-brand transform, animated like the header brand and dropped under reduced motion. Defaults to `none`. A hook, not a settable property: Taproot drives it from its footer `brandHoverGrow` setting, like the header hook."
+    },
+    {
       "name": "--esp-footer-brand-logo-aspect-ratio",
       "description": "The ratio the configured logo's box is reserved at while the image is still loading or has failed, so alt text never decides the brand region's width. A logo that loads is always laid out at its own ratio, whatever this is set to. Defaults to `3 / 1`."
     },
@@ -1146,16 +1190,36 @@
       "description": "Color of native light-DOM h1 headings. Defaults to `var(--esp-color-headings)`."
     },
     {
+      "name": "--esp-heading-1-mark-color",
+      "description": "Color of a text-decoration mark beneath native light-DOM h1 headings. Unset by default, which paints no mark. Takes effect only through a theme's `componentProperties`, which sets the enable toggle; a raw CSS declaration alone paints nothing."
+    },
+    {
       "name": "--esp-heading-2-color",
       "description": "Color of native light-DOM h2 headings. Defaults to `var(--esp-color-headings)`."
+    },
+    {
+      "name": "--esp-heading-2-mark-color",
+      "description": "Color of a text-decoration mark beneath native light-DOM h2 headings. Unset by default. Theme `componentProperties` only; a raw CSS declaration paints nothing."
     },
     {
       "name": "--esp-heading-3-color",
       "description": "Color of native light-DOM h3 headings. Defaults to `var(--esp-color-headings)`."
     },
     {
+      "name": "--esp-heading-3-mark-color",
+      "description": "Color of a text-decoration mark beneath native light-DOM h3 headings. Unset by default. Theme `componentProperties` only; a raw CSS declaration paints nothing."
+    },
+    {
       "name": "--esp-heading-4-color",
       "description": "Color of native light-DOM h4 headings. Defaults to `var(--esp-color-headings)`."
+    },
+    {
+      "name": "--esp-heading-4-mark-color",
+      "description": "Color of a text-decoration mark beneath native light-DOM h4 headings. Unset by default. Theme `componentProperties` only; a raw CSS declaration paints nothing."
+    },
+    {
+      "name": "--esp-heading-mark-height",
+      "description": "Thickness of the heading mark, from `0` (no visible mark) through thin underlines to `0.6em` (a highlighter). Defaults to `0.35em`."
     },
     {
       "name": "--esp-image-banner-block-size",
@@ -1366,6 +1430,10 @@
       "description": "The opacity of the overlay background (falls through to --esp-vellum-opacity, default: 0.85)."
     },
     {
+      "name": "--esp-list-marker-color",
+      "description": "Color of list bullets and numbers. Defaults to the list item's text color."
+    },
+    {
       "name": "--esp-measure",
       "description": ""
     },
@@ -1548,6 +1616,10 @@
     {
       "name": "--esp-menu-top-offset",
       "description": "Top offset for drawers below fixed headers."
+    },
+    {
+      "name": "--esp-ordered-list-marker-style",
+      "description": "Numbering style of native light-DOM ordered lists: `decimal`, `decimal-leading-zero`, `lower-alpha`, `upper-alpha`, `lower-roman` or `upper-roman`. Defaults to `decimal`."
     },
     {
       "name": "--esp-page-background",
@@ -1834,6 +1906,10 @@
       "description": "Mask position, including responsive or bleeding values. Defaults to `center`."
     },
     {
+      "name": "--esp-section-decoration-repeat",
+      "description": "Mask repeat: `no-repeat`, `repeat`, `repeat-x` or `repeat-y`. Defaults to `no-repeat`; the others tile a pattern mask across the band."
+    },
+    {
       "name": "--esp-section-decoration-size",
       "description": "Mask size. Defaults to `contain`."
     },
@@ -1858,12 +1934,24 @@
       "description": ""
     },
     {
+      "name": "--esp-shadow-1-geometry",
+      "description": "Offsets and optional blur of the first elevation step, as `<inline> <block> [<blur>]` in `px`, `rem` or `em`. Defaults to `1px 1px 4px`."
+    },
+    {
       "name": "--esp-shadow-2",
       "description": ""
     },
     {
+      "name": "--esp-shadow-2-geometry",
+      "description": "Offsets and optional blur of the second elevation step. Defaults to `0 2px 8px`."
+    },
+    {
       "name": "--esp-shadow-3",
       "description": ""
+    },
+    {
+      "name": "--esp-shadow-3-geometry",
+      "description": "Offsets and optional blur of the third elevation step. Defaults to `0 6px 20px`."
     },
     {
       "name": "--esp-size-big",

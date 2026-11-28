@@ -1,10 +1,10 @@
-var p=function(r,e,s,i){var a=arguments.length,o=a<3?e:i===null?i=Object.getOwnPropertyDescriptor(e,s):i,l;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")o=Reflect.decorate(r,e,s,i);else for(var n=r.length-1;n>=0;n--)(l=r[n])&&(o=(a<3?l(o):a>3?l(e,s,o):l(e,s))||o);return a>3&&o&&Object.defineProperty(e,s,o),o};import{paintedSurface as c}from"../shared/surface-layer.js";import{css as v,html as b}from"lit";import{customElement as f,property as h}from"lit/decorators.js";import{classMap as u}from"lit/directives/class-map.js";import{EspalierElementBase as d}from"../shared/esp-element-base.js";let t=class extends d{constructor(){super(...arguments),this.fullScreen=!1}render(){const{fullScreen:e}=this;return b`
-      <div class=${u({"esp-box":!0,"full-screen":e})}>
+var l=function(t,e,s,i){var a=arguments.length,o=a<3?e:i===null?i=Object.getOwnPropertyDescriptor(e,s):i,n;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")o=Reflect.decorate(t,e,s,i);else for(var p=t.length-1;p>=0;p--)(n=t[p])&&(o=(a<3?n(o):a>3?n(e,s,o):n(e,s))||o);return a>3&&o&&Object.defineProperty(e,s,o),o};import{paintedSurface as c}from"../shared/surface-layer.js";import{css as b,html as v}from"lit";import{customElement as u,property as x}from"lit/decorators.js";import{classMap as f}from"lit/directives/class-map.js";import{EspalierElementBase as d}from"../shared/esp-element-base.js";let r=class extends d{constructor(){super(...arguments),this.fullScreen=!1}render(){const{fullScreen:e}=this;return v`
+      <div class=${f({"esp-box":!0,"full-screen":e})}>
         <div part="box">
           <slot></slot>
         </div>
       </div>
-    `}};t.styles=[...d.styles,c(1),v`
+    `}};r.styles=[...d.styles,c(1),b`
       :host {
         display: block;
       }
@@ -25,8 +25,8 @@ var p=function(r,e,s,i){var a=arguments.length,o=a<3?e:i===null?i=Object.getOwnP
           top: 0;
           right: 0;
           bottom: 0;
-          opacity: var(--esp-box-background-opacity, 1);
-          background: var(--esp-box-background, initial);
+          opacity: var(--esp-box-background-opacity, var(--esp-box-background-image-opacity, 1));
+          background: var(--esp-box-background, var(--esp-box-background-image, none));
           z-index: 0;
           border-radius: var(--esp-size-border-radius);
         }
@@ -76,4 +76,4 @@ var p=function(r,e,s,i){var a=arguments.length,o=a<3?e:i===null?i=Object.getOwnP
           }
         }
       }
-    `],p([h({attribute:"full-screen",type:Boolean})],t.prototype,"fullScreen",void 0),t=p([f("esp-box")],t);export{t as EspalierBox};
+    `],l([x({attribute:"full-screen",type:Boolean})],r.prototype,"fullScreen",void 0),r=l([u("esp-box")],r);export{r as EspalierBox};

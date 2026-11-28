@@ -30,7 +30,7 @@ var p=function(r,t,o,a){var n=arguments.length,e=n<3?t:a===null?a=Object.getOwnP
         --_esp-overlay-texture-mask:
           var(--esp-section-decoration-image, none), linear-gradient(transparent, transparent);
         --_esp-overlay-texture-mask-position: var(--esp-section-decoration-position, center);
-        --_esp-overlay-texture-mask-repeat: no-repeat;
+        --_esp-overlay-texture-mask-repeat: var(--esp-section-decoration-repeat, no-repeat);
         --_esp-overlay-texture-mask-size: var(--esp-section-decoration-size, contain);
         --_esp-overlay-texture-opacity: var(--esp-section-decoration-opacity, 1);
       }

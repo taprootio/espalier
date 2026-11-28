@@ -235,13 +235,18 @@ var n=function(p,e,a,r){var o=arguments.length,l=o<3?e:r===null?r=Object.getOwnP
       }
 
       a.configured-brand {
+        transition: transform 0.24s ease;
         text-decoration-line: var(--esp-footer-link-decoration, none);
         text-underline-offset: var(--esp-footer-link-underline-offset, auto);
         text-decoration-thickness: var(--esp-footer-link-underline-thickness, auto);
       }
 
       a.configured-brand:hover {
-        background: var(--esp-footer-link-hover-bg, var(--esp-color-link-hover-bg));
+        background: var(
+          --esp-footer-brand-hover-background,
+          var(--esp-footer-link-hover-bg, var(--esp-color-link-hover-bg))
+        );
+        transform: var(--esp-footer-brand-hover-transform, none);
         color: var(--esp-footer-link-hover-color, var(--esp-color-link-hover));
         text-decoration-line: underline;
         text-underline-offset: var(--esp-footer-link-underline-offset, 0.18em);
@@ -274,6 +279,14 @@ var n=function(p,e,a,r){var o=arguments.length,l=o<3?e:r===null?r=Object.getOwnP
       .brand-text {
         text-align: var(--_esp-footer-text-css, inherit);
         min-inline-size: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        a.configured-brand,
+        a.configured-brand:hover {
+          transition: none;
+          transform: none;
+        }
       }
 
       @container esp-footer (max-width: 64rem) {

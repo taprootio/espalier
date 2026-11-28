@@ -32,10 +32,10 @@ import { EspalierElementBase } from "../shared/esp-element-base.js";
  * meet the band's edges; the band's zone behavior is unaffected.
  *
  * A section may also tint one raster alpha mask behind its content.
- * The component owns clipping, no-repeat mask behavior, stacking, and
- * interaction isolation; consumers opt in with the `decoration`
- * attribute and supply only the image, semantic tint, position, size, and
- * opacity:
+ * The component owns clipping, stacking, and interaction isolation, and the
+ * mask does not repeat unless the consumer sets `--esp-section-decoration-repeat`.
+ * Consumers opt in with the `decoration` attribute and supply only the image,
+ * semantic tint, position, size, repeat, and opacity:
  *
  * ```html
  * <esp-section
@@ -75,6 +75,7 @@ import { EspalierElementBase } from "../shared/esp-element-base.js";
  * @cssprop --esp-section-decoration-image - Raster alpha mask painted behind the well when `decoration` is set. Defaults to `none`.
  * @cssprop --esp-section-decoration-color - Semantic tint applied through the mask. Defaults to the local `--esp-color-headings`.
  * @cssprop --esp-section-decoration-position - Mask position, including responsive or bleeding values. Defaults to `center`.
+ * @cssprop --esp-section-decoration-repeat - Mask repeat: `no-repeat`, `repeat`, `repeat-x` or `repeat-y`. Defaults to `no-repeat`; the others tile a pattern mask across the band.
  * @cssprop --esp-section-decoration-size - Mask size. Defaults to `contain`.
  * @cssprop --esp-section-decoration-opacity - Decoration opacity from `0` through `1`. Defaults to `1`.
  * @docPageTitle Section

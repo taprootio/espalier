@@ -1,3 +1,21 @@
+# 7.6.0
+
+Tune shadows, buttons, quotes, lists, code, navigation and footers through settable properties, and fix several paint and reach details.
+
+- Set `--esp-shadow-1-geometry` to `--esp-shadow-3-geometry` in `componentProperties`, at the root or in a context, to change the offsets and blur of each elevation step. Defaults match the previous shadows.
+- Set `--esp-box-shadow` and the new `--esp-button-shadow` to `none` or an elevation step `1`, `2` or `3`. The button draws its shadow as a drop shadow and has none by default.
+- Set `--esp-button-border-width` and `--esp-button-press-offset` to change a button's border and how far it moves while pressed. The move is skipped under reduced motion.
+- Set `--esp-menu-item-hover-indicator-color` and `--esp-menu-item-active-indicator-color` to color the bars under horizontal navigation items. Theme fit measures them against the background.
+- Theme fit no longer measures the navigation focus ring against the hover bar; the ring is measured against the item background.
+- Boxes paint the theme's `boxBackgroundImage` and its opacity unless `--esp-box-background` is set, so the "lines" preset now shows on boxes.
+- Set `--esp-ordered-list-marker-style` and `--esp-list-marker-color` for ordered-list numbering and list markers in native prose.
+- Set `--esp-blockquote-bar-width`, `--esp-blockquote-shadow` and `--esp-blockquote-font-family` to shape quotes; the family is left alone unless set.
+- Set `--esp-heading-1-mark-color` through `--esp-heading-4-mark-color` and `--esp-heading-mark-height` to paint an underline or highlighter mark beneath native headings. Headings are unchanged until a mark color is set.
+- Set `--esp-code-border-style`, `--esp-code-border-color` and `--esp-code-background` to restyle inline code, and the border of `pre` blocks.
+- Set `--esp-footer-brand-hover-background` and `--esp-footer-brand-hover-transform` for the footer brand link alone, and `--esp-footer-link-hover-bg` through `componentProperties`.
+- Set `--esp-section-decoration-repeat` to tile a section decoration mask. It does not repeat by default.
+- In the token manifest, the footer and header surfaces list only layer 2 in `paints`, and each status color (danger, warning, success, info) now lists where it is painted.
+
 # 7.5.0
 
 Refine footer contrast, personalize breadcrumb separators, and style linked badges.

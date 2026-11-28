@@ -80,6 +80,9 @@ export type ButtonIconPosition = "left" | "right";
  * @csspart label - The text label, excluding icons and new-tab cues.
  * @cssprop --esp-button-padding - The padding inside the button label and icon areas.
  * @cssprop --esp-button-incognito-padding - The padding for the incognito button style.
+ * @cssprop --esp-button-border-width - The button's border width, from `0` to `0.5rem`. Defaults to `--esp-field-border-width`, then `1px`.
+ * @cssprop --esp-button-shadow - The button's resting shadow, drawn as a drop shadow. Set `none`, `1`, `2` or `3` in `componentProperties`, or raw CSS: `none` or `<x> <y> <blur> <color>` with no spread. Defaults to `none`.
+ * @cssprop --esp-button-press-offset - How far the button moves down and right while pressed, from `0` to `0.5rem`, with its shadow dropped. Reduced motion skips the move. Defaults to `0`.
  * @attr incognito - Renders the button with a borderless, transparent treatment
  * for quiet icon or inline actions.
  * @attr aria-pressed - Forwards a toggle's pressed state to the inner native

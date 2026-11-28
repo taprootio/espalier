@@ -219,12 +219,49 @@
       "default": "var(--esp-color-border)"
     },
     {
+      "name": "--esp-blockquote-bar-width",
+      "category": "shared-hook",
+      "description": "Width of the quote's inline-start border, from `0` to `1em`. Defaults to `0.3em`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0.3em",
+      "unit": "em",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "--esp-blockquote-font-family",
+      "category": "shared-hook",
+      "description": "The quote's font family: `body`, `heading` or `monospace`. Unset by default, so the quote keeps the surrounding text's family. Takes effect only through a theme's `componentProperties`, which maps the keyword; a raw CSS declaration alone does nothing.",
+      "settable": true,
+      "syntax": "keyword",
+      "allowedValues": [
+        "body",
+        "heading",
+        "monospace"
+      ]
+    },
+    {
       "name": "--esp-blockquote-glyph-color",
       "category": "shared-hook",
       "description": "Ink of the opening quote mark. Defaults to `var(--esp-blockquote-bar-color, var(--esp-color-border))`.",
       "settable": true,
       "syntax": "color",
       "default": "var(--esp-blockquote-bar-color, var(--esp-color-border))"
+    },
+    {
+      "name": "--esp-blockquote-shadow",
+      "category": "shared-hook",
+      "description": "The quote's shadow: `none`, `1`, `2` or `3` as a theme elevation step. Defaults to `none`.",
+      "settable": true,
+      "syntax": "elevation",
+      "default": "none",
+      "allowedValues": [
+        "none",
+        "1",
+        "2",
+        "3"
+      ]
     },
     {
       "name": "--esp-box-background",
@@ -235,24 +272,33 @@
     {
       "name": "--esp-box-background-image",
       "category": "root-theme",
-      "description": ""
+      "description": "The theme's box background image, painted when `--esp-box-background` is unset. Defaults to `none`."
     },
     {
       "name": "--esp-box-background-image-opacity",
       "category": "root-theme",
-      "description": ""
+      "description": "The theme's opacity for that image. Defaults to `1`."
     },
     {
       "name": "--esp-box-background-opacity",
       "category": "component",
       "component": "esp-box",
-      "description": "The opacity of the background layer."
+      "description": "The opacity of the background layer. Defaults to `--esp-box-background-image-opacity`, then `1`."
     },
     {
       "name": "--esp-box-shadow",
       "category": "component",
       "component": "esp-box",
-      "description": "The box's drop shadow. Defaults to the theme's `--esp-shadow-1` elevation."
+      "description": "The box's drop shadow: `none`, `1`, `2` or `3` as a theme elevation step. Defaults to `1`.",
+      "settable": true,
+      "syntax": "elevation",
+      "default": "1",
+      "allowedValues": [
+        "none",
+        "1",
+        "2",
+        "3"
+      ]
     },
     {
       "name": "--esp-breadcrumb-color",
@@ -329,6 +375,18 @@
       "max": 6
     },
     {
+      "name": "--esp-button-border-width",
+      "category": "component",
+      "component": "esp-button",
+      "description": "The button's border width, from `0` to `0.5rem`. Defaults to `--esp-field-border-width`, then `1px`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "var(--esp-field-border-width, 1px)",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.5
+    },
+    {
       "name": "--esp-button-group-divider",
       "category": "component",
       "component": "esp-button-group",
@@ -345,6 +403,33 @@
       "category": "component",
       "component": "esp-button",
       "description": "The padding inside the button label and icon areas."
+    },
+    {
+      "name": "--esp-button-press-offset",
+      "category": "component",
+      "component": "esp-button",
+      "description": "How far the button moves down and right while pressed, from `0` to `0.5rem`, with its shadow dropped. Reduced motion skips the move. Defaults to `0`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.5
+    },
+    {
+      "name": "--esp-button-shadow",
+      "category": "component",
+      "component": "esp-button",
+      "description": "The button's resting shadow, drawn as a drop shadow. Set `none`, `1`, `2` or `3` in `componentProperties`, or raw CSS: `none` or `<x> <y> <blur> <color>` with no spread. Defaults to `none`.",
+      "settable": true,
+      "syntax": "elevation",
+      "default": "none",
+      "allowedValues": [
+        "none",
+        "1",
+        "2",
+        "3"
+      ]
     },
     {
       "name": "--esp-card-min",
@@ -368,6 +453,39 @@
       "category": "component",
       "component": "esp-checkbox",
       "description": "The width and height of the checkbox icon. Defaults to `var(--esp-size-normal-to-medium)`."
+    },
+    {
+      "name": "--esp-code-background",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Background of inline code. Defaults to `var(--esp-color-layer-1)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-layer-1)"
+    },
+    {
+      "name": "--esp-code-border-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Border color of inline code and `pre` blocks. Defaults to `var(--esp-color-border)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-border)"
+    },
+    {
+      "name": "--esp-code-border-style",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Border style of inline code and `pre` blocks: `dotted`, `dashed`, `solid` or `none`. Defaults to `dotted`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "dotted",
+      "allowedValues": [
+        "dotted",
+        "dashed",
+        "solid",
+        "none"
+      ]
     },
     {
       "name": "--esp-color-action-background",
@@ -1589,7 +1707,247 @@
     {
       "name": "--esp-color-danger",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-avatar",
+          "part": "busy",
+          "state": "default",
+          "label": "busy presence color",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-badge",
+          "part": "dynamic",
+          "state": "danger",
+          "label": "danger border",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-badge",
+          "part": "dynamic",
+          "state": "danger",
+          "label": "danger background",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-date-picker",
+          "part": "slotted-field",
+          "state": "error",
+          "label": "error field ink",
+          "folder": "form-item",
+          "alias": "--esp-field-text-color"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-image-upload",
+          "part": "slotted-field",
+          "state": "error",
+          "label": "error field ink",
+          "folder": "form-item",
+          "alias": "--esp-field-text-color"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-input",
+          "part": "slotted-field",
+          "state": "error",
+          "label": "error field ink",
+          "folder": "form-item",
+          "alias": "--esp-field-text-color"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-pick-one",
+          "part": "slotted-field",
+          "state": "error",
+          "label": "error field ink",
+          "folder": "form-item",
+          "alias": "--esp-field-text-color"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-pick-some",
+          "part": "slotted-field",
+          "state": "error",
+          "label": "error field ink",
+          "folder": "form-item",
+          "alias": "--esp-field-text-color"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-textarea",
+          "part": "slotted-field",
+          "state": "error",
+          "label": "error field ink",
+          "folder": "form-item",
+          "alias": "--esp-field-text-color"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-form-item",
+          "part": "error-message",
+          "state": "default",
+          "label": "error message ink",
+          "folder": "form-item"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-form-item",
+          "part": "error-message",
+          "state": "default",
+          "label": "error message background",
+          "folder": "form-item"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-form-item",
+          "part": "error-message",
+          "state": "default",
+          "label": "error message text ink",
+          "folder": "form-item"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-form-item",
+          "part": "form-item",
+          "state": "error",
+          "label": "form item error field background",
+          "folder": "form-item"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-form-item",
+          "part": "form-item",
+          "state": "error",
+          "label": "form item error field border color",
+          "folder": "form-item"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-image-preview",
+          "part": "button",
+          "state": "default",
+          "label": "button background",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-image-preview",
+          "part": "button",
+          "state": "default",
+          "label": "button border",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-image-preview",
+          "part": "button",
+          "state": "hover",
+          "label": "button hover background",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-image-preview",
+          "part": "button",
+          "state": "hover",
+          "label": "button hover border color",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-image-preview",
+          "part": "button",
+          "state": "active",
+          "label": "button active box shadow",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-image-preview",
+          "part": "button",
+          "state": "active",
+          "label": "button active border color",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-image-preview",
+          "part": "failed",
+          "state": "default",
+          "label": "failed background",
+          "folder": "image-upload"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "danger",
+          "label": "danger background",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "danger",
+          "label": "danger border",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "danger",
+          "label": "icon danger background",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "danger",
+          "label": "icon danger color",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-pick-some",
+          "part": "selected-item",
+          "state": "hover",
+          "label": "selected item hover background",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-pick-some",
+          "part": "selected-item",
+          "state": "hover",
+          "label": "selected item hover border",
+          "folder": "pickers"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "danger",
+          "label": "danger border",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-danger",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "danger",
+          "label": "danger background",
+          "folder": "status-indicator"
+        }
+      ]
     },
     {
       "name": "--esp-color-danger-text",
@@ -2151,7 +2509,97 @@
     {
       "name": "--esp-color-info",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-info",
+          "component": "esp-badge",
+          "part": "dynamic",
+          "state": "info",
+          "label": "info border",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-info",
+          "component": "esp-badge",
+          "part": "dynamic",
+          "state": "info",
+          "label": "info background",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-info",
+          "component": "esp-badge",
+          "part": "dynamic",
+          "state": "info",
+          "label": "info color",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-info",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "info",
+          "label": "info background",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-info",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "info",
+          "label": "info border",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-info",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "info",
+          "label": "info color",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-info",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "info",
+          "label": "icon info background",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-info",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "info",
+          "label": "icon info color",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-info",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "info",
+          "label": "info border",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-info",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "info",
+          "label": "info background",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-info",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "info",
+          "label": "info color",
+          "folder": "status-indicator"
+        }
+      ]
     },
     {
       "name": "--esp-color-input-caret",
@@ -2381,14 +2829,6 @@
         },
         {
           "token": "--esp-color-layer-1",
-          "component": "esp-footer",
-          "part": "dynamic",
-          "state": "ordinary",
-          "label": "surface layer fill",
-          "folder": "footer"
-        },
-        {
-          "token": "--esp-color-layer-1",
           "component": "esp-grid",
           "part": "dynamic",
           "state": "ordinary",
@@ -2418,14 +2858,6 @@
           "state": "default",
           "label": "virtual body pinned left background",
           "folder": "grid"
-        },
-        {
-          "token": "--esp-color-layer-1",
-          "component": "esp-header",
-          "part": "dynamic",
-          "state": "ordinary",
-          "label": "surface layer fill",
-          "folder": "header"
         },
         {
           "token": "--esp-color-layer-1",
@@ -3332,14 +3764,6 @@
         },
         {
           "token": "--esp-color-layer-3",
-          "component": "esp-footer",
-          "part": "dynamic",
-          "state": "ordinary",
-          "label": "surface layer fill",
-          "folder": "footer"
-        },
-        {
-          "token": "--esp-color-layer-3",
           "component": "esp-grid",
           "part": "dynamic",
           "state": "ordinary",
@@ -3504,14 +3928,6 @@
           "part": "button",
           "state": "default",
           "label": "button background",
-          "folder": "header"
-        },
-        {
-          "token": "--esp-color-layer-3",
-          "component": "esp-header",
-          "part": "dynamic",
-          "state": "ordinary",
-          "label": "surface layer fill",
           "folder": "header"
         },
         {
@@ -3803,14 +4219,6 @@
         },
         {
           "token": "--esp-color-layer-4",
-          "component": "esp-footer",
-          "part": "dynamic",
-          "state": "ordinary",
-          "label": "surface layer fill",
-          "folder": "footer"
-        },
-        {
-          "token": "--esp-color-layer-4",
           "component": "esp-grid",
           "part": "dynamic",
           "state": "ordinary",
@@ -3879,14 +4287,6 @@
           "part": "button",
           "state": "hover",
           "label": "button hover background",
-          "folder": "header"
-        },
-        {
-          "token": "--esp-color-layer-4",
-          "component": "esp-header",
-          "part": "dynamic",
-          "state": "ordinary",
-          "label": "surface layer fill",
           "folder": "header"
         },
         {
@@ -5428,7 +5828,105 @@
     {
       "name": "--esp-color-success",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-success",
+          "component": "esp-avatar",
+          "part": "online",
+          "state": "default",
+          "label": "online presence color",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-success",
+          "component": "esp-badge",
+          "part": "dynamic",
+          "state": "success",
+          "label": "success border",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-success",
+          "component": "esp-badge",
+          "part": "dynamic",
+          "state": "success",
+          "label": "success background",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-success",
+          "component": "esp-badge",
+          "part": "dynamic",
+          "state": "success",
+          "label": "success color",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-success",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "success",
+          "label": "success background",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-success",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "success",
+          "label": "success border",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-success",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "success",
+          "label": "success color",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-success",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "success",
+          "label": "icon success background",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-success",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "success",
+          "label": "icon success color",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-success",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "success",
+          "label": "success border",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-success",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "success",
+          "label": "success background",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-success",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "success",
+          "label": "success color",
+          "folder": "status-indicator"
+        }
+      ]
     },
     {
       "name": "--esp-color-text",
@@ -6337,7 +6835,145 @@
     {
       "name": "--esp-color-warning",
       "category": "root-theme",
-      "description": ""
+      "description": "",
+      "paints": [
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-avatar",
+          "part": "away",
+          "state": "default",
+          "label": "away presence color",
+          "folder": "avatar"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-badge",
+          "part": "dynamic",
+          "state": "warning",
+          "label": "warning border",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-badge",
+          "part": "dynamic",
+          "state": "warning",
+          "label": "warning background",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-badge",
+          "part": "dynamic",
+          "state": "warning",
+          "label": "warning color",
+          "folder": "badge"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-form-item",
+          "part": "warning-message",
+          "state": "default",
+          "label": "warning message ink",
+          "folder": "form-item"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-form-item",
+          "part": "warning-message",
+          "state": "default",
+          "label": "warning message background",
+          "folder": "form-item"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-form-item",
+          "part": "warning-message",
+          "state": "default",
+          "label": "warning message text ink",
+          "folder": "form-item"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-form-item",
+          "part": "form-item",
+          "state": "warning",
+          "label": "form item warning field background",
+          "folder": "form-item"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-form-item",
+          "part": "form-item",
+          "state": "warning",
+          "label": "form item warning field border color",
+          "folder": "form-item"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "warning",
+          "label": "warning background",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "warning",
+          "label": "warning border",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "warning",
+          "label": "warning color",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "warning",
+          "label": "icon warning background",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-info",
+          "part": "dynamic",
+          "state": "warning",
+          "label": "icon warning color",
+          "folder": "info"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "warning",
+          "label": "warning border",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "warning",
+          "label": "warning background",
+          "folder": "status-indicator"
+        },
+        {
+          "token": "--esp-color-warning",
+          "component": "esp-status-indicator",
+          "part": "dynamic",
+          "state": "warning",
+          "label": "warning color",
+          "folder": "status-indicator"
+        }
+      ]
     },
     {
       "name": "--esp-columns-gap",
@@ -6637,6 +7273,21 @@
       "description": "Block-start footer border. Defaults to `1px solid var(--esp-color-border)`."
     },
     {
+      "name": "--esp-footer-brand-hover-background",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Hovered configured-brand background. Defaults to `--esp-footer-link-hover-bg`, so other footer links are unaffected.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-footer-link-hover-bg, var(--esp-color-link-hover-bg))"
+    },
+    {
+      "name": "--esp-footer-brand-hover-transform",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Hovered configured-brand transform, animated like the header brand and dropped under reduced motion. Defaults to `none`. A hook, not a settable property: Taproot drives it from its footer `brandHoverGrow` setting, like the header hook."
+    },
+    {
       "name": "--esp-footer-brand-logo-aspect-ratio",
       "category": "component",
       "component": "esp-footer",
@@ -6811,7 +7462,10 @@
       "name": "--esp-footer-link-hover-bg",
       "category": "component",
       "component": "esp-footer",
-      "description": "Hovered link background. Defaults to `var(--esp-color-link-hover-bg)`."
+      "description": "Hovered link background. Defaults to `var(--esp-color-link-hover-bg)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link-hover-bg)"
     },
     {
       "name": "--esp-footer-link-hover-color",
@@ -7344,6 +7998,15 @@
       "targetLc": 60
     },
     {
+      "name": "--esp-heading-1-mark-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of a text-decoration mark beneath native light-DOM h1 headings. Unset by default, which paints no mark. Takes effect only through a theme's `componentProperties`, which sets the enable toggle; a raw CSS declaration alone paints nothing.",
+      "settable": true,
+      "syntax": "color",
+      "default": "transparent"
+    },
+    {
       "name": "--esp-heading-2-color",
       "category": "component",
       "component": "esp-root",
@@ -7353,6 +8016,15 @@
       "default": "var(--esp-color-headings)",
       "pairsWith": "--esp-color-background",
       "targetLc": 60
+    },
+    {
+      "name": "--esp-heading-2-mark-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of a text-decoration mark beneath native light-DOM h2 headings. Unset by default. Theme `componentProperties` only; a raw CSS declaration paints nothing.",
+      "settable": true,
+      "syntax": "color",
+      "default": "transparent"
     },
     {
       "name": "--esp-heading-3-color",
@@ -7366,6 +8038,15 @@
       "targetLc": 60
     },
     {
+      "name": "--esp-heading-3-mark-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of a text-decoration mark beneath native light-DOM h3 headings. Unset by default. Theme `componentProperties` only; a raw CSS declaration paints nothing.",
+      "settable": true,
+      "syntax": "color",
+      "default": "transparent"
+    },
+    {
       "name": "--esp-heading-4-color",
       "category": "component",
       "component": "esp-root",
@@ -7375,6 +8056,27 @@
       "default": "var(--esp-color-headings)",
       "pairsWith": "--esp-color-background",
       "targetLc": 60
+    },
+    {
+      "name": "--esp-heading-4-mark-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of a text-decoration mark beneath native light-DOM h4 headings. Unset by default. Theme `componentProperties` only; a raw CSS declaration paints nothing.",
+      "settable": true,
+      "syntax": "color",
+      "default": "transparent"
+    },
+    {
+      "name": "--esp-heading-mark-height",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Thickness of the heading mark, from `0` (no visible mark) through thin underlines to `0.6em` (a highlighter). Defaults to `0.35em`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0.35em",
+      "unit": "em",
+      "min": 0,
+      "max": 0.6
     },
     {
       "name": "--esp-image-banner-block-size",
@@ -7678,6 +8380,15 @@
       "description": "The opacity of the overlay background (falls through to --esp-vellum-opacity, default: 0.85)."
     },
     {
+      "name": "--esp-list-marker-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of list bullets and numbers. Defaults to the list item's text color.",
+      "settable": true,
+      "syntax": "color",
+      "default": "currentcolor"
+    },
+    {
       "name": "--esp-measure",
       "category": "root-theme",
       "description": ""
@@ -7841,7 +8552,12 @@
       "name": "--esp-menu-item-active-indicator-color",
       "category": "component",
       "component": "esp-menu-item",
-      "description": "Color of the bar drawn under the active horizontal item. Defaults to `--esp-menu-item-active-color`, then `var(--esp-color-link)`."
+      "description": "Color of the bar drawn under the active horizontal item. Defaults to `--esp-menu-item-active-color`, then `var(--esp-color-link)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-menu-item-active-color, var(--esp-color-link))",
+      "pairsWith": "--esp-color-layer-2",
+      "targetLc": 60
     },
     {
       "name": "--esp-menu-item-background",
@@ -7901,7 +8617,12 @@
       "name": "--esp-menu-item-hover-indicator-color",
       "category": "component",
       "component": "esp-menu-item",
-      "description": "Color of the bar drawn under a hovered horizontal item. Defaults to `--esp-menu-item-hover-color`, then `var(--esp-color-headings-hover)`."
+      "description": "Color of the bar drawn under a hovered horizontal item. Defaults to `--esp-menu-item-hover-color`, then `var(--esp-color-headings-hover)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-menu-item-hover-color, var(--esp-color-headings-hover))",
+      "pairsWith": "--esp-color-layer-2",
+      "targetLc": 60
     },
     {
       "name": "--esp-menu-item-icon-background",
@@ -7950,6 +8671,23 @@
       "category": "component",
       "component": "esp-menu",
       "description": "Top offset for drawers below fixed headers."
+    },
+    {
+      "name": "--esp-ordered-list-marker-style",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Numbering style of native light-DOM ordered lists: `decimal`, `decimal-leading-zero`, `lower-alpha`, `upper-alpha`, `lower-roman` or `upper-roman`. Defaults to `decimal`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "decimal",
+      "allowedValues": [
+        "decimal",
+        "decimal-leading-zero",
+        "lower-alpha",
+        "upper-alpha",
+        "lower-roman",
+        "upper-roman"
+      ]
     },
     {
       "name": "--esp-page-background",
@@ -8375,6 +9113,21 @@
       "description": "Mask position, including responsive or bleeding values. Defaults to `center`."
     },
     {
+      "name": "--esp-section-decoration-repeat",
+      "category": "component",
+      "component": "esp-section",
+      "description": "Mask repeat: `no-repeat`, `repeat`, `repeat-x` or `repeat-y`. Defaults to `no-repeat`; the others tile a pattern mask across the band.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "no-repeat",
+      "allowedValues": [
+        "no-repeat",
+        "repeat",
+        "repeat-x",
+        "repeat-y"
+      ]
+    },
+    {
       "name": "--esp-section-decoration-size",
       "category": "component",
       "component": "esp-section",
@@ -8409,14 +9162,50 @@
       "description": ""
     },
     {
+      "name": "--esp-shadow-1-geometry",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Offsets and optional blur of the first elevation step, as `<inline> <block> [<blur>]` in `px`, `rem` or `em`. Defaults to `1px 1px 4px`.",
+      "settable": true,
+      "syntax": "shadow-geometry",
+      "default": "1px 1px 4px",
+      "unit": "rem",
+      "min": -3,
+      "max": 3
+    },
+    {
       "name": "--esp-shadow-2",
       "category": "root-theme",
       "description": ""
     },
     {
+      "name": "--esp-shadow-2-geometry",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Offsets and optional blur of the second elevation step. Defaults to `0 2px 8px`.",
+      "settable": true,
+      "syntax": "shadow-geometry",
+      "default": "0 2px 8px",
+      "unit": "rem",
+      "min": -3,
+      "max": 3
+    },
+    {
       "name": "--esp-shadow-3",
       "category": "root-theme",
       "description": ""
+    },
+    {
+      "name": "--esp-shadow-3-geometry",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Offsets and optional blur of the third elevation step. Defaults to `0 6px 20px`.",
+      "settable": true,
+      "syntax": "shadow-geometry",
+      "default": "0 6px 20px",
+      "unit": "rem",
+      "min": -3,
+      "max": 3
     },
     {
       "name": "--esp-size-big",

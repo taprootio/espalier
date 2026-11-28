@@ -43,9 +43,11 @@ import { EspalierElementBase } from "../shared/esp-element-base.js";
  *
  * @cssprop --esp-color-box-background - The background color of the box.
  * @cssprop --esp-box-background - Adds a layer in the background of the box. Intended for background images or gradients.
- * @cssprop --esp-box-background-opacity - The opacity of the background layer.
+ * @cssprop --esp-box-background-opacity - The opacity of the background layer. Defaults to `--esp-box-background-image-opacity`, then `1`.
+ * @cssprop --esp-box-background-image - The theme's box background image, painted when `--esp-box-background` is unset. Defaults to `none`.
+ * @cssprop --esp-box-background-image-opacity - The theme's opacity for that image. Defaults to `1`.
  * @cssprop --esp-size-box-padding - The padding inside the box.
- * @cssprop --esp-box-shadow - The box's drop shadow. Defaults to the theme's `--esp-shadow-1` elevation.
+ * @cssprop --esp-box-shadow - The box's drop shadow: `none`, `1`, `2` or `3` as a theme elevation step. Defaults to `1`.
  *
  * ```html
  * <style>
