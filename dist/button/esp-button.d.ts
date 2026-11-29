@@ -81,19 +81,24 @@ export type ButtonIconPosition = "left" | "right";
  * @cssprop --esp-button-padding - The padding inside the button label and icon areas.
  * @cssprop --esp-button-incognito-padding - The padding for the incognito button style.
  * @cssprop --esp-button-border-width - The button's border width, from `0` to `0.5rem`. Defaults to `--esp-field-border-width`, then `1px`.
- * @cssprop --esp-button-shadow - The button's resting shadow, drawn as a drop shadow. Set `none`, `1`, `2` or `3` in `componentProperties`, or raw CSS: `none` or `<x> <y> <blur> <color>` with no spread. Defaults to `none`.
+ * @cssprop --esp-button-shadow - The button's resting shadow, drawn as a drop shadow. Set `none`, `1`, `2` or `3` in `componentProperties`, or raw CSS: `none` or `<x> <y> <blur> <color>` with no spread. Defaults to `none`. An `outline` button casts it only on a theme fill (`--esp-button-outline-background`): a drop shadow copies everything painted, so a transparent outline button would print its label twice.
+ * @cssprop --esp-button-shadow-color - Color of the theme elevation steps in `--esp-button-shadow` and `--esp-button-hover-shadow`, in place of the zone's shadow color. A raw shadow keeps its own color, and the focus glow keeps the zone's shadow color. Unset keeps the zone's shadow color. Takes effect only through a theme's `componentProperties`, which bakes the color into each step; a raw CSS declaration does nothing.
+ * @cssprop --esp-button-outline-background - Fill of an `outline` button at rest, as a theme color. Setting it fits the outline label to the fill, and also turns on the outline button's shadow. Unset keeps the button transparent. Takes effect only through a theme's `componentProperties`, which sets the private fill and toggle that the button reads; a raw CSS declaration alone paints nothing. Hover and focus keep the link hover colors.
+ * @cssprop --esp-button-outline-border-color - Border color of an `outline` button at rest. Unset uses the label color: the fitted ink when a fill is set, else the link color. A raw CSS declaration paints, as `--esp-button-border-width` does.
  * @cssprop --esp-button-press-offset - How far the button moves down and right while pressed, from `0` to `0.5rem`, with its shadow dropped. Reduced motion skips the move. Defaults to `0`.
  * @cssprop --esp-button-hover-offset - How far the button moves up and left while hovered, from `0` to `0.5rem`. A disabled button does not move, a press wins over the hover, and reduced motion skips the move. Takes effect only through a theme's `componentProperties`, which sets the toggle the move reads; a raw CSS declaration alone does nothing. Defaults to `0`.
- * @cssprop --esp-button-hover-shadow - The button's shadow while hovered: `none`, `1`, `2` or `3` as a theme elevation step. Unset keeps the resting `--esp-button-shadow`. A press still drops the shadow. It does not apply to `incognito` buttons, which have no resting shadow; the hover offset does.
+ * @cssprop --esp-button-hover-shadow - The button's shadow while hovered: `none`, `1`, `2` or `3` as a theme elevation step. Unset keeps the resting `--esp-button-shadow`. A press still drops the shadow. It does not apply to `incognito` buttons, which have no resting shadow; the hover offset does. An `outline` button casts it only on a theme fill. A theme fill is opaque, so the shadow stays clean; a translucent raw `--esp-color-link-hover-bg` override can let the label show faintly through it on hover or focus.
  * @cssprop --esp-button-focus-color - Color of an outline drawn around the button when it takes keyboard focus. Setting it replaces the soft focus glow for buttons with this outline. Unset keeps the glow. Takes effect only through a theme's `componentProperties`, which sets the private toggle that turns the outline on; a raw CSS declaration alone does nothing.
  * @cssprop --esp-button-focus-width - Width of the focus outline, from `0.0625rem` to `0.25rem`. Defaults to `0.125rem`. Applies only when `--esp-button-focus-color` is set.
  * @cssprop --esp-button-focus-offset - Gap between the button and its focus outline, from `0` to `0.5rem`. Defaults to `0.125rem`. Applies only when `--esp-button-focus-color` is set.
  * @attr incognito - Renders the button with a borderless, transparent treatment
  * for quiet icon or inline actions.
- * @attr outline - Renders a transparent button whose border and label use the link
- * colors, with the link hover colors on hover. It keeps the filled button's border
- * width, shadow, hover motion, press and focus outline, and ignores `intent`. It
- * wins over `incognito` when both are set.
+ * @attr outline - Renders a button whose border and label use the link colors,
+ * with the link hover colors on hover. It is transparent unless a theme sets
+ * `--esp-button-outline-background` (and optionally `--esp-button-outline-border-color`),
+ * which fills it and fits the label to the fill. It keeps the filled button's border
+ * width, hover motion, press and focus outline, and casts its shadow only on a theme
+ * fill. It ignores `intent` and wins over `incognito` when both are set.
  * @attr aria-pressed - Forwards a toggle's pressed state to the inner native
  * button. Use `"true"` while the controlled content is active and `"false"`
  * otherwise.
@@ -216,8 +221,10 @@ export declare class EspalierButton extends EspalierElementBase {
      */
     incognito: boolean;
     /**
-     * Renders a transparent button whose border and label use the link colors,
-     * for a secondary action beside a filled button.
+     * Renders a button whose border and label use the link colors, for a
+     * secondary action beside a filled button. It is transparent by default; a
+     * theme can give it a fill and border color, and it casts a shadow only on
+     * that fill.
      *
      * ```html
      * <esp-button label="Primary" collapsed></esp-button>

@@ -1,3 +1,13 @@
+# 7.8.0
+
+Stop outline buttons printing a ghost label, and add a button shadow color, an outline fill and border color, and a settable footer heading color.
+
+- An `outline` button now casts its drop shadow only on a theme fill. A drop shadow copies everything painted, so a transparent outline button printed its label and border twice, offset by the shadow. A transparent outline button no longer draws a shadow; a theme that wants one sets `--esp-button-outline-background`. Every other button look keeps its shadow.
+- Set `--esp-button-shadow-color`, at the root or in a context, to recolor the theme elevation steps of `--esp-button-shadow` and `--esp-button-hover-shadow`. A raw shadow keeps its own color, the focus glow and other shadowed elements keep the zone's shadow color, and a theme that does not set it is unchanged.
+- Set `--esp-button-outline-background` to fill an `outline` button at rest. Its label color is fitted to the fill, its border follows the label unless `--esp-button-outline-border-color` sets one, and a fill turns on the button's shadow. Hover and focus keep the link hover colors. A raw CSS declaration of the fill paints nothing.
+- Set `--esp-footer-heading-color` in `componentProperties` to color footer headings and the configured brand. It wins over the fitted heading ink, and an explicit brand color wins over it for the brand.
+- Fitted footer heading ink, and the outline label ink, now also reach a WCAG contrast of 4.5:1 against their fill. The fitted heading ink can change on a mid-tone fill, where a light ink used to pass APCA and fail WCAG. Footer paint measurements of an outline action now measure the fitted ink on its fill when one is set.
+
 # 7.7.0
 
 Add an outline button, button hover and focus controls, quote and code frames, tagged list numbers and a footer heading fill, and fix quote fonts and footer heading marks.

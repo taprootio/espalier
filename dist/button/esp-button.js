@@ -1,4 +1,4 @@
-var i=function(c,e,s,n){var l=arguments.length,o=l<3?e:n===null?n=Object.getOwnPropertyDescriptor(e,s):n,d;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")o=Reflect.decorate(c,e,s,n);else for(var p=c.length-1;p>=0;p--)(d=c[p])&&(o=(l<3?d(o):l>3?d(e,s,o):d(e,s))||o);return l>3&&o&&Object.defineProperty(e,s,o),o};import{css as f,html as h,nothing as a}from"lit";import{customElement as m,eventOptions as w,property as r,state as y}from"lit/decorators.js";import{classMap as b}from"lit/directives/class-map.js";import{EspalierElementBase as v}from"../shared/esp-element-base.js";import{ESP_EVENTS as k}from"../shared/events.js";import{ref as x}from"lit/directives/ref.js";import{getIconHrefForHost as T}from"../shared/intent-values.js";import{SlottedIconController as S}from"../shared/slotted-icon-controller.js";import{renderSpriteIcon as $}from"../shared/svgs/render-sprite-icon.js";import{DEFAULT_NEW_TAB_LABEL as _,newTabSuffix as E,renderNewTabCue as C}from"../shared/new-tab-cue.js";import{srOnly as z}from"../shared/style-fragments.js";import{BUTTON_INTERACTION_LIGHTNESS_FACTOR as A}from"./action-state-lightness.js";const g=f`var(--esp-button-padding, var(--_esp-button-default-padding, var(--esp-size-padding)))`,N=h`<svg
+var i=function(c,e,a,n){var l=arguments.length,o=l<3?e:n===null?n=Object.getOwnPropertyDescriptor(e,a):n,d;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")o=Reflect.decorate(c,e,a,n);else for(var p=c.length-1;p>=0;p--)(d=c[p])&&(o=(l<3?d(o):l>3?d(e,a,o):d(e,a))||o);return l>3&&o&&Object.defineProperty(e,a,o),o};import{css as f,html as h,nothing as r}from"lit";import{customElement as m,eventOptions as w,property as s,state as y}from"lit/decorators.js";import{classMap as b}from"lit/directives/class-map.js";import{EspalierElementBase as v}from"../shared/esp-element-base.js";import{ESP_EVENTS as k}from"../shared/events.js";import{ref as x}from"lit/directives/ref.js";import{getIconHrefForHost as T}from"../shared/intent-values.js";import{SlottedIconController as _}from"../shared/slotted-icon-controller.js";import{renderSpriteIcon as S}from"../shared/svgs/render-sprite-icon.js";import{DEFAULT_NEW_TAB_LABEL as $,newTabSuffix as E,renderNewTabCue as C}from"../shared/new-tab-cue.js";import{srOnly as A}from"../shared/style-fragments.js";import{BUTTON_INTERACTION_LIGHTNESS_FACTOR as z}from"./action-state-lightness.js";const g=f`var(--esp-button-padding, var(--_esp-button-default-padding, var(--esp-size-padding)))`,N=h`<svg
   xmlns="http://www.w3.org/2000/svg"
   viewBox="0 0 24 24"
   fill="none"
@@ -10,13 +10,13 @@ var i=function(c,e,s,n){var l=arguments.length,o=l<3?e:n===null?n=Object.getOwnP
 >
   <path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M4.05 11a8 8 0 1 1 .5 4m-.5 5v-5h5" />
-</svg>`;let t=class extends v{constructor(){super(...arguments),this.iconSlot=new S(this),this.innerTabindex=null,this.neutralizingTabindex=!1,this.buttonType="button",this.collapsed=!1,this.disabled=!1,this.href="",this.current=!1,this.iconOnly=!1,this.incognito=!1,this.outline=!1,this.icon="",this.iconPosition="right",this.label="",this.loading=!1,this.target="",this.rel="",this.newTabLabel=_,this.formNoValidate=!1,this.buildIcon=(e,s=!1)=>this.loading&&!s?h` <span>${N}</span> `:h`
+</svg>`;let t=class extends v{constructor(){super(...arguments),this.iconSlot=new _(this),this.innerTabindex=null,this.neutralizingTabindex=!1,this.buttonType="button",this.collapsed=!1,this.disabled=!1,this.href="",this.current=!1,this.iconOnly=!1,this.incognito=!1,this.outline=!1,this.icon="",this.iconPosition="right",this.label="",this.loading=!1,this.target="",this.rel="",this.newTabLabel=$,this.formNoValidate=!1,this.buildIcon=(e,a=!1)=>this.loading&&!a?h` <span>${N}</span> `:h`
       <span>
         <slot ${x(this.iconSlot.slotRef)} @slotchange=${this.iconSlot.handleSlotChange}></slot>
-        ${!this.iconSlot.hasSlottedIcon(":scope > :not(slot)")&&e?$(e):a}
+        ${!this.iconSlot.hasSlottedIcon(":scope > :not(slot)")&&e?S(e):r}
       </span>
-    `}static get observedAttributes(){return[...super.observedAttributes,"tabindex","aria-pressed","aria-label"]}attributeChangedCallback(e,s,n){if(super.attributeChangedCallback(e,s,n),e==="aria-pressed"||e==="aria-label"){this.requestUpdate();return}if(e!=="tabindex"||this.neutralizingTabindex)return;const l=n===null?null:Number(n),o=l===null||Number.isNaN(l)?null:l;o!==null&&o>=0?(this.innerTabindex=o,this.writeHostTabindex(null)):o===null&&n!==null?(this.innerTabindex=null,this.writeHostTabindex(null)):this.innerTabindex=o}writeHostTabindex(e){this.getAttribute("tabindex")!==e&&(this.neutralizingTabindex=!0,e===null?this.removeAttribute("tabindex"):this.setAttribute("tabindex",e),this.neutralizingTabindex=!1)}removeAttribute(e){super.removeAttribute(e),e==="tabindex"&&!this.neutralizingTabindex&&(this.innerTabindex=null)}focus(e){this.focusShadowElementAfterUpdate("button, a",e)}handleClick(e){if(this.dispatchEvent(new CustomEvent(k.CLICKED,{detail:{},bubbles:!0,composed:!0})),this.buttonType==="submit"){const s=this.closest("form");if(s){const n=document.createElement("button");n.type="submit",n.hidden=!0,this.formNoValidate&&(n.formNoValidate=!0),s.appendChild(n),s.requestSubmit(n),n.remove()}}else this.buttonType==="reset"&&this.closest("form")?.reset()}render(){const e=T(this.icon,this),s=this.current&&this.href.length>0,n=this.loading&&!s||this.iconSlot.hasSlottedIcon(":scope > :not(slot)")||e.length>0,{collapsed:l,iconOnly:o}=this,d=this.getAttribute("aria-label")||(o?this.label:"")||a,p=this.getAttribute("aria-pressed")||a,u={"esp-field":!0,"icon-only":o,incognito:this.incognito&&!this.outline,outline:this.outline,"is-collapsed":l,"has-icon":n,"icon-left":n&&!o&&this.iconPosition==="left"};return s?h`<div part="wrapper" class=${b(u)}>
-        <span part="control" class="current-page" aria-current="page" aria-label=${o?d:a}>
+    `}static get observedAttributes(){return[...super.observedAttributes,"tabindex","aria-pressed","aria-label"]}attributeChangedCallback(e,a,n){if(super.attributeChangedCallback(e,a,n),e==="aria-pressed"||e==="aria-label"){this.requestUpdate();return}if(e!=="tabindex"||this.neutralizingTabindex)return;const l=n===null?null:Number(n),o=l===null||Number.isNaN(l)?null:l;o!==null&&o>=0?(this.innerTabindex=o,this.writeHostTabindex(null)):o===null&&n!==null?(this.innerTabindex=null,this.writeHostTabindex(null)):this.innerTabindex=o}writeHostTabindex(e){this.getAttribute("tabindex")!==e&&(this.neutralizingTabindex=!0,e===null?this.removeAttribute("tabindex"):this.setAttribute("tabindex",e),this.neutralizingTabindex=!1)}removeAttribute(e){super.removeAttribute(e),e==="tabindex"&&!this.neutralizingTabindex&&(this.innerTabindex=null)}focus(e){this.focusShadowElementAfterUpdate("button, a",e)}handleClick(e){if(this.dispatchEvent(new CustomEvent(k.CLICKED,{detail:{},bubbles:!0,composed:!0})),this.buttonType==="submit"){const a=this.closest("form");if(a){const n=document.createElement("button");n.type="submit",n.hidden=!0,this.formNoValidate&&(n.formNoValidate=!0),a.appendChild(n),a.requestSubmit(n),n.remove()}}else this.buttonType==="reset"&&this.closest("form")?.reset()}render(){const e=T(this.icon,this),a=this.current&&this.href.length>0,n=this.loading&&!a||this.iconSlot.hasSlottedIcon(":scope > :not(slot)")||e.length>0,{collapsed:l,iconOnly:o}=this,d=this.getAttribute("aria-label")||(o?this.label:"")||r,p=this.getAttribute("aria-pressed")||r,u={"esp-field":!0,"icon-only":o,incognito:this.incognito&&!this.outline,outline:this.outline,"is-collapsed":l,"has-icon":n,"icon-left":n&&!o&&this.iconPosition==="left"};return a?h`<div part="wrapper" class=${b(u)}>
+        <span part="control" class="current-page" aria-current="page" aria-label=${o?d:r}>
           <span part="label">${this.label??""}</span>${this.buildIcon(e,!0)}
         </span>
       </div>`:this.href.length?h`
@@ -25,14 +25,14 @@ var i=function(c,e,s,n){var l=arguments.length,o=l<3?e:n===null?n=Object.getOwnP
               part="control"
               ?disabled=${this.disabled}
               href=${this.href}
-              target=${this.target||a}
-              rel=${this.rel||a}
-              tabindex=${this.innerTabindex??a}
-              aria-label=${d===a?a:`${d}${E(this.target,this.newTabLabel)}`}
+              target=${this.target||r}
+              rel=${this.rel||r}
+              tabindex=${this.innerTabindex??r}
+              aria-label=${d===r?r:`${d}${E(this.target,this.newTabLabel)}`}
             >
               <span part="label">${this.label??""}</span>
               ${this.buildIcon(e)}
-              ${o?a:C(this.target,this.newTabLabel)}
+              ${o?r:C(this.target,this.newTabLabel)}
             </a>
           </div>
         `:h`
@@ -42,7 +42,7 @@ var i=function(c,e,s,n){var l=arguments.length,o=l<3?e:n===null?n=Object.getOwnP
               ?disabled=${this.disabled||this.loading}
               @click=${this.handleClick}
               type=${this.buttonType}
-              tabindex=${this.innerTabindex??a}
+              tabindex=${this.innerTabindex??r}
               aria-label=${d}
               aria-pressed=${p}
             >
@@ -50,7 +50,7 @@ var i=function(c,e,s,n){var l=arguments.length,o=l<3?e:n===null?n=Object.getOwnP
               ${this.buildIcon(e)}
             </button>
           </div>
-        `}};t.styles=[...v.styles,z,f`
+        `}};t.styles=[...v.styles,A,f`
       :host {
         --_esp-button-radius: var(--esp-size-border-radius);
       }
@@ -192,7 +192,7 @@ var i=function(c,e,s,n){var l=arguments.length,o=l<3?e:n===null?n=Object.getOwnP
         &:hover,
         &:focus-within {
           background-color: oklch(
-            from var(--esp-color-action-background) calc(l * ${A})
+            from var(--esp-color-action-background) calc(l * ${z})
               c h
           );
         }
@@ -248,9 +248,13 @@ var i=function(c,e,s,n){var l=arguments.length,o=l<3?e:n===null?n=Object.getOwnP
 
         
         &.outline {
-          background-color: transparent;
-          border-color: var(--esp-color-link);
-          color: var(--esp-color-link);
+          
+          background-color: var(--_esp-button-outline-fill, transparent);
+          border-color: var(--esp-button-outline-border-color, var(--_esp-button-outline-ink, var(--esp-color-link)));
+          color: var(--_esp-button-outline-ink, var(--esp-color-link));
+          filter: var(--_esp-button-outline-fill-on) drop-shadow(var(--esp-button-shadow, none));
+          
+          transition-duration: var(--_esp-button-outline-fill-on, 0.5s);
 
           &:hover,
           &:focus-within {
@@ -261,9 +265,9 @@ var i=function(c,e,s,n){var l=arguments.length,o=l<3?e:n===null?n=Object.getOwnP
 
           &:has(button:disabled, a[disabled]):hover,
           &:has(button:disabled, a[disabled]):focus-within {
-            background-color: transparent;
-            border-color: var(--esp-color-link);
-            color: var(--esp-color-link);
+            background-color: var(--_esp-button-outline-fill, transparent);
+            border-color: var(--esp-button-outline-border-color, var(--_esp-button-outline-ink, var(--esp-color-link)));
+            color: var(--_esp-button-outline-ink, var(--esp-color-link));
           }
         }
 
@@ -286,6 +290,11 @@ var i=function(c,e,s,n){var l=arguments.length,o=l<3?e:n===null?n=Object.getOwnP
         @media (hover: hover) {
           &:not(.incognito):has(> button:enabled:hover, > a[href]:not([disabled]):hover):not(:active) {
             filter: drop-shadow(var(--esp-button-hover-shadow, var(--esp-button-shadow, none)));
+          }
+
+          
+          &.outline:has(> button:enabled:hover, > a[href]:not([disabled]):hover):not(:active) {
+            filter: var(--_esp-button-outline-fill-on) drop-shadow(var(--esp-button-hover-shadow, var(--esp-button-shadow, none)));
           }
         }
 
@@ -364,4 +373,4 @@ var i=function(c,e,s,n){var l=arguments.length,o=l<3?e:n===null?n=Object.getOwnP
           transform: rotate(360deg);
         }
       }
-    `],i([y()],t.prototype,"innerTabindex",void 0),i([r({attribute:"button-type",type:String})],t.prototype,"buttonType",void 0),i([r({type:Boolean})],t.prototype,"collapsed",void 0),i([r({type:Boolean,reflect:!0})],t.prototype,"disabled",void 0),i([r({type:String})],t.prototype,"href",void 0),i([r({type:Boolean,reflect:!0})],t.prototype,"current",void 0),i([r({attribute:"icon-only",type:Boolean})],t.prototype,"iconOnly",void 0),i([r({type:Boolean,reflect:!0})],t.prototype,"incognito",void 0),i([r({type:Boolean,reflect:!0})],t.prototype,"outline",void 0),i([r({type:String})],t.prototype,"icon",void 0),i([r({attribute:"icon-position",type:String})],t.prototype,"iconPosition",void 0),i([r({type:String})],t.prototype,"label",void 0),i([r({type:Boolean,reflect:!0})],t.prototype,"loading",void 0),i([r({type:String})],t.prototype,"target",void 0),i([r({type:String})],t.prototype,"rel",void 0),i([r({type:String,attribute:"new-tab-label"})],t.prototype,"newTabLabel",void 0),i([r({attribute:"formnovalidate",type:Boolean})],t.prototype,"formNoValidate",void 0),i([w({capture:!1,passive:!0})],t.prototype,"handleClick",null),t=i([m("esp-button")],t);export{t as EspalierButton};
+    `],i([y()],t.prototype,"innerTabindex",void 0),i([s({attribute:"button-type",type:String})],t.prototype,"buttonType",void 0),i([s({type:Boolean})],t.prototype,"collapsed",void 0),i([s({type:Boolean,reflect:!0})],t.prototype,"disabled",void 0),i([s({type:String})],t.prototype,"href",void 0),i([s({type:Boolean,reflect:!0})],t.prototype,"current",void 0),i([s({attribute:"icon-only",type:Boolean})],t.prototype,"iconOnly",void 0),i([s({type:Boolean,reflect:!0})],t.prototype,"incognito",void 0),i([s({type:Boolean,reflect:!0})],t.prototype,"outline",void 0),i([s({type:String})],t.prototype,"icon",void 0),i([s({attribute:"icon-position",type:String})],t.prototype,"iconPosition",void 0),i([s({type:String})],t.prototype,"label",void 0),i([s({type:Boolean,reflect:!0})],t.prototype,"loading",void 0),i([s({type:String})],t.prototype,"target",void 0),i([s({type:String})],t.prototype,"rel",void 0),i([s({type:String,attribute:"new-tab-label"})],t.prototype,"newTabLabel",void 0),i([s({attribute:"formnovalidate",type:Boolean})],t.prototype,"formNoValidate",void 0),i([w({capture:!1,passive:!0})],t.prototype,"handleClick",null),t=i([m("esp-button")],t);export{t as EspalierButton};

@@ -484,7 +484,7 @@
       "name": "--esp-button-hover-shadow",
       "category": "component",
       "component": "esp-button",
-      "description": "The button's shadow while hovered: `none`, `1`, `2` or `3` as a theme elevation step. Unset keeps the resting `--esp-button-shadow`. A press still drops the shadow. It does not apply to `incognito` buttons, which have no resting shadow; the hover offset does.",
+      "description": "The button's shadow while hovered: `none`, `1`, `2` or `3` as a theme elevation step. Unset keeps the resting `--esp-button-shadow`. A press still drops the shadow. It does not apply to `incognito` buttons, which have no resting shadow; the hover offset does. An `outline` button casts it only on a theme fill. A theme fill is opaque, so the shadow stays clean; a translucent raw `--esp-color-link-hover-bg` override can let the label show faintly through it on hover or focus.",
       "settable": true,
       "syntax": "elevation",
       "allowedValues": [
@@ -500,6 +500,22 @@
       "category": "component",
       "component": "esp-button",
       "description": "The padding for the incognito button style."
+    },
+    {
+      "name": "--esp-button-outline-background",
+      "category": "component",
+      "component": "esp-button",
+      "description": "Fill of an `outline` button at rest, as a theme color. Setting it fits the outline label to the fill, and also turns on the outline button's shadow. Unset keeps the button transparent. Takes effect only through a theme's `componentProperties`, which sets the private fill and toggle that the button reads; a raw CSS declaration alone paints nothing. Hover and focus keep the link hover colors.",
+      "settable": true,
+      "syntax": "color"
+    },
+    {
+      "name": "--esp-button-outline-border-color",
+      "category": "component",
+      "component": "esp-button",
+      "description": "Border color of an `outline` button at rest. Unset uses the label color: the fitted ink when a fill is set, else the link color. A raw CSS declaration paints, as `--esp-button-border-width` does.",
+      "settable": true,
+      "syntax": "color"
     },
     {
       "name": "--esp-button-padding",
@@ -524,7 +540,7 @@
       "name": "--esp-button-shadow",
       "category": "component",
       "component": "esp-button",
-      "description": "The button's resting shadow, drawn as a drop shadow. Set `none`, `1`, `2` or `3` in `componentProperties`, or raw CSS: `none` or `<x> <y> <blur> <color>` with no spread. Defaults to `none`.",
+      "description": "The button's resting shadow, drawn as a drop shadow. Set `none`, `1`, `2` or `3` in `componentProperties`, or raw CSS: `none` or `<x> <y> <blur> <color>` with no spread. Defaults to `none`. An `outline` button casts it only on a theme fill (`--esp-button-outline-background`): a drop shadow copies everything painted, so a transparent outline button would print its label twice.",
       "settable": true,
       "syntax": "elevation",
       "default": "none",
@@ -535,6 +551,14 @@
         "3"
       ],
       "paintOnly": true
+    },
+    {
+      "name": "--esp-button-shadow-color",
+      "category": "component",
+      "component": "esp-button",
+      "description": "Color of the theme elevation steps in `--esp-button-shadow` and `--esp-button-hover-shadow`, in place of the zone's shadow color. A raw shadow keeps its own color, and the focus glow keeps the zone's shadow color. Unset keeps the zone's shadow color. Takes effect only through a theme's `componentProperties`, which bakes the color into each step; a raw CSS declaration does nothing.",
+      "settable": true,
+      "syntax": "color"
     },
     {
       "name": "--esp-card-min",
@@ -7640,7 +7664,7 @@
       "name": "--esp-footer-heading-background",
       "category": "component",
       "component": "esp-footer",
-      "description": "Fill behind the footer's headings, both slotted headings and link-group headings, with a small inline and block padding. Unset draws no fill. Setting it fits the default heading ink to the fill instead of the footer surface; `--esp-footer-heading-color` still wins. Takes effect only through a theme's `componentProperties`, which sets the private toggle that turns the fill on; a raw CSS declaration alone does nothing.",
+      "description": "Fill behind the footer's headings, both slotted headings and link-group headings, with a small inline and block padding. Unset draws no fill. Setting it fits the default heading ink to the fill instead of the footer surface; `--esp-footer-heading-color` still wins. Takes effect only through a theme's `componentProperties`, which sets the private toggle that turns the fill on and the private fill the headings paint; a raw CSS declaration alone does nothing.",
       "settable": true,
       "syntax": "color"
     },
@@ -7648,7 +7672,9 @@
       "name": "--esp-footer-heading-color",
       "category": "component",
       "component": "esp-footer",
-      "description": "Heading and configured-brand color. The theme fits its headings color to the default footer surface."
+      "description": "Heading and configured-brand color. The theme fits its headings color to the default footer surface. It wins over the fitted heading ink, and an explicit `brand-color`, `light-brand-color` or `dark-brand-color` wins over it for the brand. It can be set in `componentProperties`.",
+      "settable": true,
+      "syntax": "color"
     },
     {
       "name": "--esp-footer-heading-font-size",

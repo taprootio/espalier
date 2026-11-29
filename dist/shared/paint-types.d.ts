@@ -84,9 +84,18 @@ export interface PaintAttribution {
         edge: "bottom";
         depth: number;
     };
+    /**
+     * Properties that derivations read from `owner` rather than from the element a color was sampled
+     * on. A background sampled on an ancestor would otherwise supply another scope's value for a
+     * property the owner itself resets (ESP0275).
+     */
+    ownerProperties?: readonly string[];
     foregroundDerivations?: readonly string[];
     backgroundDerivations?: readonly string[];
-    /** Semantic identifiers that are equivalent to a named foreground derivation here. */
+    /**
+     * Semantic identifiers left out of the unnamed foreground match, because they equal a named derivation or
+     * coincide with the expected token here.
+     */
     foregroundAliases?: readonly string[];
     /** Semantic identifiers that are equivalent to a named background derivation here. */
     backgroundAliases?: readonly string[];

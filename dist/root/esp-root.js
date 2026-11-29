@@ -294,7 +294,7 @@ var n=function(a,e,t,o){var h=arguments.length,s=h<3?e:o===null?o=Object.getOwnP
 
     
     :where(esp-root esp-footer :is(h1, h2, h3, h4, h5, h6)) {
-      --_esp-footer-heading-fill-bg: var(--_esp-footer-heading-fill-on) var(--esp-footer-heading-background, transparent);
+      --_esp-footer-heading-fill-bg: var(--_esp-footer-heading-fill-on) var(--_esp-footer-heading-fill, transparent);
       --_esp-footer-heading-fill-padding-block: var(--_esp-footer-heading-fill-on) var(--esp-size-tiny);
       --_esp-footer-heading-fill-padding-inline: var(--_esp-footer-heading-fill-on) var(--esp-size-small);
       background-color: var(--_esp-footer-heading-fill-bg, revert-layer);
