@@ -82,7 +82,7 @@ var a=function(f,e,t,r){var n=arguments.length,s=n<3?e:r===null?r=Object.getOwnP
         --_esp-menu-button-margin: var(--esp-size-tiny);
         --_esp-menu-button-default-padding: var(--esp-size-tiny) var(--esp-size-small);
         --_esp-header-border-value: var(--esp-header-border, solid var(--esp-color-border));
-        --_esp-header-border-width-value: var(--esp-header-border-width, 0 0 1px 0);
+        --_esp-header-border-width-value: var(--esp-header-border-width, 0 0 var(--esp-header-border-bottom-width, 1px) 0);
         --_esp-header-extended-border-value: var(--esp-header-extended-menu-border, 1px solid var(--esp-color-border));
         --_esp-header-brand-resolved-color: var(
           --_esp-header-brand-color,

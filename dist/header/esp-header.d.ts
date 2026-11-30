@@ -238,9 +238,10 @@ export interface EspThemeToggleEventDetail {
  *
  * @attr data-esp-compact - Read-only resolved compaction hook for paint-only styling and inspection. Authored values do not control state; hook-keyed layout changes are unsupported.
  * @cssprop --esp-header-background - The background color of the header bar. Defaults to `var(--esp-color-layer-2)`.
- * @cssprop --esp-header-border-width - The border width of the header. Defaults to `0 0 1px 0`.
+ * @cssprop --esp-header-border-width - The border width of the header, as a `border-width` shorthand. Defaults to `0 0 var(--esp-header-border-bottom-width, 1px) 0`.
+ * @cssprop --esp-header-border-bottom-width - Width of the header's bottom border, from `0` to `0.5rem`, when `--esp-header-border-width` is unset. Defaults to `1px`.
  * @cssprop --esp-header-border - The border style of the header. Defaults to `solid var(--esp-color-border)`.
- * @cssprop --esp-header-shadow - The box shadow of the header. Defaults to `0 0 2px var(--esp-color-shadow)`.
+ * @cssprop --esp-header-shadow - The box shadow of the header. Set `none`, `1`, `2` or `3` in `componentProperties` for a theme elevation step, or any raw CSS box shadow. Defaults to `0 0 2px var(--esp-color-shadow)`. A `contained` `esp-page` sets it to `none` on its slotted header, where the page surface's own shadow frames the bar, so a theme value inherited from the root or an enclosing context does not reach that header. A context set on the header itself declares its own value on the header, which wins over the page.
  * @cssprop --esp-header-height - The height of the header bar. Defaults to `calc(4.5 * var(--esp-size-small))`.
  * @cssprop --esp-header-color - The text/icon color inherited by header controls. Defaults to `var(--esp-color-text)`.
  * @cssprop --esp-header-z-index - The z-index of the header host. Defaults to `20`.

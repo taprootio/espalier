@@ -134,6 +134,9 @@ var n=function(p,e,a,r){var o=arguments.length,l=o<3?e:r===null?r=Object.getOwnP
         align-self: var(--_esp-footer-content-self, auto);
         text-align: var(--_esp-footer-text-css, inherit);
       }
+      .bottom {
+        font-size: var(--esp-footer-bottom-font-size, inherit);
+      }
       .aside ::slotted(p),
       .bottom ::slotted(p) {
         text-align: var(--_esp-footer-prose-css, inherit);

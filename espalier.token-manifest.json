@@ -211,6 +211,28 @@
       "targetLc": 75
     },
     {
+      "name": "--esp-badge-shape",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Shape of the badge shell in a theme's `componentProperties`: `pill` (`999px`), `theme` (the theme's border radius, `--esp-size-border-radius`) or `square` (`0`). It sets `--esp-badge-border-radius`. Defaults to `pill`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "pill",
+      "allowedValues": [
+        "pill",
+        "theme",
+        "square"
+      ],
+      "derives": {
+        "property": "--esp-badge-border-radius",
+        "values": {
+          "pill": "999px",
+          "theme": "var(--esp-size-border-radius)",
+          "square": "0"
+        }
+      }
+    },
+    {
       "name": "--esp-blockquote-bar-color",
       "category": "shared-hook",
       "description": "Color of the quote's inline-start border. Defaults to `var(--esp-color-border)`.",
@@ -471,12 +493,12 @@
       "name": "--esp-button-hover-offset",
       "category": "component",
       "component": "esp-button",
-      "description": "How far the button moves up and left while hovered, from `0` to `0.5rem`. A disabled button does not move, a press wins over the hover, and reduced motion skips the move. Takes effect only through a theme's `componentProperties`, which sets the toggle the move reads; a raw CSS declaration alone does nothing. Defaults to `0`.",
+      "description": "How far the button moves up and left while hovered or focused from the keyboard on a device that can hover, from `-0.5rem` to `0.5rem`. A negative value moves it down and right instead, toward a hard offset shadow. For a button that presses into its shadow, rest on `--esp-button-shadow` `2`, hover with `--esp-button-hover-shadow` `1` and a hover offset of `-0.125rem`, and press with `--esp-button-press-offset` `0.25rem`. A disabled button does not move, a press wins over the hover, and reduced motion skips the move but keeps the shadow steps. Takes effect only through a theme's `componentProperties`, which sets the toggle the move reads; a raw CSS declaration alone does nothing, and a raw override of a themed offset needs a unit (`0px`, not `0`). Defaults to `0`.",
       "settable": true,
       "syntax": "length",
       "default": "0",
       "unit": "rem",
-      "min": 0,
+      "min": -0.5,
       "max": 0.5,
       "paintOnly": true
     },
@@ -484,7 +506,7 @@
       "name": "--esp-button-hover-shadow",
       "category": "component",
       "component": "esp-button",
-      "description": "The button's shadow while hovered: `none`, `1`, `2` or `3` as a theme elevation step. Unset keeps the resting `--esp-button-shadow`. A press still drops the shadow. It does not apply to `incognito` buttons, which have no resting shadow; the hover offset does. An `outline` button casts it only on a theme fill. A theme fill is opaque, so the shadow stays clean; a translucent raw `--esp-color-link-hover-bg` override can let the label show faintly through it on hover or focus.",
+      "description": "The button's shadow while hovered or focused from the keyboard: `none`, `1`, `2` or `3` as a theme elevation step. Unset keeps the resting `--esp-button-shadow`. A press still drops the shadow. It does not apply to `incognito` buttons, which have no resting shadow; the hover offset does. An `outline` button casts it only on a theme fill, resting or hover. A theme fill is opaque, so the shadow stays clean.",
       "settable": true,
       "syntax": "elevation",
       "allowedValues": [
@@ -505,7 +527,7 @@
       "name": "--esp-button-outline-background",
       "category": "component",
       "component": "esp-button",
-      "description": "Fill of an `outline` button at rest, as a theme color. Setting it fits the outline label to the fill, and also turns on the outline button's shadow. Unset keeps the button transparent. Takes effect only through a theme's `componentProperties`, which sets the private fill and toggle that the button reads; a raw CSS declaration alone paints nothing. Hover and focus keep the link hover colors.",
+      "description": "Fill of an `outline` button at rest, as a theme color. Setting it fits the outline label to the fill, and also turns on the outline button's shadow. Unset keeps the button transparent. Takes effect only through a theme's `componentProperties`, which sets the private fill and toggle that the button reads; a raw CSS declaration alone paints nothing. Unless `--esp-button-outline-hover-background` is set, hover and focus paint this fill darkened as a filled button's hover is (lightness × 0.88), with a fitted label.",
       "settable": true,
       "syntax": "color"
     },
@@ -514,6 +536,14 @@
       "category": "component",
       "component": "esp-button",
       "description": "Border color of an `outline` button at rest. Unset uses the label color: the fitted ink when a fill is set, else the link color. A raw CSS declaration paints, as `--esp-button-border-width` does.",
+      "settable": true,
+      "syntax": "color"
+    },
+    {
+      "name": "--esp-button-outline-hover-background",
+      "category": "component",
+      "component": "esp-button",
+      "description": "Fill of an `outline` button while hovered or focused, as a theme color. Setting it fits the hover label and border to the fill, always reaching WCAG 4.5:1 and aiming for APCA Lc 75, which a mid-tone fill cannot reach (the fit report then names the fill), and turns on the hover shadow. Unset, a button with `--esp-button-outline-background` hovers on that fill darkened, and one without keeps the link hover colors. Takes effect only through a theme's `componentProperties`; a raw CSS declaration alone paints nothing.",
       "settable": true,
       "syntax": "color"
     },
@@ -527,7 +557,7 @@
       "name": "--esp-button-press-offset",
       "category": "component",
       "component": "esp-button",
-      "description": "How far the button moves down and right while pressed, from `0` to `0.5rem`, with its shadow dropped. Reduced motion skips the move. Defaults to `0`.",
+      "description": "How far the button moves down and right while pressed, from `0` to `0.5rem`, with its shadow dropped. Reduced motion skips the move. A raw CSS value needs a unit (`0px`, not `0`), or the press hit area is lost. Defaults to `0`.",
       "settable": true,
       "syntax": "length",
       "default": "0",
@@ -559,6 +589,17 @@
       "description": "Color of the theme elevation steps in `--esp-button-shadow` and `--esp-button-hover-shadow`, in place of the zone's shadow color. A raw shadow keeps its own color, and the focus glow keeps the zone's shadow color. Unset keeps the zone's shadow color. Takes effect only through a theme's `componentProperties`, which bakes the color into each step; a raw CSS declaration does nothing.",
       "settable": true,
       "syntax": "color"
+    },
+    {
+      "name": "--esp-byline-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of article byline links. Espalier declares it and fits a theme value to the page background at APCA Lc 75; the consumer that renders bylines paints with it. Defaults to `var(--esp-color-link)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-link)",
+      "pairsWith": "--esp-color-background",
+      "targetLc": 75
     },
     {
       "name": "--esp-card-min",
@@ -7544,6 +7585,33 @@
       "description": "Block-start footer border. Defaults to `1px solid var(--esp-color-border)`."
     },
     {
+      "name": "--esp-footer-bottom-font-size",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Font size derived from the authored bottom-row step. Unset, the bottom row inherits the footer's font size."
+    },
+    {
+      "name": "--esp-footer-bottom-size",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Size step for the bottom row (the `bottom` slot): `tiny`, `small` or `normal`. Unset, the row keeps the footer's text size. Content sized in `em`, such as icons in social links, scales with it.",
+      "settable": true,
+      "syntax": "keyword",
+      "allowedValues": [
+        "tiny",
+        "small",
+        "normal"
+      ],
+      "derives": {
+        "property": "--esp-footer-bottom-font-size",
+        "values": {
+          "tiny": "var(--esp-type-tiny)",
+          "small": "var(--esp-type-small)",
+          "normal": "var(--esp-type-normal)"
+        }
+      }
+    },
+    {
       "name": "--esp-footer-brand-hover-background",
       "category": "component",
       "component": "esp-footer",
@@ -8000,10 +8068,22 @@
       "description": "The border style of the header. Defaults to `solid var(--esp-color-border)`."
     },
     {
+      "name": "--esp-header-border-bottom-width",
+      "category": "component",
+      "component": "esp-header",
+      "description": "Width of the header's bottom border, from `0` to `0.5rem`, when `--esp-header-border-width` is unset. Defaults to `1px`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "1px",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.5
+    },
+    {
       "name": "--esp-header-border-width",
       "category": "component",
       "component": "esp-header",
-      "description": "The border width of the header. Defaults to `0 0 1px 0`."
+      "description": "The border width of the header, as a `border-width` shorthand. Defaults to `0 0 var(--esp-header-border-bottom-width, 1px) 0`."
     },
     {
       "name": "--esp-header-brand-color",
@@ -8243,7 +8323,16 @@
       "name": "--esp-header-shadow",
       "category": "component",
       "component": "esp-header",
-      "description": "The box shadow of the header. Defaults to `0 0 2px var(--esp-color-shadow)`."
+      "description": "The box shadow of the header. Set `none`, `1`, `2` or `3` in `componentProperties` for a theme elevation step, or any raw CSS box shadow. Defaults to `0 0 2px var(--esp-color-shadow)`. A `contained` `esp-page` sets it to `none` on its slotted header, where the page surface's own shadow frames the bar, so a theme value inherited from the root or an enclosing context does not reach that header. A context set on the header itself declares its own value on the header, which wins over the page.",
+      "settable": true,
+      "syntax": "elevation",
+      "allowedValues": [
+        "none",
+        "1",
+        "2",
+        "3"
+      ],
+      "paintOnly": true
     },
     {
       "name": "--esp-header-topbar-height",
@@ -9989,7 +10078,7 @@
     {
       "name": "--esp-type-display-font-size",
       "category": "root-theme",
-      "description": "Fluid display size spanning the large mobile floor through the huge desktop ceiling."
+      "description": "Fluid display size spanning the large mobile floor through the huge desktop ceiling. With `typeRatioMin` set, the zoom floor can raise its minimum above the large step's."
     },
     {
       "name": "--esp-type-display-font-weight",

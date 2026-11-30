@@ -426,6 +426,14 @@ export interface EspalierTheme {
     rootFontSize: number;
     /** Modular ratio for the type scale (Major Third = 1.25). */
     typeRatio: number;
+    /**
+     * Modular ratio for the type scale at the minimum viewport (`viewportMin`), above 1 and at most
+     * `typeRatio`. Unset uses `typeRatio`. A smaller ratio keeps large headings smaller on phones while
+     * wide viewports keep `typeRatio`. With it set, every fluid type clamp keeps a rem part of at least
+     * 0.0625rem (1px at a 16px document root), raising a smallest size where needed, so text still grows with browser zoom; a size whose
+     * bounds meet is a fixed rem value, which scales with zoom in full.
+     */
+    typeRatioMin?: number;
     /** Modular ratio for the spacing scale (Golden Ratio ≈ 1.618). */
     spaceRatio: number;
     /** Global border-radius in rem. */

@@ -136,11 +136,33 @@ export interface ThemeFitComponentApca {
     fromLc: number;
     toLc: number;
 }
+/**
+ * The label ink the compiler fitted to a fill (an `inkFit` entry, such as an outline button's fill),
+ * measured against that fill (ESP0277).
+ */
+export interface ThemeFitComponentInk {
+    /** The private property the fitted ink is written to. */
+    property: string;
+    /** The semantic ink the fit started from, as emitted. */
+    requested: string;
+    /** The fitted ink. */
+    resolved: string;
+    /** The fill the ink was fitted against: the row's resolved value. */
+    againstColor: string;
+    fromLc: number;
+    toLc: number;
+    targetLc: number;
+    /** WCAG 2 contrast of the fitted ink on the fill, which the fit holds at 4.5:1 or above. */
+    wcagRatio: number;
+}
 /** The compiled value and authorship of one settable property on a surface. */
 export interface ThemeFitComponentProperty {
     name: string;
     surface: string;
-    /** Null identifies an unset ink fitted against an authored ground. */
+    /**
+     * Null identifies an unset ink fitted against an authored ground, or an unset fill derived from
+     * another fill (the outline button's hover fill).
+     */
     authored: ComponentPropertyValue | null;
     resolved: string;
     overridesRoot: boolean;
@@ -148,6 +170,8 @@ export interface ThemeFitComponentProperty {
     adjusted?: boolean;
     apca?: ThemeFitComponentApca;
     targetLc?: number;
+    /** On a fill with a fitted label ink, that ink and its contrast on the fill. */
+    ink?: ThemeFitComponentInk;
 }
 /**
  * A theme's fit report — the stable JSON shape the docs site renders.
@@ -250,7 +274,7 @@ export interface ThemeFitDataPaletteLint {
     message: string;
 }
 /** Runtime validation/comparison vocabulary used by the exported field descriptors. */
-export type ThemeFitFieldKind = "anchor" | "anchor-record" | "apca" | "boolean" | "component-apca" | "component-property-array" | "component-property-name" | "component-property-value" | "contrast-ground" | "data-palette-record" | "explicit" | "fit-lint-id" | "fit-lint-token-array" | "lint-array" | "message" | "number" | "optional-token-array" | "paint-record" | "pairing" | "palette-lint-id" | "palette-lint-record" | "report-array" | "scheme" | "semantic" | "semantic-array" | "series-pair" | "simulation" | "string" | "string-array" | "token-array" | "warning";
+export type ThemeFitFieldKind = "anchor" | "anchor-record" | "apca" | "boolean" | "component-apca" | "component-ink" | "component-property-array" | "component-property-name" | "component-property-value" | "contrast-ground" | "data-palette-record" | "explicit" | "fit-lint-id" | "fit-lint-token-array" | "lint-array" | "message" | "number" | "optional-token-array" | "paint-record" | "pairing" | "palette-lint-id" | "palette-lint-record" | "report-array" | "scheme" | "semantic" | "semantic-array" | "series-pair" | "simulation" | "string" | "string-array" | "token-array" | "warning";
 /** One runtime field descriptor used by fit-suite validation and comparison. */
 export interface ThemeFitFieldDescriptor<Field extends PropertyKey = PropertyKey> {
     readonly field: Field;
@@ -277,6 +301,8 @@ export declare const THEME_FIT_ANCHOR_FIELDS: readonly ThemeFitFieldDescriptor<k
 export declare const THEME_FIT_APCA_FIELDS: readonly ThemeFitFieldDescriptor<keyof ThemeFitApcaAction>[];
 /** Runtime schema for component contrast details. */
 export declare const THEME_FIT_COMPONENT_APCA_FIELDS: readonly ThemeFitFieldDescriptor<keyof ThemeFitComponentApca>[];
+/** Runtime schema for the fitted ink on a component fill. */
+export declare const THEME_FIT_COMPONENT_INK_FIELDS: readonly ThemeFitFieldDescriptor<keyof ThemeFitComponentInk>[];
 /** Runtime schema for every component property field. */
 export declare const THEME_FIT_COMPONENT_PROPERTY_FIELDS: readonly ThemeFitFieldDescriptor<keyof ThemeFitComponentProperty>[];
 /** Runtime schema for every surface-lint field. */

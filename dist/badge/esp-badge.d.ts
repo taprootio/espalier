@@ -69,6 +69,10 @@ export type EspalierBadgeSize = "small" | "medium";
  * Defaults to `var(--esp-color-border)`.
  * @cssprop --esp-badge-border-radius - Border radius of the badge
  * shell. Defaults to `999px`.
+ * @cssprop --esp-badge-shape - Shape of the badge shell in a theme's
+ * `componentProperties`: `pill` (`999px`), `theme` (the theme's border radius,
+ * `--esp-size-border-radius`) or `square` (`0`). It sets
+ * `--esp-badge-border-radius`. Defaults to `pill`.
  *
  * @docPageTitle Badge
  * @docUrl /components/badge

@@ -1,3 +1,18 @@
+# 7.9.0
+
+Add theme controls for byline color, header depth, the footer's bottom row, badge shape, button hover toward the shadow, outline hover fills and heading size on phones, and report fitted label contrast.
+
+- Set `--esp-byline-color` in `componentProperties` for article byline links. Espalier fits it to the page background at APCA Lc 75; the site that renders bylines paints with it.
+- Set `--esp-header-shadow` to a theme elevation step (`none`, `1`, `2` or `3`), and `--esp-header-border-bottom-width` (from `0` to `0.5rem`) for the header's bottom border. Unset, the header keeps its soft shadow and 1px border.
+- Set `--esp-footer-bottom-size` to `tiny`, `small` or `normal` to size the footer's bottom row. Content sized in `em`, such as social-link icons, scales with it. Unset, the row keeps the footer's text size.
+- Set `--esp-badge-shape` to `pill`, `theme` (the theme's border radius) or `square`. Defaults to `pill`.
+- `--esp-button-hover-offset` now accepts negative values, down to `-0.5rem`, which move the button down and right toward a hard offset shadow. For a button that presses into its shadow, rest on `--esp-button-shadow` `2`, hover with `--esp-button-hover-shadow` `1` and a hover offset of `-0.125rem`, and press with `--esp-button-press-offset` `0.25rem`. The hover and press hit areas follow the move, so the button does not flicker under the pointer.
+- Keyboard focus now moves a button and changes its shadow as hover does, on a device that can hover; elsewhere it changes only the shadow. A theme that sets `--esp-button-hover-shadow` now shows it on a keyboard-focused button. Reduced motion keeps the shadow change and drops the move. A keyboard press now drops the shadow and the focus glow, as a pointer press does.
+- A filled outline button now hovers on its own fill, darkened as a filled button's hover is, with a fitted label and border, instead of the link hover colors. Themes that set `--esp-button-outline-background` change on hover. Set `--esp-button-outline-hover-background` to choose the hover fill; its label is fitted to it. An outline button without either keeps the link hover colors.
+- Set `typeRatioMin` in a theme for a smaller type ratio at the smallest viewport, so large headings stay smaller on phones while wide screens keep `typeRatio`. It must be above 1 and at most `typeRatio`; a theme loaded with any other value ignores it. With it set, every fluid type size, the display recipe included, keeps at least 0.0625rem (1px at a 16px document root) that scales with browser zoom, so text still grows when zoomed; a smallest size is raised where needed. A size whose bounds meet is a fixed `rem` value, which scales with zoom in full. Unset, the type scale is unchanged.
+- Native headings now set `text-wrap-style: balance`, so wrapped headings break into lines of even length. A heading that does not wrap, such as one inside `white-space: nowrap`, still does not.
+- The theme fit report adds an `ink` field to the `componentProperties` row of a fill with a fitted label, such as `--esp-button-outline-background` or `--esp-footer-heading-background`: the fitted ink, its APCA Lc against its target and its WCAG ratio. A filled outline button's derived hover fill gets its own row. `apca-target-unmet` now names a fill whose fitted label misses its APCA target, which can happen on a mid-tone fill, where the label holds WCAG 4.5:1 first. Footer paint measurements of a hovered or focused outline action measure the fitted hover ink on the hover fill.
+
 # 7.8.0
 
 Stop outline buttons printing a ghost label, and add a button shadow color, an outline fill and border color, and a settable footer heading color.

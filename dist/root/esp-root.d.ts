@@ -67,6 +67,7 @@ export type { SchemeEvents } from "../shared/bus-events.js";
  * @cssprop --esp-font-body - Always-emitted family for body and UI text. Defaults to `system-ui, sans-serif` when `fontBody` is omitted or empty.
  * @cssprop --esp-font-headings - Consumer-authored heading family. Emitted only when configured; heading recipes otherwise fall back to `--esp-font-body`.
  * @cssprop --esp-heading-1-color - Color of native light-DOM h1 headings. Defaults to `var(--esp-color-headings)`.
+ * @cssprop --esp-byline-color - Color of article byline links. Espalier declares it and fits a theme value to the page background at APCA Lc 75; the consumer that renders bylines paints with it. Defaults to `var(--esp-color-link)`.
  * @cssprop --esp-heading-2-color - Color of native light-DOM h2 headings. Defaults to `var(--esp-color-headings)`.
  * @cssprop --esp-heading-3-color - Color of native light-DOM h3 headings. Defaults to `var(--esp-color-headings)`.
  * @cssprop --esp-heading-4-color - Color of native light-DOM h4 headings. Defaults to `var(--esp-color-headings)`.
@@ -144,7 +145,7 @@ export type { SchemeEvents } from "../shared/bus-events.js";
  * @cssprop --esp-type-caption-letter-spacing - Letter spacing for captions.
  * @cssprop --esp-type-caption-color - Context-local color alias for captions.
  * @cssprop --esp-type-display-font-family - Heading font family for opt-in display text.
- * @cssprop --esp-type-display-font-size - Fluid display size spanning the large mobile floor through the huge desktop ceiling.
+ * @cssprop --esp-type-display-font-size - Fluid display size spanning the large mobile floor through the huge desktop ceiling. With `typeRatioMin` set, the zoom floor can raise its minimum above the large step's.
  * @cssprop --esp-type-display-font-weight - Heading font weight for opt-in display text.
  * @cssprop --esp-type-display-line-height - Line height for opt-in display text.
  * @cssprop --esp-type-display-letter-spacing - Letter spacing for opt-in display text.
