@@ -194,6 +194,10 @@
       "description": "Built-in line mark weight, from 0.5 to 6 in SVG units. Defaults to `2`."
     },
     {
+      "name": "--esp-button-border-color",
+      "description": "Border color of a filled button, including intent buttons, at rest. Hover and focus lighten it as they lighten the field border. Unset uses `--esp-field-border-color`, then the zone's border color. It does not reach `outline` buttons, which use `--esp-button-outline-border-color`, or `incognito` buttons, which have no border. A raw CSS declaration paints, as `--esp-button-border-width` does."
+    },
+    {
       "name": "--esp-button-border-width",
       "description": "The button's border width, from `0` to `0.5rem`. Defaults to `--esp-field-border-width`, then `1px`."
     },

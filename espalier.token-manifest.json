@@ -436,6 +436,14 @@
       "max": 6
     },
     {
+      "name": "--esp-button-border-color",
+      "category": "component",
+      "component": "esp-button",
+      "description": "Border color of a filled button, including intent buttons, at rest. Hover and focus lighten it as they lighten the field border. Unset uses `--esp-field-border-color`, then the zone's border color. It does not reach `outline` buttons, which use `--esp-button-outline-border-color`, or `incognito` buttons, which have no border. A raw CSS declaration paints, as `--esp-button-border-width` does.",
+      "settable": true,
+      "syntax": "color"
+    },
+    {
       "name": "--esp-button-border-width",
       "category": "component",
       "component": "esp-button",
@@ -1116,25 +1124,33 @@
         {
           "token": "--esp-color-border",
           "component": "esp-button",
-          "part": "dynamic",
+          "part": "esp-field",
+          "state": "validation",
+          "label": "validation state border when the field border is unset",
+          "folder": "button"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-button",
+          "part": "esp-field",
           "state": "ordinary",
-          "label": "field border",
+          "label": "filled button border",
           "folder": "button"
         },
         {
           "token": "--esp-color-border",
           "component": "esp-button",
-          "part": "dynamic",
+          "part": "esp-field",
           "state": "hover",
-          "label": "field border-color",
+          "label": "filled button border",
           "folder": "button"
         },
         {
           "token": "--esp-color-border",
           "component": "esp-button",
-          "part": "dynamic",
+          "part": "esp-field",
           "state": "focus",
-          "label": "field border-color",
+          "label": "filled button border",
           "folder": "button"
         },
         {

@@ -1,3 +1,11 @@
+# 7.10.0
+
+Ease button movement like cards, add a filled button border color, and name a derived outline hover fill in the fit lint.
+
+- A button's hover and press move (`translate`) and its shadow step (`filter`) now ease over 0.2s, the timing of Taproot cards, instead of jumping, so a button beside a card moves with it. The fill fade keeps its 0.5s, and an outline button with a theme fill still changes fill at once. Reduced motion does not animate the move or the shadow.
+- Set `--esp-button-border-color`, at the root or in a context, to color the border of filled buttons, intent buttons included. Hover and focus lighten it as they lighten the field border. Unset, the border is unchanged: `--esp-field-border-color`, then the zone's border color. Outline buttons keep `--esp-button-outline-border-color`, and incognito buttons have no border.
+- The `apca-target-unmet` lint now says "the label on the unset `--esp-button-outline-hover-background`, derived as `--esp-button-outline-background` × 0.88" when a shortfall belongs to the hover fill Espalier derives from the resting fill, instead of "fitted to" a property the theme never set. A hover fill the theme authors is named as before. The lint's `tokens` and `measured` are unchanged.
+
 # 7.9.0
 
 Add theme controls for byline color, header depth, the footer's bottom row, badge shape, button hover toward the shadow, outline hover fills and heading size on phones, and report fitted label contrast.
