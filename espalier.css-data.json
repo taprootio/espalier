@@ -279,7 +279,7 @@
     },
     {
       "name": "--esp-code-background",
-      "description": "Background of inline code. Defaults to `var(--esp-color-layer-1)`."
+      "description": "Background of inline code and `tag` list numbers. Defaults to `var(--esp-color-layer-1)`."
     },
     {
       "name": "--esp-code-border-color",
@@ -1836,6 +1836,18 @@
     {
       "name": "--esp-page-well-max-width",
       "description": "The shared content-column width in `kind=\"site\"`: the header and footer alignment contract and every `esp-section` well default to it. Defaults to `72rem`."
+    },
+    {
+      "name": "--esp-pre-background",
+      "description": "Background of preformatted blocks. Defaults to `var(--esp-color-layer-1)`."
+    },
+    {
+      "name": "--esp-pre-color",
+      "description": "Text color of preformatted blocks. Setting either pre color or background in the theme fits the text toward APCA Lc 75. When neither is set, blocks inherit their text color unless consumer CSS sets it."
+    },
+    {
+      "name": "--esp-pre-shadow",
+      "description": "Shadow of preformatted blocks. Theme values are `none` or elevation steps `1`, `2` and `3`. Defaults to `none` unless consumer CSS sets a shadow."
     },
     {
       "name": "--esp-progress-border-color",

@@ -6754,746 +6754,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "dist/box/esp-box.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Groups related content in a themed container. Style its `box` CSS part\nto create cards, forms, or other grouped regions.\n\nA field fills one layer above the surface it sits on.\nUse `surface-layer=\"1|2|3|4\"` to select the default painted layer.\n\n```html\n<esp-box>\n  <h2>Box things</h2>\n  <p>Things grouped visually.</p>\n</esp-box>\n```\n\n**What esp-box is not:** a full-bleed page band. The box is a *card* —\nit paints its own raised surface (`--esp-color-layer-1`), carries\npadding, and fills its container's height. A band is\n[`esp-section`](/components/section): it paints the local canvas edge\nto edge with a centered well and hosts a theme zone (`context=\"…\"`)\nwith nothing to neutralize. Keep boxes for what they are for — cards,\npanels, and form surfaces — and replace any pre-3.2 \"neutralized box\"\nband with a bare section.\n\nSelect a raised form surface with `surface-layer`; fields follow it automatically.\n\n```html\n<esp-box surface-layer=\"2\">\n  <esp-input placeholder=\"Search\"></esp-input>\n  <esp-input readonly value=\"A read-only value\"></esp-input>\n</esp-box>\n```",
-          "name": "EspalierBox",
-          "cssProperties": [
-            {
-              "description": "The background color of the box.",
-              "name": "--esp-color-box-background"
-            },
-            {
-              "description": "Adds a layer in the background of the box. Intended for background images or gradients.",
-              "name": "--esp-box-background"
-            },
-            {
-              "description": "The opacity of the background layer. Defaults to `--esp-box-background-image-opacity`, then `1`.",
-              "name": "--esp-box-background-opacity"
-            },
-            {
-              "description": "The theme's box background image, painted when `--esp-box-background` is unset. Defaults to `none`.",
-              "name": "--esp-box-background-image"
-            },
-            {
-              "description": "The theme's opacity for that image. Defaults to `1`.",
-              "name": "--esp-box-background-image-opacity"
-            },
-            {
-              "description": "The padding inside the box.",
-              "name": "--esp-size-box-padding"
-            },
-            {
-              "description": "The box's drop shadow: `none`, `1`, `2` or `3` as a theme elevation step. Defaults to `1`. ```html <style> esp-root[scheme=\"light\"] { esp-box.box-with-bg { --esp-box-background: url(/assets/espalier-paper-texture.png) repeat; --esp-box-background-opacity: .5; } } esp-root[scheme=\"dark\"] { esp-box.box-with-bg { --esp-box-background: url(/assets/espalier-geometric-texture.png) repeat; --esp-box-background-opacity: .5; } } </style> <esp-box class=\"box-with-bg\"> <h2>Box with background image</h2> <p>I have a different generated background texture in dark mode than light mode.</p> </esp-box> ```",
-              "name": "--esp-box-shadow"
-            },
-            {
-              "description": "Background color of the shared field shell. Defaults to one layer above the nearest declared surface, capped at `var(--esp-color-layer-4)`, or `var(--esp-color-layer-2)` without a declared surface. An explicit override wins.",
-              "name": "--esp-field-background",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "description": "Border color of the shared field shell. Defaults to `var(--esp-color-border)`.",
-              "name": "--esp-field-border-color",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "description": "Border width of the shared field shell. Defaults to `1px`.",
-              "name": "--esp-field-border-width",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "description": "Text color used inside the shared field shell. Defaults to `var(--esp-color-text)`.",
-              "name": "--esp-field-text-color",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "description": "Hover background color of the shared field shell. Derived from `--esp-field-background`.",
-              "name": "--esp-field-hover-bg",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "description": "Focus background color of the shared field shell. Derived from `--esp-field-background`.",
-              "name": "--esp-field-focus-bg",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "description": "Shadow color used for shared field focus treatment. Defaults to `var(--esp-color-shadow)`.",
-              "name": "--esp-field-focus-shadow",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The box element. The default style is a padded element displayed as a box. Style the CSS part to create cards, forms, and other UI elements. Here is a card style: ```html <style> esp-box.card-box::part(box) { display: grid; grid-template-rows: min-content min-content; gap: var(--esp-size-padding); padding: 0; } esp-box.card-box header { background: oklch(from var(--esp-color-complementary) var(--esp-l-text) c h); color: oklch(from var(--esp-color-complementary) var(--esp-l-surface) c h); font-size: var(--esp-size-big-to-large); padding: var(--esp-size-padding); line-height: 1.1; font-family: var(--esp-font-headings, var(--esp-font-body, system-ui, sans-serif)); } esp-box.card-box div { padding: var(--esp-size-padding); } </style> <esp-box class=\"card-box\"> <header>Box as a card</header> <div> <p>Card content.</p> </div> </esp-box> ```",
-              "name": "box"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The default slot holds elements to display in the box. ```html <esp-box> <h2>Slotted Content</h2> <p>Goes in the box</p> </esp-box> ```",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "fullScreen",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "public",
-              "default": "false",
-              "description": "Whether the box should take up the full screen. Useful when\ndisplaying a dialog in full-screen mode.\n\n```html\n<esp-box>\n  <h2>Box things</h2>\n  <esp-box>\n    <h2>Box in box</h2>\n    <esp-button label=\"Toggle full screen\"></esp-button>\n  </esp-box>\n</esp-box>\n<script>\n  let fullScreen = false;\n  const theBox = findByTagName(\"esp-box\")[0];\n  const theButton = findByTagName(\"esp-button\")[0];\n  theButton.addEventListener(\"esp-clicked\", () => {\n    fullScreen = !fullScreen;\n\n    if(fullScreen) {\n      theBox.setAttribute(\"full-screen\", true);\n    } else {\n      theBox.removeAttribute(\"full-screen\");\n    }\n  });\n</script>\n```\n\nA full-screen box fills the viewport. Inside a\n[bounded dialog](/components/dialog) it fills exactly the dialog's\nrectangle instead: it takes its position and size from the same\n`--esp-dialog-inset-*` custom properties, set on the `esp-dialog` or any\nancestor of the box.\n\n```html\n<style>\n  esp-dialog.bounded-box {\n    --esp-dialog-inset-block-start: 6rem;\n    --esp-dialog-inset-inline-start: 3rem;\n    --esp-dialog-inset-inline-end: 3rem;\n    --esp-dialog-inset-block-end: 2rem;\n  }\n</style>\n<esp-dialog class=\"bounded-box\" full-screen>\n  <esp-box full-screen>\n    <h2>Box in a bounded dialog</h2>\n    <p>This box fills the rectangle the dialog is bounded to.</p>\n    <esp-button intent=\"danger\" label=\"Close\"></esp-button>\n  </esp-box>\n</esp-dialog>\n<esp-button label=\"Show Dialog\"></esp-button>\n<script>\n  const theDialog = findByTagName(\"esp-dialog\")[0];\n  const buttons = findByTagName(\"esp-button\");\n  buttons[0].addEventListener(\"esp-clicked\", () => {\n    theDialog.toggleOpen();\n  });\n  buttons[1].addEventListener(\"esp-clicked\", () => {\n    theDialog.toggleOpen();\n  });\n</script>\n```",
-              "attribute": "full-screen"
-            },
-            {
-              "kind": "field",
-              "name": "seedColorBacker",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "\"oklch(0.7 0.125 216)\"",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "rootObserver",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new GoverningRootObserver(this, (root, previousRoot) => { if (root !== previousRoot) { this.scopedTokens.clear(); this.governingRootChanged(root); // Render the fallback sprite if re-slotting leaves this connected host without a root. if (this.isConnected) this.requestUpdate(); } if (root) { this.syncRootMetadata(root); this.rootObserver.whenReady(this.applyReadyRoot); } })",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "espRoot",
-              "type": {
-                "text": "EspalierRoot | null"
-              },
-              "privacy": "private",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "contextBacker",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "\"\"",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "scopedTokens",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ScopedStyleDeclarations(this)",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "warnedUnknownContexts",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new Set<string>()",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "intentBacker",
-              "type": {
-                "text": "EspalierIntentVariant"
-              },
-              "privacy": "protected",
-              "default": "\"neutral\"",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "intentEmitsTokens",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "true",
-              "description": "Whether a non-neutral intent emits its inline tokens\n(`--esp-color-primary` and the filled-action pair). Interactive\ncontrols need them; chrome whose intent treatment is class-based\n(badges, callouts, status pills — see `intentSurfaceTokens`) opts\nout so a decorative intent never rewrites inherited tokens for\nslotted content.",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "warnedUnknownIntents",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new Set<string>()",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "seedColor",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "public",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "correlationId",
-              "privacy": "public",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focusResolvedElementAfterUpdate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "resolveTarget",
-                  "type": {
-                    "text": "() => HTMLElement | null | undefined"
-                  }
-                },
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focusShadowElementAfterUpdate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "selector",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "emitValueChanged",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "detail",
-                  "type": {
-                    "text": "T"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "scheme",
-              "type": {
-                "text": "\"dark\" | \"light\""
-              },
-              "privacy": "public",
-              "default": "\"light\"",
-              "description": "The scheme to use for the component. This property is used internally\nto control the light/dark scheme so it matches the scheme of\n[esp-root](/components/root). It should not be set manually, it\nexists as an attribute for styling purposes.",
-              "attribute": "scheme",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "intent",
-              "type": {
-                "text": "EspalierIntentVariant"
-              },
-              "privacy": "public",
-              "description": "The element's [intent](/espalier-guides/) — its meaning: `neutral`\n(no pin), or `success`, `warning`, `danger`, `info` — each pinned\nto its fixed status family (blue for `info`), retunable per theme\nvia `intents`. On token-emitting controls a non-neutral intent pins the\nfilled-action pair to that family, derived over the governing\nzone's theme; class-styled chrome (badges, callouts, status pills)\nopts out of inline emission and renders its treatment from CSS\nclasses instead. An intent never repaints the surrounding zone,\nwhich is what contexts are for. Removing the attribute restores\nthe element's own default intent.",
-              "attribute": "intent",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "context",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "public",
-              "description": "A theme-defined color zone. The selected context rebinds designer-facing\nroles and emits a complete, contrast-enforced semantic token table on this\nhost for descendants to inherit.",
-              "attribute": "context",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "refreshDescendantIntentDerivations",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "A zone rebinding must reach descendants whose intent pairs derive\nover it. Root-level changes arrive over the bus, but the context\nattribute is plain DOM state with no bus event, so the zone host\nwalks its FLATTENED subtree — crossing open shadow roots and\nfollowing slot assignment, the tree its table cascades along — and\nlets each Espalier descendant re-apply against the current\nancestry. Idempotent for hosts this zone doesn't govern; the\nvisited set guards the slot/light diamond (a host's light children\nare also its slots' assigned elements).",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "resolveAncestorZoneTheme",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "EspalierTheme | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "activeTheme",
-                  "type": {
-                    "text": "EspalierTheme"
-                  }
-                }
-              ],
-              "description": "The nearest ancestor zone the active theme can actually compile,\nwalking the flattened tree — through assigned slots and out of\nshadow roots — because that is the tree the zone's emitted table\ncascades along: a consumer shell may declare its zone around a\n`<slot>` inside its own shadow. A zone host with an unresolvable\ncontext emits nothing and inherits the next zone out, so unknown\nnames are skipped rather than collapsed to the root theme. Bounded\nby this element's esp-root.",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "governingRootChanged",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "_root",
-                  "type": {
-                    "text": "EspalierRoot | null"
-                  }
-                }
-              ],
-              "description": "Called when this host gains, loses or changes its nearest root.",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncRootMetadata",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "root",
-                  "type": {
-                    "text": "EspalierRoot"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "applyReadyRoot",
-              "privacy": "private",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "applyTokensWhenRootReady",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "traverseToClosest",
-              "privacy": "public",
-              "return": {
-                "type": {
-                  "text": ""
-                }
-              },
-              "parameters": [
-                {
-                  "name": "selector",
-                  "type": {
-                    "text": "string"
-                  },
-                  "description": "The selector of the element to look for"
-                }
-              ],
-              "description": "Traverse up the DOM tree to find the closest element that\nmatches the selector. This method is aware of shadow DOM\nboundaries and will traverse through them to find the element.",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "intentColorSources",
-              "type": {
-                "text": "Readonly<\n    Record<EspalierIntentVariant, ColorSource | \"\">\n  >"
-              },
-              "privacy": "private",
-              "static": true,
-              "readonly": true,
-              "default": "{ danger: \"danger\", info: \"info\", neutral: \"\", success: \"success\", warning: \"warning\", }",
-              "description": "Intent color sources: the meaning-bearing families an intent pins\nthe filled-action pair to. `neutral` pins nothing; each other\nintent maps to its own fixed status family (ESP0172 gave `info` a\nreal blue family, replacing the complementary borrow the retired\nvariant system used), and a theme's `intents` field retunes the\nfamily colors themselves.",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "semanticActionTokens",
-              "type": {
-                "text": "ReadonlySet<SemanticColorName>"
-              },
-              "privacy": "private",
-              "static": true,
-              "readonly": true,
-              "default": "new Set<SemanticColorName>([\"actionBackground\", \"actionText\"])",
-              "description": "Semantic tokens that paint a control's filled action surface — the\npair an intent recolors. Everything else inherits the zone cascade,\nwhich is the ESP0166 fix: under the SHY fitted theme the retired\nvariant re-seeding painted a danger callout's *background* mint\ngreen; an intent leaves the zone's surfaces alone and pins only the\naction pair (plus `--esp-color-primary` for state derivations) to\nthe intent's own status family — fixed hues by default, retunable\nper theme via `intents`. Task 098's\nguarantee survives structurally: the\npin is by source, so no theme mapping can rotate a destructive /\nwarning / positive action off its semantic hue.",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "applyScopedColorTokens",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Compute and apply context- and intent-specific semantic color tokens.\n\nWith no context and a `neutral` intent, all semantic tokens cascade\nfrom `<esp-root>` and previous overrides are cleared. A context\nemits the zone's complete twenty-three-token table; a non-neutral intent\nthen overlays the filled-action pair, derived over the governing\nzone's theme — this host's own context, or the nearest ancestor\nzone's — so its APCA enforcement runs against the zone's actual\naction surface.",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "resolveContextTheme",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "{ applied: false; theme: EspalierTheme } | { applied: true; name: string; theme: EspalierTheme }"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "theme",
-                  "type": {
-                    "text": "EspalierTheme"
-                  }
-                }
-              ],
-              "description": "Resolve this host's own context name over the active root theme.",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "warnUnknownContextWhenSettled",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Warn about an unknown context only once the root's theme has\nsettled (ESP0177).\n\nA script-mounted theme lands after its descendants first render, so\na zone naming a context the theme *does* define would otherwise\nwarn about a state that was never rendered to anyone. Waiting for\nthe root to settle — an author theme resolved, or the pre-theme\nwindow closed with none — makes the warning describe the settled\ntheme instead of a transient one. It is deferred, never dropped: a\ngenuinely missing context still warns, just after the window.",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "resolveNamedContextTheme",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "EspalierTheme | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "theme",
-                  "type": {
-                    "text": "EspalierTheme"
-                  }
-                },
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Compile a named context's theme, or null when the theme doesn't\ndefine it. Delegates to the exported compiler so a DOM-less consumer\n(the fit-report suite, a check script) inspects exactly the theme a\nzone host renders — the drift this shared path exists to prevent\n(ESP0175).",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "full-screen",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the box should take up the full screen. Useful when\ndisplaying a dialog in full-screen mode.\n\n```html\n<esp-box>\n  <h2>Box things</h2>\n  <esp-box>\n    <h2>Box in box</h2>\n    <esp-button label=\"Toggle full screen\"></esp-button>\n  </esp-box>\n</esp-box>\n<script>\n  let fullScreen = false;\n  const theBox = findByTagName(\"esp-box\")[0];\n  const theButton = findByTagName(\"esp-button\")[0];\n  theButton.addEventListener(\"esp-clicked\", () => {\n    fullScreen = !fullScreen;\n\n    if(fullScreen) {\n      theBox.setAttribute(\"full-screen\", true);\n    } else {\n      theBox.removeAttribute(\"full-screen\");\n    }\n  });\n</script>\n```\n\nA full-screen box fills the viewport. Inside a\n[bounded dialog](/components/dialog) it fills exactly the dialog's\nrectangle instead: it takes its position and size from the same\n`--esp-dialog-inset-*` custom properties, set on the `esp-dialog` or any\nancestor of the box.\n\n```html\n<style>\n  esp-dialog.bounded-box {\n    --esp-dialog-inset-block-start: 6rem;\n    --esp-dialog-inset-inline-start: 3rem;\n    --esp-dialog-inset-inline-end: 3rem;\n    --esp-dialog-inset-block-end: 2rem;\n  }\n</style>\n<esp-dialog class=\"bounded-box\" full-screen>\n  <esp-box full-screen>\n    <h2>Box in a bounded dialog</h2>\n    <p>This box fills the rectangle the dialog is bounded to.</p>\n    <esp-button intent=\"danger\" label=\"Close\"></esp-button>\n  </esp-box>\n</esp-dialog>\n<esp-button label=\"Show Dialog\"></esp-button>\n<script>\n  const theDialog = findByTagName(\"esp-dialog\")[0];\n  const buttons = findByTagName(\"esp-button\");\n  buttons[0].addEventListener(\"esp-clicked\", () => {\n    theDialog.toggleOpen();\n  });\n  buttons[1].addEventListener(\"esp-clicked\", () => {\n    theDialog.toggleOpen();\n  });\n</script>\n```",
-              "fieldName": "fullScreen"
-            },
-            {
-              "type": {
-                "text": "\"1\"|\"2\"|\"3\"|\"4\""
-              },
-              "description": "Declares the painted surface depth. Fields use the next local layer, capped at layer 4.",
-              "name": "surface-layer",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "name": "scheme",
-              "type": {
-                "text": "\"dark\" | \"light\""
-              },
-              "default": "\"light\"",
-              "description": "The scheme to use for the component. This property is used internally\nto control the light/dark scheme so it matches the scheme of\n[esp-root](/components/root). It should not be set manually, it\nexists as an attribute for styling purposes.",
-              "fieldName": "scheme",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "name": "intent",
-              "type": {
-                "text": "EspalierIntentVariant"
-              },
-              "description": "The element's [intent](/espalier-guides/) — its meaning: `neutral`\n(no pin), or `success`, `warning`, `danger`, `info` — each pinned\nto its fixed status family (blue for `info`), retunable per theme\nvia `intents`. On token-emitting controls a non-neutral intent pins the\nfilled-action pair to that family, derived over the governing\nzone's theme; class-styled chrome (badges, callouts, status pills)\nopts out of inline emission and renders its treatment from CSS\nclasses instead. An intent never repaints the surrounding zone,\nwhich is what contexts are for. Removing the attribute restores\nthe element's own default intent.",
-              "fieldName": "intent",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            },
-            {
-              "name": "context",
-              "type": {
-                "text": "string"
-              },
-              "description": "A theme-defined color zone. The selected context rebinds designer-facing\nroles and emits a complete, contrast-enforced semantic token table on this\nhost for descendants to inherit.",
-              "fieldName": "context",
-              "inheritedFrom": {
-                "name": "EspalierElementBase",
-                "module": "dist/shared/esp-element-base.js"
-              }
-            }
-          ],
-          "superclass": {
-            "name": "EspalierElementBase",
-            "module": "dist/shared/esp-element-base.js"
-          },
-          "tagName": "esp-box",
-          "customElement": true,
-          "docPageTitle": {
-            "name": "Box",
-            "description": ""
-          },
-          "docUrl": {
-            "name": "/components/box",
-            "description": ""
-          },
-          "menuGroup": {
-            "name": "Structure",
-            "description": ""
-          },
-          "menuOrder": {
-            "name": "3",
-            "description": ""
-          },
-          "menuLabel": {
-            "name": "Box",
-            "description": ""
-          },
-          "menuIcon": {
-            "name": "box",
-            "description": ""
-          },
-          "events": []
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "EspalierBox",
-          "declaration": {
-            "name": "EspalierBox",
-            "module": "dist/box/esp-box.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "esp-box",
-          "declaration": {
-            "name": "EspalierBox",
-            "module": "dist/box/esp-box.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "dist/breadcrumbs/breadcrumb-separators.js",
       "declarations": [
         {
@@ -8478,6 +7738,746 @@
           "declaration": {
             "name": "EspalierBreadcrumbs",
             "module": "dist/breadcrumbs/esp-breadcrumbs.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/box/esp-box.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Groups related content in a themed container. Style its `box` CSS part\nto create cards, forms, or other grouped regions.\n\nA field fills one layer above the surface it sits on.\nUse `surface-layer=\"1|2|3|4\"` to select the default painted layer.\n\n```html\n<esp-box>\n  <h2>Box things</h2>\n  <p>Things grouped visually.</p>\n</esp-box>\n```\n\n**What esp-box is not:** a full-bleed page band. The box is a *card* —\nit paints its own raised surface (`--esp-color-layer-1`), carries\npadding, and fills its container's height. A band is\n[`esp-section`](/components/section): it paints the local canvas edge\nto edge with a centered well and hosts a theme zone (`context=\"…\"`)\nwith nothing to neutralize. Keep boxes for what they are for — cards,\npanels, and form surfaces — and replace any pre-3.2 \"neutralized box\"\nband with a bare section.\n\nSelect a raised form surface with `surface-layer`; fields follow it automatically.\n\n```html\n<esp-box surface-layer=\"2\">\n  <esp-input placeholder=\"Search\"></esp-input>\n  <esp-input readonly value=\"A read-only value\"></esp-input>\n</esp-box>\n```",
+          "name": "EspalierBox",
+          "cssProperties": [
+            {
+              "description": "The background color of the box.",
+              "name": "--esp-color-box-background"
+            },
+            {
+              "description": "Adds a layer in the background of the box. Intended for background images or gradients.",
+              "name": "--esp-box-background"
+            },
+            {
+              "description": "The opacity of the background layer. Defaults to `--esp-box-background-image-opacity`, then `1`.",
+              "name": "--esp-box-background-opacity"
+            },
+            {
+              "description": "The theme's box background image, painted when `--esp-box-background` is unset. Defaults to `none`.",
+              "name": "--esp-box-background-image"
+            },
+            {
+              "description": "The theme's opacity for that image. Defaults to `1`.",
+              "name": "--esp-box-background-image-opacity"
+            },
+            {
+              "description": "The padding inside the box.",
+              "name": "--esp-size-box-padding"
+            },
+            {
+              "description": "The box's drop shadow: `none`, `1`, `2` or `3` as a theme elevation step. Defaults to `1`. ```html <style> esp-root[scheme=\"light\"] { esp-box.box-with-bg { --esp-box-background: url(/assets/espalier-paper-texture.png) repeat; --esp-box-background-opacity: .5; } } esp-root[scheme=\"dark\"] { esp-box.box-with-bg { --esp-box-background: url(/assets/espalier-geometric-texture.png) repeat; --esp-box-background-opacity: .5; } } </style> <esp-box class=\"box-with-bg\"> <h2>Box with background image</h2> <p>I have a different generated background texture in dark mode than light mode.</p> </esp-box> ```",
+              "name": "--esp-box-shadow"
+            },
+            {
+              "description": "Background color of the shared field shell. Defaults to one layer above the nearest declared surface, capped at `var(--esp-color-layer-4)`, or `var(--esp-color-layer-2)` without a declared surface. An explicit override wins.",
+              "name": "--esp-field-background",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "description": "Border color of the shared field shell. Defaults to `var(--esp-color-border)`.",
+              "name": "--esp-field-border-color",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "description": "Border width of the shared field shell. Defaults to `1px`.",
+              "name": "--esp-field-border-width",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "description": "Text color used inside the shared field shell. Defaults to `var(--esp-color-text)`.",
+              "name": "--esp-field-text-color",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "description": "Hover background color of the shared field shell. Derived from `--esp-field-background`.",
+              "name": "--esp-field-hover-bg",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "description": "Focus background color of the shared field shell. Derived from `--esp-field-background`.",
+              "name": "--esp-field-focus-bg",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "description": "Shadow color used for shared field focus treatment. Defaults to `var(--esp-color-shadow)`.",
+              "name": "--esp-field-focus-shadow",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The box element. The default style is a padded element displayed as a box. Style the CSS part to create cards, forms, and other UI elements. Here is a card style: ```html <style> esp-box.card-box::part(box) { display: grid; grid-template-rows: min-content min-content; gap: var(--esp-size-padding); padding: 0; } esp-box.card-box header { background: oklch(from var(--esp-color-complementary) var(--esp-l-text) c h); color: oklch(from var(--esp-color-complementary) var(--esp-l-surface) c h); font-size: var(--esp-size-big-to-large); padding: var(--esp-size-padding); line-height: 1.1; font-family: var(--esp-font-headings, var(--esp-font-body, system-ui, sans-serif)); } esp-box.card-box div { padding: var(--esp-size-padding); } </style> <esp-box class=\"card-box\"> <header>Box as a card</header> <div> <p>Card content.</p> </div> </esp-box> ```",
+              "name": "box"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The default slot holds elements to display in the box. ```html <esp-box> <h2>Slotted Content</h2> <p>Goes in the box</p> </esp-box> ```",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "fullScreen",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "public",
+              "default": "false",
+              "description": "Whether the box should take up the full screen. Useful when\ndisplaying a dialog in full-screen mode.\n\n```html\n<esp-box>\n  <h2>Box things</h2>\n  <esp-box>\n    <h2>Box in box</h2>\n    <esp-button label=\"Toggle full screen\"></esp-button>\n  </esp-box>\n</esp-box>\n<script>\n  let fullScreen = false;\n  const theBox = findByTagName(\"esp-box\")[0];\n  const theButton = findByTagName(\"esp-button\")[0];\n  theButton.addEventListener(\"esp-clicked\", () => {\n    fullScreen = !fullScreen;\n\n    if(fullScreen) {\n      theBox.setAttribute(\"full-screen\", true);\n    } else {\n      theBox.removeAttribute(\"full-screen\");\n    }\n  });\n</script>\n```\n\nA full-screen box fills the viewport. Inside a\n[bounded dialog](/components/dialog) it fills exactly the dialog's\nrectangle instead: it takes its position and size from the same\n`--esp-dialog-inset-*` custom properties, set on the `esp-dialog` or any\nancestor of the box.\n\n```html\n<style>\n  esp-dialog.bounded-box {\n    --esp-dialog-inset-block-start: 6rem;\n    --esp-dialog-inset-inline-start: 3rem;\n    --esp-dialog-inset-inline-end: 3rem;\n    --esp-dialog-inset-block-end: 2rem;\n  }\n</style>\n<esp-dialog class=\"bounded-box\" full-screen>\n  <esp-box full-screen>\n    <h2>Box in a bounded dialog</h2>\n    <p>This box fills the rectangle the dialog is bounded to.</p>\n    <esp-button intent=\"danger\" label=\"Close\"></esp-button>\n  </esp-box>\n</esp-dialog>\n<esp-button label=\"Show Dialog\"></esp-button>\n<script>\n  const theDialog = findByTagName(\"esp-dialog\")[0];\n  const buttons = findByTagName(\"esp-button\");\n  buttons[0].addEventListener(\"esp-clicked\", () => {\n    theDialog.toggleOpen();\n  });\n  buttons[1].addEventListener(\"esp-clicked\", () => {\n    theDialog.toggleOpen();\n  });\n</script>\n```",
+              "attribute": "full-screen"
+            },
+            {
+              "kind": "field",
+              "name": "seedColorBacker",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"oklch(0.7 0.125 216)\"",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rootObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new GoverningRootObserver(this, (root, previousRoot) => { if (root !== previousRoot) { this.scopedTokens.clear(); this.governingRootChanged(root); // Render the fallback sprite if re-slotting leaves this connected host without a root. if (this.isConnected) this.requestUpdate(); } if (root) { this.syncRootMetadata(root); this.rootObserver.whenReady(this.applyReadyRoot); } })",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "espRoot",
+              "type": {
+                "text": "EspalierRoot | null"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "contextBacker",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\"",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scopedTokens",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ScopedStyleDeclarations(this)",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "warnedUnknownContexts",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Set<string>()",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "intentBacker",
+              "type": {
+                "text": "EspalierIntentVariant"
+              },
+              "privacy": "protected",
+              "default": "\"neutral\"",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "intentEmitsTokens",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "true",
+              "description": "Whether a non-neutral intent emits its inline tokens\n(`--esp-color-primary` and the filled-action pair). Interactive\ncontrols need them; chrome whose intent treatment is class-based\n(badges, callouts, status pills — see `intentSurfaceTokens`) opts\nout so a decorative intent never rewrites inherited tokens for\nslotted content.",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "warnedUnknownIntents",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Set<string>()",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "seedColor",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "public",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "correlationId",
+              "privacy": "public",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusResolvedElementAfterUpdate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "resolveTarget",
+                  "type": {
+                    "text": "() => HTMLElement | null | undefined"
+                  }
+                },
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusShadowElementAfterUpdate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "selector",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "emitValueChanged",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "T"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scheme",
+              "type": {
+                "text": "\"dark\" | \"light\""
+              },
+              "privacy": "public",
+              "default": "\"light\"",
+              "description": "The scheme to use for the component. This property is used internally\nto control the light/dark scheme so it matches the scheme of\n[esp-root](/components/root). It should not be set manually, it\nexists as an attribute for styling purposes.",
+              "attribute": "scheme",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "intent",
+              "type": {
+                "text": "EspalierIntentVariant"
+              },
+              "privacy": "public",
+              "description": "The element's [intent](/espalier-guides/) — its meaning: `neutral`\n(no pin), or `success`, `warning`, `danger`, `info` — each pinned\nto its fixed status family (blue for `info`), retunable per theme\nvia `intents`. On token-emitting controls a non-neutral intent pins the\nfilled-action pair to that family, derived over the governing\nzone's theme; class-styled chrome (badges, callouts, status pills)\nopts out of inline emission and renders its treatment from CSS\nclasses instead. An intent never repaints the surrounding zone,\nwhich is what contexts are for. Removing the attribute restores\nthe element's own default intent.",
+              "attribute": "intent",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "context",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "public",
+              "description": "A theme-defined color zone. The selected context rebinds designer-facing\nroles and emits a complete, contrast-enforced semantic token table on this\nhost for descendants to inherit.",
+              "attribute": "context",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "refreshDescendantIntentDerivations",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "A zone rebinding must reach descendants whose intent pairs derive\nover it. Root-level changes arrive over the bus, but the context\nattribute is plain DOM state with no bus event, so the zone host\nwalks its FLATTENED subtree — crossing open shadow roots and\nfollowing slot assignment, the tree its table cascades along — and\nlets each Espalier descendant re-apply against the current\nancestry. Idempotent for hosts this zone doesn't govern; the\nvisited set guards the slot/light diamond (a host's light children\nare also its slots' assigned elements).",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resolveAncestorZoneTheme",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "EspalierTheme | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "activeTheme",
+                  "type": {
+                    "text": "EspalierTheme"
+                  }
+                }
+              ],
+              "description": "The nearest ancestor zone the active theme can actually compile,\nwalking the flattened tree — through assigned slots and out of\nshadow roots — because that is the tree the zone's emitted table\ncascades along: a consumer shell may declare its zone around a\n`<slot>` inside its own shadow. A zone host with an unresolvable\ncontext emits nothing and inherits the next zone out, so unknown\nnames are skipped rather than collapsed to the root theme. Bounded\nby this element's esp-root.",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "governingRootChanged",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "_root",
+                  "type": {
+                    "text": "EspalierRoot | null"
+                  }
+                }
+              ],
+              "description": "Called when this host gains, loses or changes its nearest root.",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncRootMetadata",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "root",
+                  "type": {
+                    "text": "EspalierRoot"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "applyReadyRoot",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "applyTokensWhenRootReady",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "traverseToClosest",
+              "privacy": "public",
+              "return": {
+                "type": {
+                  "text": ""
+                }
+              },
+              "parameters": [
+                {
+                  "name": "selector",
+                  "type": {
+                    "text": "string"
+                  },
+                  "description": "The selector of the element to look for"
+                }
+              ],
+              "description": "Traverse up the DOM tree to find the closest element that\nmatches the selector. This method is aware of shadow DOM\nboundaries and will traverse through them to find the element.",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "intentColorSources",
+              "type": {
+                "text": "Readonly<\n    Record<EspalierIntentVariant, ColorSource | \"\">\n  >"
+              },
+              "privacy": "private",
+              "static": true,
+              "readonly": true,
+              "default": "{ danger: \"danger\", info: \"info\", neutral: \"\", success: \"success\", warning: \"warning\", }",
+              "description": "Intent color sources: the meaning-bearing families an intent pins\nthe filled-action pair to. `neutral` pins nothing; each other\nintent maps to its own fixed status family (ESP0172 gave `info` a\nreal blue family, replacing the complementary borrow the retired\nvariant system used), and a theme's `intents` field retunes the\nfamily colors themselves.",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "semanticActionTokens",
+              "type": {
+                "text": "ReadonlySet<SemanticColorName>"
+              },
+              "privacy": "private",
+              "static": true,
+              "readonly": true,
+              "default": "new Set<SemanticColorName>([\"actionBackground\", \"actionText\"])",
+              "description": "Semantic tokens that paint a control's filled action surface — the\npair an intent recolors. Everything else inherits the zone cascade,\nwhich is the ESP0166 fix: under the SHY fitted theme the retired\nvariant re-seeding painted a danger callout's *background* mint\ngreen; an intent leaves the zone's surfaces alone and pins only the\naction pair (plus `--esp-color-primary` for state derivations) to\nthe intent's own status family — fixed hues by default, retunable\nper theme via `intents`. Task 098's\nguarantee survives structurally: the\npin is by source, so no theme mapping can rotate a destructive /\nwarning / positive action off its semantic hue.",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "applyScopedColorTokens",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Compute and apply context- and intent-specific semantic color tokens.\n\nWith no context and a `neutral` intent, all semantic tokens cascade\nfrom `<esp-root>` and previous overrides are cleared. A context\nemits the zone's complete twenty-three-token table; a non-neutral intent\nthen overlays the filled-action pair, derived over the governing\nzone's theme — this host's own context, or the nearest ancestor\nzone's — so its APCA enforcement runs against the zone's actual\naction surface.",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resolveContextTheme",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ applied: false; theme: EspalierTheme } | { applied: true; name: string; theme: EspalierTheme }"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "theme",
+                  "type": {
+                    "text": "EspalierTheme"
+                  }
+                }
+              ],
+              "description": "Resolve this host's own context name over the active root theme.",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "warnUnknownContextWhenSettled",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Warn about an unknown context only once the root's theme has\nsettled (ESP0177).\n\nA script-mounted theme lands after its descendants first render, so\na zone naming a context the theme *does* define would otherwise\nwarn about a state that was never rendered to anyone. Waiting for\nthe root to settle — an author theme resolved, or the pre-theme\nwindow closed with none — makes the warning describe the settled\ntheme instead of a transient one. It is deferred, never dropped: a\ngenuinely missing context still warns, just after the window.",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resolveNamedContextTheme",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "EspalierTheme | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "theme",
+                  "type": {
+                    "text": "EspalierTheme"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Compile a named context's theme, or null when the theme doesn't\ndefine it. Delegates to the exported compiler so a DOM-less consumer\n(the fit-report suite, a check script) inspects exactly the theme a\nzone host renders — the drift this shared path exists to prevent\n(ESP0175).",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "full-screen",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the box should take up the full screen. Useful when\ndisplaying a dialog in full-screen mode.\n\n```html\n<esp-box>\n  <h2>Box things</h2>\n  <esp-box>\n    <h2>Box in box</h2>\n    <esp-button label=\"Toggle full screen\"></esp-button>\n  </esp-box>\n</esp-box>\n<script>\n  let fullScreen = false;\n  const theBox = findByTagName(\"esp-box\")[0];\n  const theButton = findByTagName(\"esp-button\")[0];\n  theButton.addEventListener(\"esp-clicked\", () => {\n    fullScreen = !fullScreen;\n\n    if(fullScreen) {\n      theBox.setAttribute(\"full-screen\", true);\n    } else {\n      theBox.removeAttribute(\"full-screen\");\n    }\n  });\n</script>\n```\n\nA full-screen box fills the viewport. Inside a\n[bounded dialog](/components/dialog) it fills exactly the dialog's\nrectangle instead: it takes its position and size from the same\n`--esp-dialog-inset-*` custom properties, set on the `esp-dialog` or any\nancestor of the box.\n\n```html\n<style>\n  esp-dialog.bounded-box {\n    --esp-dialog-inset-block-start: 6rem;\n    --esp-dialog-inset-inline-start: 3rem;\n    --esp-dialog-inset-inline-end: 3rem;\n    --esp-dialog-inset-block-end: 2rem;\n  }\n</style>\n<esp-dialog class=\"bounded-box\" full-screen>\n  <esp-box full-screen>\n    <h2>Box in a bounded dialog</h2>\n    <p>This box fills the rectangle the dialog is bounded to.</p>\n    <esp-button intent=\"danger\" label=\"Close\"></esp-button>\n  </esp-box>\n</esp-dialog>\n<esp-button label=\"Show Dialog\"></esp-button>\n<script>\n  const theDialog = findByTagName(\"esp-dialog\")[0];\n  const buttons = findByTagName(\"esp-button\");\n  buttons[0].addEventListener(\"esp-clicked\", () => {\n    theDialog.toggleOpen();\n  });\n  buttons[1].addEventListener(\"esp-clicked\", () => {\n    theDialog.toggleOpen();\n  });\n</script>\n```",
+              "fieldName": "fullScreen"
+            },
+            {
+              "type": {
+                "text": "\"1\"|\"2\"|\"3\"|\"4\""
+              },
+              "description": "Declares the painted surface depth. Fields use the next local layer, capped at layer 4.",
+              "name": "surface-layer",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "name": "scheme",
+              "type": {
+                "text": "\"dark\" | \"light\""
+              },
+              "default": "\"light\"",
+              "description": "The scheme to use for the component. This property is used internally\nto control the light/dark scheme so it matches the scheme of\n[esp-root](/components/root). It should not be set manually, it\nexists as an attribute for styling purposes.",
+              "fieldName": "scheme",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "name": "intent",
+              "type": {
+                "text": "EspalierIntentVariant"
+              },
+              "description": "The element's [intent](/espalier-guides/) — its meaning: `neutral`\n(no pin), or `success`, `warning`, `danger`, `info` — each pinned\nto its fixed status family (blue for `info`), retunable per theme\nvia `intents`. On token-emitting controls a non-neutral intent pins the\nfilled-action pair to that family, derived over the governing\nzone's theme; class-styled chrome (badges, callouts, status pills)\nopts out of inline emission and renders its treatment from CSS\nclasses instead. An intent never repaints the surrounding zone,\nwhich is what contexts are for. Removing the attribute restores\nthe element's own default intent.",
+              "fieldName": "intent",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            },
+            {
+              "name": "context",
+              "type": {
+                "text": "string"
+              },
+              "description": "A theme-defined color zone. The selected context rebinds designer-facing\nroles and emits a complete, contrast-enforced semantic token table on this\nhost for descendants to inherit.",
+              "fieldName": "context",
+              "inheritedFrom": {
+                "name": "EspalierElementBase",
+                "module": "dist/shared/esp-element-base.js"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "EspalierElementBase",
+            "module": "dist/shared/esp-element-base.js"
+          },
+          "tagName": "esp-box",
+          "customElement": true,
+          "docPageTitle": {
+            "name": "Box",
+            "description": ""
+          },
+          "docUrl": {
+            "name": "/components/box",
+            "description": ""
+          },
+          "menuGroup": {
+            "name": "Structure",
+            "description": ""
+          },
+          "menuOrder": {
+            "name": "3",
+            "description": ""
+          },
+          "menuLabel": {
+            "name": "Box",
+            "description": ""
+          },
+          "menuIcon": {
+            "name": "box",
+            "description": ""
+          },
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EspalierBox",
+          "declaration": {
+            "name": "EspalierBox",
+            "module": "dist/box/esp-box.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "esp-box",
+          "declaration": {
+            "name": "EspalierBox",
+            "module": "dist/box/esp-box.js"
           }
         }
       ]
@@ -66426,8 +66426,20 @@
               "name": "--esp-code-border-color"
             },
             {
-              "description": "Background of inline code. Defaults to `var(--esp-color-layer-1)`.",
+              "description": "Background of inline code and `tag` list numbers. Defaults to `var(--esp-color-layer-1)`.",
               "name": "--esp-code-background"
+            },
+            {
+              "description": "Background of preformatted blocks. Defaults to `var(--esp-color-layer-1)`.",
+              "name": "--esp-pre-background"
+            },
+            {
+              "description": "Text color of preformatted blocks. Setting either pre color or background in the theme fits the text toward APCA Lc 75. When neither is set, blocks inherit their text color unless consumer CSS sets it.",
+              "name": "--esp-pre-color"
+            },
+            {
+              "description": "Shadow of preformatted blocks. Theme values are `none` or elevation steps `1`, `2` and `3`. Defaults to `none` unless consumer CSS sets a shadow.",
+              "name": "--esp-pre-shadow"
             },
             {
               "description": "Offsets and optional blur of the first elevation step, as `<inline> <block> [<blur>]` in `px`, `rem` or `em`. Defaults to `1px 1px 4px`.",
@@ -67335,7 +67347,7 @@
               "kind": "field",
               "name": "lightDomStyles",
               "static": true,
-              "default": "` ${surfaceLayerAttributes(\"esp-root [surface-layer]\").cssText} /* ── Base typography ──────────────────────────────────── */ esp-root { /* An independent root embedded in a themed quote uses its own body font, not the quote's (ESP0274). */ --_esp-quote-text-font: initial; font-family: var(--_esp-font-body-effective, var(--esp-font-body, system-ui, sans-serif)); font-weight: var(--esp-font-weight-body); line-height: 1.5; font-size: var(--esp-type-normal); color: var(--esp-color-text); } /* ── Lists ────────────────────────────────────────────── */ esp-root ul[role=\"list\"], esp-root ol[role=\"list\"] { list-style: none; } esp-root ul li::marker, esp-root ol li::marker { font-weight: bold; } /* Zero specificity so a consumer's own li::marker color wins (ESP0273). */ :where(esp-root :is(ul, ol) li)::marker { color: var(--esp-list-marker-color, currentcolor); } /* The user agent already numbers an ol with decimal, so the fallback changes nothing. :where() and :not([type]) keep a class rule or a type attribute authoritative over the hook (ESP0273). Equal-specificity or layered consumer rules can lose to this one: see \"Review decisions\" in ESP0273. */ :where(esp-root ol:not([type], [role=\"list\"])) { /* The tag frame (ESP0274) hides the browser marker with none, and its li::before content below keeps WebKit's list semantics. The derived value is set only for \"tag\", so any other list falls back to the marker style. */ list-style-type: var(--_esp-ordered-list-tag-style, var(--esp-ordered-list-marker-style, decimal)); } /* A reversed list counts down, and an li[value] restarts the count, by rules the list-item counter does not follow in every browser, so those lists keep their own markers instead of showing the wrong numbers in a tag. */ :where(esp-root :is(ol[reversed], ol:has(> li[value])):not([type], [role=\"list\"])) { list-style-type: var(--esp-ordered-list-marker-style, decimal); } /* ESP0274: the \"tag\" frame draws each number as an inline-code tag in li::before, using the list's own counter so start still numbers correctly. In tag mode Espalier owns the marker geometry of the ol > li items: the tag leaves the flow and is placed against the item's start edge, so it sits in the list's start padding with its end edge a small gap before the text. Consumer overflow, list-style and ::before on those items are not supported, and a per-list marker-style override does not change a tag list's numbers (the tag reads the theme's compiled style). A label of up to three characters aligns in the gutter and a longer one grows outward, never over the text. Lists with a type, role=\"list\", reversed, li[value] or a Roman style keep their native markers. Every declaration goes through a private property that is valid only while the toggle (set by the compiler only for \"tag\") is on, and the real property falls back to revert-layer. So a list without the frame adds no effective declaration, and a consumer's lower-layer rule (a utility class that sets position on li, say) keeps working. */ :where(esp-root ol:not([type], [role=\"list\"], [reversed], :has(> li[value])) > li) { --_esp-tag-position: var(${ORDERED_LIST_TAG_ON}) relative; --_esp-tag-marker-content: var(${ORDERED_LIST_TAG_ON}) \"\"; --_esp-tag-content: var(${ORDERED_LIST_TAG_ON}) counter(list-item, var(--_esp-ordered-list-counter-style, decimal)); --_esp-tag-before-position: var(${ORDERED_LIST_TAG_ON}) absolute; /* Logical offsets follow the computed direction, so a list made right-to-left by CSS direction or by dir places its tags on the right. The tag's end edge sits a gap before the item's start edge. */ --_esp-tag-inset-inline-end: var(${ORDERED_LIST_TAG_ON}) calc(100% + var(--esp-size-tiny)); --_esp-tag-inset-block-start: var(${ORDERED_LIST_TAG_ON}) 0; /* The inline-code look from the esp-root code and pre rules, one value each. A unit test keeps the two in step. */ --_esp-tag-font-family: var(${ORDERED_LIST_TAG_ON}) var(--_esp-font-monospace-effective, var(--esp-font-monospace, monospace)); --_esp-tag-font-weight: var(${ORDERED_LIST_TAG_ON}) var(--esp-font-weight-monospace); --_esp-tag-font-size: var(${ORDERED_LIST_TAG_ON}) var(--esp-type-small); --_esp-tag-background: var(${ORDERED_LIST_TAG_ON}) var(--esp-code-background, var(--esp-color-layer-1)); --_esp-tag-border-radius: var(${ORDERED_LIST_TAG_ON}) var(--esp-size-border-radius); --_esp-tag-padding: var(${ORDERED_LIST_TAG_ON}) 0 0.35em; --_esp-tag-border: var(${ORDERED_LIST_TAG_ON}) var(--esp-code-border-width, 1px) var(--esp-code-border-style, dotted) var(--esp-code-border-color, var(--esp-color-border)); --_esp-tag-box-shadow: var(${ORDERED_LIST_TAG_ON}) var(--esp-code-shadow, none); /* A number keeps an authored list marker color. */ --_esp-tag-color: var(${ORDERED_LIST_TAG_ON}) var(--esp-list-marker-color, currentcolor); position: var(--_esp-tag-position, revert-layer); } :where(esp-root ol:not([type], [role=\"list\"], [reversed], :has(> li[value])) > li)::before { content: var(--_esp-tag-content, revert-layer); position: var(--_esp-tag-before-position, revert-layer); inset-inline-end: var(--_esp-tag-inset-inline-end, revert-layer); inset-block-start: var(--_esp-tag-inset-block-start, revert-layer); font-family: var(--_esp-tag-font-family, revert-layer); font-weight: var(--_esp-tag-font-weight, revert-layer); font-size: var(--_esp-tag-font-size, revert-layer); background: var(--_esp-tag-background, revert-layer); border-radius: var(--_esp-tag-border-radius, revert-layer); padding: var(--_esp-tag-padding, revert-layer); border: var(--_esp-tag-border, revert-layer); box-shadow: var(--_esp-tag-box-shadow, revert-layer); color: var(--_esp-tag-color, revert-layer); } /* A consumer rule such as ol.steps { list-style-type: upper-alpha } beats the zero-specificity list style above, so the native marker is also emptied on the items that take a tag. */ :where(esp-root ol:not([type], [role=\"list\"], [reversed], :has(> li[value])) > li)::marker { content: var(--_esp-tag-marker-content, revert-layer); } /* The list reserves its own start padding for a tag of three characters in the code font (monospace advances run to about 0.65em of the tag's font size, plus the tag's padding and border and the gap), so 1-999 and 000-099 stay inside the list box and a reduced browser padding or a larger root font cannot clip them. The length sits in a custom property that is invalid unless the toggle is on, and revert-layer then drops this declaration, so any other list keeps whatever padding it had, including a padding from a lower cascade layer. */ :where(esp-root ol:not([type], [role=\"list\"], [reversed], :has(> li[value]))) { --_esp-ordered-list-tag-gutter: var(${ORDERED_LIST_TAG_ON}) calc(var(--esp-type-small) * 2.65 + 2 * var(--esp-code-border-width, 1px) + var(--esp-size-tiny)); padding-inline-start: var(--_esp-ordered-list-tag-gutter, revert-layer); } /* ── Form controls ────────────────────────────────────── */ esp-root input, esp-root select, esp-root button { font-family: var(--_esp-font-body-effective, var(--esp-font-body, system-ui, sans-serif)); } /* ── Links ────────────────────────────────────────────── */ esp-root a:not([class]) { text-decoration-skip-ink: auto; font-weight: bold; color: var(--esp-color-link); } esp-root a { text-decoration: underline; text-decoration-skip-ink: auto; color: var(--esp-color-link); } esp-root a:hover { background-color: var(--esp-color-link-hover-bg); color: var(--esp-color-link-hover); text-decoration: none; } /* The anchor supplies focus feedback until the badge has its own ring. */ esp-root a[data-esp-badge-link]:has(> esp-badge[linked]:defined) { background-color: transparent; text-decoration: none; } esp-root a[data-esp-badge-link]:focus-visible:has(> esp-badge[linked]:defined) { outline: none; } esp-root a:focus-visible > esp-badge[linked]::part(badge) { background: var(--esp-badge-link-focus-background, var(--esp-color-link-hover-bg)); border-color: var(--esp-badge-link-focus-border-color, var(--esp-color-link-hover)); color: var(--esp-badge-link-focus-color, var(--esp-color-link-hover)); } esp-root a[data-esp-badge-link]:focus-visible > esp-badge[linked]:defined::part(badge) { outline: 2px solid var(--esp-badge-link-focus-ring-color, var(--esp-color-link)); outline-offset: 3px; } @media (forced-colors: active) { esp-root a[data-esp-badge-link]:focus-visible > esp-badge[linked]:defined::part(badge) { outline-color: Highlight; } } /* ── Inherited text styles ────────────────────────────── */ esp-root input, esp-root button, esp-root textarea, esp-root select, esp-root p, esp-root ul, esp-root li { color: var(--esp-color-text); font-size: inherit; } esp-root input, esp-root button, esp-root textarea, esp-root select { font-family: var(--_esp-font-body-effective, var(--esp-font-body, system-ui, sans-serif)); } /* A quote's own font (ESP0274): the quote sets --_esp-quote-text-font only when its font hook is set, and these elements, which esp-root styles directly, read it before the body font. Unset, this is the same declaration at the same specificity and the same place in the cascade as in 7.6.0. */ esp-root p, esp-root ul, esp-root li { font-family: var(--_esp-quote-text-font, var(--_esp-font-body-effective, var(--esp-font-body, system-ui, sans-serif))); } esp-root textarea:not([rows]) { min-height: 10em; } /* ── Headings ─────────────────────────────────────────── */ esp-root h1, esp-root h2, esp-root h3, esp-root h4, esp-root h5 { font-family: var( --_esp-font-headings-effective, var( --esp-font-headings, var(--_esp-font-body-effective, var(--esp-font-body, system-ui, sans-serif)) ) ); font-weight: var(--esp-font-weight-headings); margin: var(--esp-size-small-to-normal) 0 var(--esp-size-tiny-to-small); /* ESP0277: large steps wrap to one or two words a line on phones; balance evens the lines. Only the style longhand, so a heading that inherits white-space: nowrap still does not wrap. */ text-wrap-style: balance; } esp-root h5 { font-size: var(--esp-type-small); line-height: 1.4; color: var(--esp-color-headings); } esp-root h4 { font-size: var(--esp-type-medium); line-height: 1.3; color: var(--esp-heading-4-color, var(--esp-color-headings)); } esp-root h3 { font-size: var(--esp-type-big); line-height: 1.2; color: var(--esp-heading-3-color, var(--esp-color-headings)); } esp-root h2 { font-size: var(--esp-type-large); line-height: 1.15; color: var(--esp-heading-2-color, var(--esp-color-headings)); } esp-root h1 { font-size: var(--esp-type-huge); line-height: 1.1; color: var(--esp-heading-1-color, var(--esp-color-headings)); } /* A heading mark is a text-decoration underline drawn beneath the glyphs, so it follows each wrapped line and changes no layout. Every declaration is gated on --_esp-heading-N-mark-on, which the theme compiler sets only when --esp-heading-N-mark-color is authored. Without it, var() is invalid at computed-value time and each property computes as if no rule existed, so an author's own heading underline is untouched and rendering is 7.5.0's (ESP0273). Once a mark is authored, it owns text-decoration on that heading level: Espalier's consumers (Taproot) set no heading underline, and a consumer that underlines headings must set its own decoration color. The descendant rule keeps inherited offset and skip-ink off underlined links. Equal-specificity or layered consumer rules can lose to these: see \"Review decisions\" in ESP0273. Headings inside esp-footer are left out (ESP0274): the footer styles its own headings, and its link-group headings are in shadow DOM and never had marks. */ ${HEADING_MARKS.map(([tag, on, color]) => ` :where(esp-root ${tag}:not(esp-footer *)) { text-decoration-line: var(${on}) underline; text-decoration-color: var(${on}) var(${color}); text-decoration-thickness: var(${on}) var(--esp-heading-mark-height, 0.35em); text-underline-offset: var(${on}) calc(0.1em - var(--esp-heading-mark-height, 0.35em)); text-decoration-skip-ink: var(${on}) none; } :where(esp-root ${tag}:not(esp-footer *) *) { text-underline-offset: var(${on}) auto; text-decoration-skip-ink: var(${on}) auto; } @media (forced-colors: active) { :where(esp-root ${tag}:not(esp-footer *)) { text-decoration-line: var(${on}) none; } }`).join(\"\")} /* ── Code / Pre ───────────────────────────────────────── */ esp-root pre, esp-root code { font-family: var(--_esp-font-monospace-effective, var(--esp-font-monospace, monospace)); font-weight: var(--esp-font-weight-monospace); } esp-root code { font-size: var(--esp-type-small); background: var(--esp-code-background, var(--esp-color-layer-1)); border-radius: var(--esp-size-border-radius); padding: 0 0.35em; display: inline-block; /* The 1px fallback keeps an unthemed page at 7.6.0's width; the registry documents 0.0625rem. */ border: var(--esp-code-border-width, 1px) var(--esp-code-border-style, dotted) var(--esp-code-border-color, var(--esp-color-border)); } /* ESP0274: the code shadow reaches inline code only, never the code inside a pre. Zero specificity, and revert-layer when the hook is unset, so a consumer's own code or pre code shadow is untouched. */ :where(esp-root code:not(pre code)) { box-shadow: var(--esp-code-shadow, revert-layer); } esp-root pre { background-color: var(--esp-color-layer-1); border-radius: var(--esp-size-border-radius); border: var(--esp-code-border-width, 1px) var(--esp-code-border-style, dotted) var(--esp-code-border-color, var(--esp-color-border)); } esp-root pre > code { font-size: var(--esp-type-tiny); display: block; background: none; border: none; hyphens: none; tab-size: 2; white-space: pre; padding: var(--esp-size-padding); overflow: auto; line-height: 1.8; } /* ── Images ────────────────────────────────────────────── */ esp-root img, esp-root picture { max-width: 100%; display: block; } /* ── Footer scope ─────────────────────────────────────── */ /* esp-footer documents --esp-footer-color and --esp-footer-link-color as its text and link colors, but the base rules above set paragraph and link colors directly and outrank the footer's own rules (a page-level rule even beats ::slotted). These restate them one element higher so the footer variables win (ESP0261). The :not([class]) rule is needed to outrank the bold-link rule above. Hover and focus come last because they tie with it at (0,1,3). */ esp-root esp-footer :is(p, ul, ol, li) { color: var(--esp-footer-color, var(--esp-color-text)); } esp-root esp-footer :is(h1, h2, h3, h4, h5, h6) { ${footerHeadingFit.cssText} color: var(--esp-footer-heading-color, var(--_esp-footer-heading-fill-ink, var(--_esp-footer-local-fitted-heading-color, var(--esp-color-headings)))); } /* ESP0274: the fill-fitted ink above comes before the layer-2 fit and exists only while a fill is authored. The fill and its padding are gated on a toggle the compiler sets only then too, and sit in a zero-specificity rule, through private properties that revert-layer drops when the fill is unset, so a consumer's own footer heading padding or background wins, layered or not. */ :where(esp-root esp-footer :is(h1, h2, h3, h4, h5, h6)) { --_esp-footer-heading-fill-bg: var(--_esp-footer-heading-fill-on) var(--_esp-footer-heading-fill, transparent); --_esp-footer-heading-fill-padding-block: var(--_esp-footer-heading-fill-on) var(--esp-size-tiny); --_esp-footer-heading-fill-padding-inline: var(--_esp-footer-heading-fill-on) var(--esp-size-small); background-color: var(--_esp-footer-heading-fill-bg, revert-layer); padding-block: var(--_esp-footer-heading-fill-padding-block, revert-layer); padding-inline: var(--_esp-footer-heading-fill-padding-inline, revert-layer); } esp-root esp-footer h2 { font-size: var(--esp-footer-heading-font-size, var(--esp-type-normal)); } esp-root esp-footer a, esp-root esp-footer a:not([class]) { ${footerLinkFit.cssText} color: var(--esp-footer-link-color, var(--_esp-footer-local-fitted-link-color, var(--esp-color-link))); } esp-root esp-footer a:not([class]) { text-decoration-line: var(--esp-footer-link-decoration, underline); text-underline-offset: var(--esp-footer-link-underline-offset, auto); text-decoration-thickness: var(--esp-footer-link-underline-thickness, auto); } esp-root esp-footer esp-footer-link-group a:not([class]) { text-underline-offset: var(--esp-footer-link-underline-offset, 0.18em); } esp-root esp-footer a:hover { color: var(--esp-footer-link-hover-color, var(--esp-color-link-hover)); background-color: var(--esp-footer-link-hover-bg, var(--esp-color-link-hover-bg)); } esp-root esp-footer a:not([class]):hover { text-decoration-line: underline; } esp-root esp-footer a:focus-visible { ${footerLinkFit.cssText} outline: var( --esp-footer-focus-outline, 2px solid var(--esp-footer-link-color, var(--_esp-footer-local-fitted-link-color, var(--esp-color-link))) ); outline-offset: 3px; } /* Only bare links take the ring's corner radius; a classed link keeps its own shape, such as a pill or button, while focused. */ esp-root esp-footer a:not([class]):focus-visible { border-radius: var(--esp-size-border-radius); } `",
+              "default": "` ${surfaceLayerAttributes(\"esp-root [surface-layer]\").cssText} /* ── Base typography ──────────────────────────────────── */ esp-root { /* An independent root embedded in a themed quote uses its own body font, not the quote's (ESP0274). */ --_esp-quote-text-font: initial; font-family: var(--_esp-font-body-effective, var(--esp-font-body, system-ui, sans-serif)); font-weight: var(--esp-font-weight-body); line-height: 1.5; font-size: var(--esp-type-normal); color: var(--esp-color-text); } /* ── Lists ────────────────────────────────────────────── */ esp-root ul[role=\"list\"], esp-root ol[role=\"list\"] { list-style: none; } esp-root ul li::marker, esp-root ol li::marker { font-weight: bold; } /* Zero specificity so a consumer's own li::marker color wins (ESP0273). */ :where(esp-root :is(ul, ol) li)::marker { color: var(--esp-list-marker-color, currentcolor); } /* The user agent already numbers an ol with decimal, so the fallback changes nothing. :where() and :not([type]) keep a class rule or a type attribute authoritative over the hook (ESP0273). Equal-specificity or layered consumer rules can lose to this one: see \"Review decisions\" in ESP0273. */ :where(esp-root ol:not([type], [role=\"list\"])) { /* The tag frame (ESP0274) hides the browser marker with none, and its li::before content below keeps WebKit's list semantics. The derived value is set only for \"tag\", so any other list falls back to the marker style. */ list-style-type: var(--_esp-ordered-list-tag-style, var(--esp-ordered-list-marker-style, decimal)); } /* A reversed list counts down, and an li[value] restarts the count, by rules the list-item counter does not follow in every browser, so those lists keep their own markers instead of showing the wrong numbers in a tag. */ :where(esp-root :is(ol[reversed], ol:has(> li[value])):not([type], [role=\"list\"])) { list-style-type: var(--esp-ordered-list-marker-style, decimal); } /* ESP0274: the \"tag\" frame draws each number as an inline-code tag in li::before, using the list's own counter so start still numbers correctly. In tag mode Espalier owns the marker geometry of the ol > li items: the tag leaves the flow and is placed against the item's start edge, so it sits in the list's start padding with its end edge a small gap before the text. Consumer overflow, list-style and ::before on those items are not supported, and a per-list marker-style override does not change a tag list's numbers (the tag reads the theme's compiled style). A label of up to three characters aligns in the gutter and a longer one grows outward, never over the text. Lists with a type, role=\"list\", reversed, li[value] or a Roman style keep their native markers. Every declaration goes through a private property that is valid only while the toggle (set by the compiler only for \"tag\") is on, and the real property falls back to revert-layer. So a list without the frame adds no effective declaration, and a consumer's lower-layer rule (a utility class that sets position on li, say) keeps working. */ :where(esp-root ol:not([type], [role=\"list\"], [reversed], :has(> li[value])) > li) { --_esp-tag-position: var(${ORDERED_LIST_TAG_ON}) relative; --_esp-tag-marker-content: var(${ORDERED_LIST_TAG_ON}) \"\"; --_esp-tag-content: var(${ORDERED_LIST_TAG_ON}) counter(list-item, var(--_esp-ordered-list-counter-style, decimal)); --_esp-tag-before-position: var(${ORDERED_LIST_TAG_ON}) absolute; /* Logical offsets follow the computed direction, so a list made right-to-left by CSS direction or by dir places its tags on the right. The tag's end edge sits a gap before the item's start edge. */ --_esp-tag-inset-inline-end: var(${ORDERED_LIST_TAG_ON}) calc(100% + var(--esp-size-tiny)); --_esp-tag-inset-block-start: var(${ORDERED_LIST_TAG_ON}) 0; /* Match the inline-code frame from the esp-root code rule. */ --_esp-tag-font-family: var(${ORDERED_LIST_TAG_ON}) var(--_esp-font-monospace-effective, var(--esp-font-monospace, monospace)); --_esp-tag-font-weight: var(${ORDERED_LIST_TAG_ON}) var(--esp-font-weight-monospace); --_esp-tag-font-size: var(${ORDERED_LIST_TAG_ON}) var(--esp-type-small); --_esp-tag-background: var(${ORDERED_LIST_TAG_ON}) var(--esp-code-background, var(--esp-color-layer-1)); --_esp-tag-border-radius: var(${ORDERED_LIST_TAG_ON}) var(--esp-size-border-radius); --_esp-tag-padding: var(${ORDERED_LIST_TAG_ON}) 0 0.35em; --_esp-tag-border: var(${ORDERED_LIST_TAG_ON}) var(--esp-code-border-width, 1px) var(--esp-code-border-style, dotted) var(--esp-code-border-color, var(--esp-color-border)); --_esp-tag-box-shadow: var(${ORDERED_LIST_TAG_ON}) var(--esp-code-shadow, none); /* A number keeps an authored list marker color. */ --_esp-tag-color: var(${ORDERED_LIST_TAG_ON}) var(--esp-list-marker-color, currentcolor); position: var(--_esp-tag-position, revert-layer); } :where(esp-root ol:not([type], [role=\"list\"], [reversed], :has(> li[value])) > li)::before { content: var(--_esp-tag-content, revert-layer); position: var(--_esp-tag-before-position, revert-layer); inset-inline-end: var(--_esp-tag-inset-inline-end, revert-layer); inset-block-start: var(--_esp-tag-inset-block-start, revert-layer); font-family: var(--_esp-tag-font-family, revert-layer); font-weight: var(--_esp-tag-font-weight, revert-layer); font-size: var(--_esp-tag-font-size, revert-layer); background: var(--_esp-tag-background, revert-layer); border-radius: var(--_esp-tag-border-radius, revert-layer); padding: var(--_esp-tag-padding, revert-layer); border: var(--_esp-tag-border, revert-layer); box-shadow: var(--_esp-tag-box-shadow, revert-layer); color: var(--_esp-tag-color, revert-layer); } /* A consumer rule such as ol.steps { list-style-type: upper-alpha } beats the zero-specificity list style above, so the native marker is also emptied on the items that take a tag. */ :where(esp-root ol:not([type], [role=\"list\"], [reversed], :has(> li[value])) > li)::marker { content: var(--_esp-tag-marker-content, revert-layer); } /* The list reserves its own start padding for a tag of three characters in the code font (monospace advances run to about 0.65em of the tag's font size, plus the tag's padding and border and the gap), so 1-999 and 000-099 stay inside the list box and a reduced browser padding or a larger root font cannot clip them. The length sits in a custom property that is invalid unless the toggle is on, and revert-layer then drops this declaration, so any other list keeps whatever padding it had, including a padding from a lower cascade layer. */ :where(esp-root ol:not([type], [role=\"list\"], [reversed], :has(> li[value]))) { --_esp-ordered-list-tag-gutter: var(${ORDERED_LIST_TAG_ON}) calc(var(--esp-type-small) * 2.65 + 2 * var(--esp-code-border-width, 1px) + var(--esp-size-tiny)); padding-inline-start: var(--_esp-ordered-list-tag-gutter, revert-layer); } /* ── Form controls ────────────────────────────────────── */ esp-root input, esp-root select, esp-root button { font-family: var(--_esp-font-body-effective, var(--esp-font-body, system-ui, sans-serif)); } /* ── Links ────────────────────────────────────────────── */ esp-root a:not([class]) { text-decoration-skip-ink: auto; font-weight: bold; color: var(--esp-color-link); } esp-root a { text-decoration: underline; text-decoration-skip-ink: auto; color: var(--esp-color-link); } esp-root a:hover { background-color: var(--esp-color-link-hover-bg); color: var(--esp-color-link-hover); text-decoration: none; } /* The anchor supplies focus feedback until the badge has its own ring. */ esp-root a[data-esp-badge-link]:has(> esp-badge[linked]:defined) { background-color: transparent; text-decoration: none; } esp-root a[data-esp-badge-link]:focus-visible:has(> esp-badge[linked]:defined) { outline: none; } esp-root a:focus-visible > esp-badge[linked]::part(badge) { background: var(--esp-badge-link-focus-background, var(--esp-color-link-hover-bg)); border-color: var(--esp-badge-link-focus-border-color, var(--esp-color-link-hover)); color: var(--esp-badge-link-focus-color, var(--esp-color-link-hover)); } esp-root a[data-esp-badge-link]:focus-visible > esp-badge[linked]:defined::part(badge) { outline: 2px solid var(--esp-badge-link-focus-ring-color, var(--esp-color-link)); outline-offset: 3px; } @media (forced-colors: active) { esp-root a[data-esp-badge-link]:focus-visible > esp-badge[linked]:defined::part(badge) { outline-color: Highlight; } } /* ── Inherited text styles ────────────────────────────── */ esp-root input, esp-root button, esp-root textarea, esp-root select, esp-root p, esp-root ul, esp-root li { color: var(--esp-color-text); font-size: inherit; } esp-root input, esp-root button, esp-root textarea, esp-root select { font-family: var(--_esp-font-body-effective, var(--esp-font-body, system-ui, sans-serif)); } /* A quote's own font (ESP0274): the quote sets --_esp-quote-text-font only when its font hook is set, and these elements, which esp-root styles directly, read it before the body font. Unset, this is the same declaration at the same specificity and the same place in the cascade as in 7.6.0. */ esp-root p, esp-root ul, esp-root li { font-family: var(--_esp-quote-text-font, var(--_esp-font-body-effective, var(--esp-font-body, system-ui, sans-serif))); } esp-root textarea:not([rows]) { min-height: 10em; } /* ── Headings ─────────────────────────────────────────── */ esp-root h1, esp-root h2, esp-root h3, esp-root h4, esp-root h5 { font-family: var( --_esp-font-headings-effective, var( --esp-font-headings, var(--_esp-font-body-effective, var(--esp-font-body, system-ui, sans-serif)) ) ); font-weight: var(--esp-font-weight-headings); margin: var(--esp-size-small-to-normal) 0 var(--esp-size-tiny-to-small); /* ESP0277: large steps wrap to one or two words a line on phones; balance evens the lines. Only the style longhand, so a heading that inherits white-space: nowrap still does not wrap. */ text-wrap-style: balance; } esp-root h5 { font-size: var(--esp-type-small); line-height: 1.4; color: var(--esp-color-headings); } esp-root h4 { font-size: var(--esp-type-medium); line-height: 1.3; color: var(--esp-heading-4-color, var(--esp-color-headings)); } esp-root h3 { font-size: var(--esp-type-big); line-height: 1.2; color: var(--esp-heading-3-color, var(--esp-color-headings)); } esp-root h2 { font-size: var(--esp-type-large); line-height: 1.15; color: var(--esp-heading-2-color, var(--esp-color-headings)); } esp-root h1 { font-size: var(--esp-type-huge); line-height: 1.1; color: var(--esp-heading-1-color, var(--esp-color-headings)); } /* A heading mark is a text-decoration underline drawn beneath the glyphs, so it follows each wrapped line and changes no layout. Every declaration is gated on --_esp-heading-N-mark-on, which the theme compiler sets only when --esp-heading-N-mark-color is authored. Without it, var() is invalid at computed-value time and each property computes as if no rule existed, so an author's own heading underline is untouched and rendering is 7.5.0's (ESP0273). Once a mark is authored, it owns text-decoration on that heading level: Espalier's consumers (Taproot) set no heading underline, and a consumer that underlines headings must set its own decoration color. The descendant rule keeps inherited offset and skip-ink off underlined links. Equal-specificity or layered consumer rules can lose to these: see \"Review decisions\" in ESP0273. Headings inside esp-footer are left out (ESP0274): the footer styles its own headings, and its link-group headings are in shadow DOM and never had marks. */ ${HEADING_MARKS.map(([tag, on, color]) => ` :where(esp-root ${tag}:not(esp-footer *)) { text-decoration-line: var(${on}) underline; text-decoration-color: var(${on}) var(${color}); text-decoration-thickness: var(${on}) var(--esp-heading-mark-height, 0.35em); text-underline-offset: var(${on}) calc(0.1em - var(--esp-heading-mark-height, 0.35em)); text-decoration-skip-ink: var(${on}) none; } :where(esp-root ${tag}:not(esp-footer *) *) { text-underline-offset: var(${on}) auto; text-decoration-skip-ink: var(${on}) auto; } @media (forced-colors: active) { :where(esp-root ${tag}:not(esp-footer *)) { text-decoration-line: var(${on}) none; } }`).join(\"\")} /* ── Code / Pre ───────────────────────────────────────── */ esp-root pre, esp-root code { font-family: var(--_esp-font-monospace-effective, var(--esp-font-monospace, monospace)); font-weight: var(--esp-font-weight-monospace); } esp-root code { font-size: var(--esp-type-small); background: var(--esp-code-background, var(--esp-color-layer-1)); border-radius: var(--esp-size-border-radius); padding: 0 0.35em; display: inline-block; /* The 1px fallback keeps an unthemed page at 7.6.0's width; the registry documents 0.0625rem. */ border: var(--esp-code-border-width, 1px) var(--esp-code-border-style, dotted) var(--esp-code-border-color, var(--esp-color-border)); } /* ESP0274: the code shadow reaches inline code only, never the code inside a pre. Zero specificity, and revert-layer when the hook is unset, so a consumer's own code or pre code shadow is untouched. */ :where(esp-root code:not(pre code)) { box-shadow: var(--esp-code-shadow, revert-layer); } esp-root pre { background-color: var(--esp-pre-background, var(--esp-color-layer-1)); border-radius: var(--esp-size-border-radius); border: var(--esp-code-border-width, 1px) var(--esp-code-border-style, dotted) var(--esp-code-border-color, var(--esp-color-border)); } /* Keep even zero-specificity consumer paint ahead of Espalier's fallbacks. */ @layer { :where(esp-root pre) { color: var(--esp-pre-color, revert-layer); box-shadow: var(--esp-pre-shadow, revert-layer); } } esp-root pre > code { font-size: var(--esp-type-tiny); display: block; background: none; border: none; hyphens: none; tab-size: 2; white-space: pre; padding: var(--esp-size-padding); overflow: auto; line-height: 1.8; } /* ── Images ────────────────────────────────────────────── */ esp-root img, esp-root picture { max-width: 100%; display: block; } /* ── Footer scope ─────────────────────────────────────── */ /* esp-footer documents --esp-footer-color and --esp-footer-link-color as its text and link colors, but the base rules above set paragraph and link colors directly and outrank the footer's own rules (a page-level rule even beats ::slotted). These restate them one element higher so the footer variables win (ESP0261). The :not([class]) rule is needed to outrank the bold-link rule above. Hover and focus come last because they tie with it at (0,1,3). */ esp-root esp-footer :is(p, ul, ol, li) { color: var(--esp-footer-color, var(--esp-color-text)); } esp-root esp-footer :is(h1, h2, h3, h4, h5, h6) { ${footerHeadingFit.cssText} color: var(--esp-footer-heading-color, var(--_esp-footer-heading-fill-ink, var(--_esp-footer-local-fitted-heading-color, var(--esp-color-headings)))); } /* ESP0274: the fill-fitted ink above comes before the layer-2 fit and exists only while a fill is authored. The fill and its padding are gated on a toggle the compiler sets only then too, and sit in a zero-specificity rule, through private properties that revert-layer drops when the fill is unset, so a consumer's own footer heading padding or background wins, layered or not. */ :where(esp-root esp-footer :is(h1, h2, h3, h4, h5, h6)) { --_esp-footer-heading-fill-bg: var(--_esp-footer-heading-fill-on) var(--_esp-footer-heading-fill, transparent); --_esp-footer-heading-fill-padding-block: var(--_esp-footer-heading-fill-on) var(--esp-size-tiny); --_esp-footer-heading-fill-padding-inline: var(--_esp-footer-heading-fill-on) var(--esp-size-small); background-color: var(--_esp-footer-heading-fill-bg, revert-layer); padding-block: var(--_esp-footer-heading-fill-padding-block, revert-layer); padding-inline: var(--_esp-footer-heading-fill-padding-inline, revert-layer); } esp-root esp-footer h2 { font-size: var(--esp-footer-heading-font-size, var(--esp-type-normal)); } esp-root esp-footer a, esp-root esp-footer a:not([class]) { ${footerLinkFit.cssText} color: var(--esp-footer-link-color, var(--_esp-footer-local-fitted-link-color, var(--esp-color-link))); } esp-root esp-footer a:not([class]) { text-decoration-line: var(--esp-footer-link-decoration, underline); text-underline-offset: var(--esp-footer-link-underline-offset, auto); text-decoration-thickness: var(--esp-footer-link-underline-thickness, auto); } esp-root esp-footer esp-footer-link-group a:not([class]) { text-underline-offset: var(--esp-footer-link-underline-offset, 0.18em); } esp-root esp-footer a:hover { color: var(--esp-footer-link-hover-color, var(--esp-color-link-hover)); background-color: var(--esp-footer-link-hover-bg, var(--esp-color-link-hover-bg)); } esp-root esp-footer a:not([class]):hover { text-decoration-line: underline; } esp-root esp-footer a:focus-visible { ${footerLinkFit.cssText} outline: var( --esp-footer-focus-outline, 2px solid var(--esp-footer-link-color, var(--_esp-footer-local-fitted-link-color, var(--esp-color-link))) ); outline-offset: 3px; } /* Only bare links take the ring's corner radius; a classed link keeps its own shape, such as a pill or button, while focused. */ esp-root esp-footer a:not([class]):focus-visible { border-radius: var(--esp-size-border-radius); } `",
               "description": "Light-DOM styles injected into `document.head` so that\nslotted content (headings, links, code blocks, lists, etc.)\ninherits the design-system tokens defined on `:host`.\nSelectors are scoped to `esp-root` descendants to avoid\nleaking into content outside the root."
             }
           ],
@@ -86898,769 +86910,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "dist/testing/index.js",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PAINT_CATALOG",
-          "declaration": {
-            "name": "PAINT_CATALOG",
-            "module": "../shared/paint-catalog.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "enabledPaintEntries",
-          "declaration": {
-            "name": "enabledPaintEntries",
-            "module": "../shared/paint-catalog.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaintColor",
-          "declaration": {
-            "name": "PaintColor",
-            "module": "../shared/paint-color.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaintAttribution",
-          "declaration": {
-            "name": "PaintAttribution",
-            "module": "../shared/paint-types.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaintCandidate",
-          "declaration": {
-            "name": "PaintCandidate",
-            "module": "../shared/paint-types.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaintEntriesByRole",
-          "declaration": {
-            "name": "PaintEntriesByRole",
-            "module": "../shared/paint-types.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaintEntry",
-          "declaration": {
-            "name": "PaintEntry",
-            "module": "../shared/paint-types.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaintInteraction",
-          "declaration": {
-            "name": "PaintInteraction",
-            "module": "../shared/paint-types.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaintKind",
-          "declaration": {
-            "name": "PaintKind",
-            "module": "../shared/paint-types.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaintNavigationFact",
-          "declaration": {
-            "name": "PaintNavigationFact",
-            "module": "../shared/paint-types.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaintSchemeFeatures",
-          "declaration": {
-            "name": "PaintSchemeFeatures",
-            "module": "../shared/paint-types.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaintTarget",
-          "declaration": {
-            "name": "PaintTarget",
-            "module": "../shared/paint-types.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "auditPaintCoverage",
-          "declaration": {
-            "name": "auditPaintCoverage",
-            "module": "./paint-coverage.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaintCoverageAudit",
-          "declaration": {
-            "name": "PaintCoverageAudit",
-            "module": "./paint-coverage.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "observePaint",
-          "declaration": {
-            "name": "observePaint",
-            "module": "./observe-paint.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ObservePaintOptions",
-          "declaration": {
-            "name": "ObservePaintOptions",
-            "module": "./observe-paint.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PaintObservation",
-          "declaration": {
-            "name": "PaintObservation",
-            "module": "./observe-paint.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/testing/observe-paint.js",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "observePaint",
-          "return": {
-            "type": {
-              "text": "Promise<PaintObservation[]>"
-            }
-          },
-          "parameters": [
-            {
-              "name": "root",
-              "type": {
-                "text": "Element | ShadowRoot"
-              }
-            },
-            {
-              "name": "options",
-              "type": {
-                "text": "ObservePaintOptions"
-              }
-            }
-          ],
-          "description": "Read visible paint beneath an attached surface. Call after the browser has\nreached the intended interaction and layout state. Missing or ambiguous\nattributions and color identities are reported with their DOM locations."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "observePaint",
-          "declaration": {
-            "name": "observePaint",
-            "module": "dist/testing/observe-paint.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/testing/paint-bands.js",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "readIndicators",
-          "return": {
-            "type": {
-              "text": "Map<Element, Indicator[]>"
-            }
-          },
-          "parameters": [
-            {
-              "name": "elements",
-              "type": {
-                "text": "readonly Element[]"
-              }
-            },
-            {
-              "name": "scopes",
-              "type": {
-                "text": "readonly (Document | ShadowRoot)[]"
-              }
-            }
-          ],
-          "description": "Compare rendered bands with real or CSS-projected unfocused and resting values."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "readIndicators",
-          "declaration": {
-            "name": "readIndicators",
-            "module": "dist/testing/paint-bands.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/testing/paint-coverage.js",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "auditPaintCoverage",
-          "return": {
-            "type": {
-              "text": "PaintCoverageAudit"
-            }
-          },
-          "parameters": [
-            {
-              "name": "observations",
-              "type": {
-                "text": "readonly PaintObservation[]"
-              }
-            },
-            {
-              "name": "expected",
-              "type": {
-                "text": "PaintEntriesByRole"
-              }
-            }
-          ],
-          "description": "Compare driven states with enabled entries, keeping one witness per missing paint pair."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "auditPaintCoverage",
-          "declaration": {
-            "name": "auditPaintCoverage",
-            "module": "dist/testing/paint-coverage.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/testing/paint-dom.js",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "SVG_NAMESPACE",
-          "type": {
-            "text": "string"
-          },
-          "default": "\"http://www.w3.org/2000/svg\""
-        },
-        {
-          "kind": "function",
-          "name": "composedNodes",
-          "return": {
-            "type": {
-              "text": "{ elements: Element[]; text: Text[] }"
-            }
-          },
-          "parameters": [
-            {
-              "name": "root",
-              "type": {
-                "text": "Element | ShadowRoot"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "variable",
-          "name": "element",
-          "default": "node"
-        },
-        {
-          "kind": "function",
-          "name": "locationOf",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "Element"
-              }
-            },
-            {
-              "name": "text",
-              "optional": true,
-              "type": {
-                "text": "Text"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "allShadowScopes",
-          "return": {
-            "type": {
-              "text": "(Document | ShadowRoot)[]"
-            }
-          },
-          "parameters": [
-            {
-              "name": "document",
-              "type": {
-                "text": "Document"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "withPaintHitTesting",
-          "return": {
-            "type": {
-              "text": "T"
-            }
-          },
-          "parameters": [
-            {
-              "name": "scopes",
-              "type": {
-                "text": "readonly (Document | ShadowRoot)[]"
-              }
-            },
-            {
-              "name": "callback",
-              "type": {
-                "text": "() => T"
-              }
-            }
-          ],
-          "description": "Hit testing omits the pointer-transparent sibling layers that can supply the actual backdrop."
-        },
-        {
-          "kind": "function",
-          "name": "sampleRect",
-          "return": {
-            "type": {
-              "text": "Point[]"
-            }
-          },
-          "parameters": [
-            {
-              "name": "rect",
-              "type": {
-                "text": "DOMRectReadOnly"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "textPoints",
-          "return": {
-            "type": {
-              "text": "Point[]"
-            }
-          },
-          "parameters": [
-            {
-              "name": "text",
-              "type": {
-                "text": "Text"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "equalColor",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "first",
-              "type": {
-                "text": "PaintColor"
-              }
-            },
-            {
-              "name": "second",
-              "type": {
-                "text": "PaintColor"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "opacity",
-          "return": {
-            "type": {
-              "text": "PaintColor"
-            }
-          },
-          "parameters": [
-            {
-              "name": "color",
-              "type": {
-                "text": "PaintColor"
-              }
-            },
-            {
-              "name": "factor",
-              "type": {
-                "text": "number"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "cssPaintColor",
-          "return": {
-            "type": {
-              "text": "PaintColor | null"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "browserColor",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "Element"
-              }
-            },
-            {
-              "name": "expression",
-              "type": {
-                "text": "string"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "variable",
-          "name": "color"
-        },
-        {
-          "kind": "function",
-          "name": "styleOf",
-          "return": {
-            "type": {
-              "text": "CSSStyleDeclaration"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "Element"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "hasVisibleBox",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "Element"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "variable",
-          "name": "groups",
-          "type": {
-            "text": "OpacityGroup[]"
-          },
-          "default": "[]"
-        },
-        {
-          "kind": "function",
-          "name": "createPaintSampler",
-          "parameters": [
-            {
-              "name": "document",
-              "type": {
-                "text": "Document"
-              }
-            },
-            {
-              "name": "svgLayersAt",
-              "type": {
-                "text": "(element: Element, point: Point, hits: ReadonlySet<Element>) => readonly LocalPaintLayer[]"
-              }
-            }
-          ],
-          "description": "Retained hits are front-to-back. An element's box can be above its\ndescendants in the hit list only through retargeting; its background is\nstill behind their ink. A separate opaque box in front hides the sample."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "SVG_NAMESPACE",
-          "declaration": {
-            "name": "SVG_NAMESPACE",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "composedNodes",
-          "declaration": {
-            "name": "composedNodes",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "locationOf",
-          "declaration": {
-            "name": "locationOf",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "allShadowScopes",
-          "declaration": {
-            "name": "allShadowScopes",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "withPaintHitTesting",
-          "declaration": {
-            "name": "withPaintHitTesting",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "sampleRect",
-          "declaration": {
-            "name": "sampleRect",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "textPoints",
-          "declaration": {
-            "name": "textPoints",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "equalColor",
-          "declaration": {
-            "name": "equalColor",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "opacity",
-          "declaration": {
-            "name": "opacity",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "cssPaintColor",
-          "declaration": {
-            "name": "cssPaintColor",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "browserColor",
-          "declaration": {
-            "name": "browserColor",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "styleOf",
-          "declaration": {
-            "name": "styleOf",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "hasVisibleBox",
-          "declaration": {
-            "name": "hasVisibleBox",
-            "module": "dist/testing/paint-dom.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "createPaintSampler",
-          "declaration": {
-            "name": "createPaintSampler",
-            "module": "dist/testing/paint-dom.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/testing/svg-paint.js",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "isSvgUse",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "Element"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "loadSprites",
-          "return": {
-            "type": {
-              "text": "Promise<Sprites>"
-            }
-          },
-          "parameters": [
-            {
-              "name": "elements",
-              "type": {
-                "text": "readonly Element[]"
-              }
-            }
-          ],
-          "description": "Prefetch readable external sprites before sampling a live interaction state."
-        },
-        {
-          "kind": "variable",
-          "name": "points"
-        },
-        {
-          "kind": "variable",
-          "name": "root"
-        },
-        {
-          "kind": "variable",
-          "name": "clips",
-          "default": "new WeakMap<Element, ClipRect>()"
-        },
-        {
-          "kind": "variable",
-          "name": "wrapper"
-        },
-        {
-          "kind": "variable",
-          "name": "opacity"
-        },
-        {
-          "kind": "function",
-          "name": "createSvgPaintSampler",
-          "parameters": [
-            {
-              "name": "sprites",
-              "type": {
-                "text": "Sprites"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "isSvgUse",
-          "declaration": {
-            "name": "isSvgUse",
-            "module": "dist/testing/svg-paint.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "loadSprites",
-          "declaration": {
-            "name": "loadSprites",
-            "module": "dist/testing/svg-paint.js"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "createSvgPaintSampler",
-          "declaration": {
-            "name": "createSvgPaintSampler",
-            "module": "dist/testing/svg-paint.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "dist/textarea/esp-textarea.js",
       "declarations": [
         {
@@ -88769,6 +88018,769 @@
           "declaration": {
             "name": "EspalierTextarea",
             "module": "dist/textarea/esp-textarea.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/testing/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PAINT_CATALOG",
+          "declaration": {
+            "name": "PAINT_CATALOG",
+            "module": "../shared/paint-catalog.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "enabledPaintEntries",
+          "declaration": {
+            "name": "enabledPaintEntries",
+            "module": "../shared/paint-catalog.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaintColor",
+          "declaration": {
+            "name": "PaintColor",
+            "module": "../shared/paint-color.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaintAttribution",
+          "declaration": {
+            "name": "PaintAttribution",
+            "module": "../shared/paint-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaintCandidate",
+          "declaration": {
+            "name": "PaintCandidate",
+            "module": "../shared/paint-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaintEntriesByRole",
+          "declaration": {
+            "name": "PaintEntriesByRole",
+            "module": "../shared/paint-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaintEntry",
+          "declaration": {
+            "name": "PaintEntry",
+            "module": "../shared/paint-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaintInteraction",
+          "declaration": {
+            "name": "PaintInteraction",
+            "module": "../shared/paint-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaintKind",
+          "declaration": {
+            "name": "PaintKind",
+            "module": "../shared/paint-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaintNavigationFact",
+          "declaration": {
+            "name": "PaintNavigationFact",
+            "module": "../shared/paint-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaintSchemeFeatures",
+          "declaration": {
+            "name": "PaintSchemeFeatures",
+            "module": "../shared/paint-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaintTarget",
+          "declaration": {
+            "name": "PaintTarget",
+            "module": "../shared/paint-types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "auditPaintCoverage",
+          "declaration": {
+            "name": "auditPaintCoverage",
+            "module": "./paint-coverage.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaintCoverageAudit",
+          "declaration": {
+            "name": "PaintCoverageAudit",
+            "module": "./paint-coverage.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "observePaint",
+          "declaration": {
+            "name": "observePaint",
+            "module": "./observe-paint.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ObservePaintOptions",
+          "declaration": {
+            "name": "ObservePaintOptions",
+            "module": "./observe-paint.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PaintObservation",
+          "declaration": {
+            "name": "PaintObservation",
+            "module": "./observe-paint.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/testing/observe-paint.js",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "observePaint",
+          "return": {
+            "type": {
+              "text": "Promise<PaintObservation[]>"
+            }
+          },
+          "parameters": [
+            {
+              "name": "root",
+              "type": {
+                "text": "Element | ShadowRoot"
+              }
+            },
+            {
+              "name": "options",
+              "type": {
+                "text": "ObservePaintOptions"
+              }
+            }
+          ],
+          "description": "Read visible paint beneath an attached surface. Call after the browser has\nreached the intended interaction and layout state. Missing or ambiguous\nattributions and color identities are reported with their DOM locations."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "observePaint",
+          "declaration": {
+            "name": "observePaint",
+            "module": "dist/testing/observe-paint.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/testing/paint-bands.js",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "readIndicators",
+          "return": {
+            "type": {
+              "text": "Map<Element, Indicator[]>"
+            }
+          },
+          "parameters": [
+            {
+              "name": "elements",
+              "type": {
+                "text": "readonly Element[]"
+              }
+            },
+            {
+              "name": "scopes",
+              "type": {
+                "text": "readonly (Document | ShadowRoot)[]"
+              }
+            }
+          ],
+          "description": "Compare rendered bands with real or CSS-projected unfocused and resting values."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "readIndicators",
+          "declaration": {
+            "name": "readIndicators",
+            "module": "dist/testing/paint-bands.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/testing/paint-coverage.js",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "auditPaintCoverage",
+          "return": {
+            "type": {
+              "text": "PaintCoverageAudit"
+            }
+          },
+          "parameters": [
+            {
+              "name": "observations",
+              "type": {
+                "text": "readonly PaintObservation[]"
+              }
+            },
+            {
+              "name": "expected",
+              "type": {
+                "text": "PaintEntriesByRole"
+              }
+            }
+          ],
+          "description": "Compare driven states with enabled entries, keeping one witness per missing paint pair."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "auditPaintCoverage",
+          "declaration": {
+            "name": "auditPaintCoverage",
+            "module": "dist/testing/paint-coverage.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/testing/paint-dom.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "SVG_NAMESPACE",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"http://www.w3.org/2000/svg\""
+        },
+        {
+          "kind": "function",
+          "name": "composedNodes",
+          "return": {
+            "type": {
+              "text": "{ elements: Element[]; text: Text[] }"
+            }
+          },
+          "parameters": [
+            {
+              "name": "root",
+              "type": {
+                "text": "Element | ShadowRoot"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "variable",
+          "name": "element",
+          "default": "node"
+        },
+        {
+          "kind": "function",
+          "name": "locationOf",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "element",
+              "type": {
+                "text": "Element"
+              }
+            },
+            {
+              "name": "text",
+              "optional": true,
+              "type": {
+                "text": "Text"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "allShadowScopes",
+          "return": {
+            "type": {
+              "text": "(Document | ShadowRoot)[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "document",
+              "type": {
+                "text": "Document"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "withPaintHitTesting",
+          "return": {
+            "type": {
+              "text": "T"
+            }
+          },
+          "parameters": [
+            {
+              "name": "scopes",
+              "type": {
+                "text": "readonly (Document | ShadowRoot)[]"
+              }
+            },
+            {
+              "name": "callback",
+              "type": {
+                "text": "() => T"
+              }
+            }
+          ],
+          "description": "Hit testing omits the pointer-transparent sibling layers that can supply the actual backdrop."
+        },
+        {
+          "kind": "function",
+          "name": "sampleRect",
+          "return": {
+            "type": {
+              "text": "Point[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "rect",
+              "type": {
+                "text": "DOMRectReadOnly"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "textPoints",
+          "return": {
+            "type": {
+              "text": "Point[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "text",
+              "type": {
+                "text": "Text"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "equalColor",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "first",
+              "type": {
+                "text": "PaintColor"
+              }
+            },
+            {
+              "name": "second",
+              "type": {
+                "text": "PaintColor"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "opacity",
+          "return": {
+            "type": {
+              "text": "PaintColor"
+            }
+          },
+          "parameters": [
+            {
+              "name": "color",
+              "type": {
+                "text": "PaintColor"
+              }
+            },
+            {
+              "name": "factor",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "cssPaintColor",
+          "return": {
+            "type": {
+              "text": "PaintColor | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "browserColor",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "element",
+              "type": {
+                "text": "Element"
+              }
+            },
+            {
+              "name": "expression",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "variable",
+          "name": "color"
+        },
+        {
+          "kind": "function",
+          "name": "styleOf",
+          "return": {
+            "type": {
+              "text": "CSSStyleDeclaration"
+            }
+          },
+          "parameters": [
+            {
+              "name": "element",
+              "type": {
+                "text": "Element"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "hasVisibleBox",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "element",
+              "type": {
+                "text": "Element"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "variable",
+          "name": "groups",
+          "type": {
+            "text": "OpacityGroup[]"
+          },
+          "default": "[]"
+        },
+        {
+          "kind": "function",
+          "name": "createPaintSampler",
+          "parameters": [
+            {
+              "name": "document",
+              "type": {
+                "text": "Document"
+              }
+            },
+            {
+              "name": "svgLayersAt",
+              "type": {
+                "text": "(element: Element, point: Point, hits: ReadonlySet<Element>) => readonly LocalPaintLayer[]"
+              }
+            }
+          ],
+          "description": "Retained hits are front-to-back. An element's box can be above its\ndescendants in the hit list only through retargeting; its background is\nstill behind their ink. A separate opaque box in front hides the sample."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SVG_NAMESPACE",
+          "declaration": {
+            "name": "SVG_NAMESPACE",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "composedNodes",
+          "declaration": {
+            "name": "composedNodes",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "locationOf",
+          "declaration": {
+            "name": "locationOf",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "allShadowScopes",
+          "declaration": {
+            "name": "allShadowScopes",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "withPaintHitTesting",
+          "declaration": {
+            "name": "withPaintHitTesting",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "sampleRect",
+          "declaration": {
+            "name": "sampleRect",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "textPoints",
+          "declaration": {
+            "name": "textPoints",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "equalColor",
+          "declaration": {
+            "name": "equalColor",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "opacity",
+          "declaration": {
+            "name": "opacity",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "cssPaintColor",
+          "declaration": {
+            "name": "cssPaintColor",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "browserColor",
+          "declaration": {
+            "name": "browserColor",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "styleOf",
+          "declaration": {
+            "name": "styleOf",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hasVisibleBox",
+          "declaration": {
+            "name": "hasVisibleBox",
+            "module": "dist/testing/paint-dom.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createPaintSampler",
+          "declaration": {
+            "name": "createPaintSampler",
+            "module": "dist/testing/paint-dom.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/testing/svg-paint.js",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "isSvgUse",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "element",
+              "type": {
+                "text": "Element"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "loadSprites",
+          "return": {
+            "type": {
+              "text": "Promise<Sprites>"
+            }
+          },
+          "parameters": [
+            {
+              "name": "elements",
+              "type": {
+                "text": "readonly Element[]"
+              }
+            }
+          ],
+          "description": "Prefetch readable external sprites before sampling a live interaction state."
+        },
+        {
+          "kind": "variable",
+          "name": "points"
+        },
+        {
+          "kind": "variable",
+          "name": "root"
+        },
+        {
+          "kind": "variable",
+          "name": "clips",
+          "default": "new WeakMap<Element, ClipRect>()"
+        },
+        {
+          "kind": "variable",
+          "name": "wrapper"
+        },
+        {
+          "kind": "variable",
+          "name": "opacity"
+        },
+        {
+          "kind": "function",
+          "name": "createSvgPaintSampler",
+          "parameters": [
+            {
+              "name": "sprites",
+              "type": {
+                "text": "Sprites"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "isSvgUse",
+          "declaration": {
+            "name": "isSvgUse",
+            "module": "dist/testing/svg-paint.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "loadSprites",
+          "declaration": {
+            "name": "loadSprites",
+            "module": "dist/testing/svg-paint.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createSvgPaintSampler",
+          "declaration": {
+            "name": "createSvgPaintSampler",
+            "module": "dist/testing/svg-paint.js"
           }
         }
       ]

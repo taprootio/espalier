@@ -83,7 +83,10 @@ export type { SchemeEvents } from "../shared/bus-events.js";
  * @cssprop --esp-code-shadow - Shadow of inline code and `tag` list numbers: `none`, `1`, `2` or `3` as a theme elevation step. Not applied to `pre` blocks. Defaults to `none`.
  * @cssprop --esp-code-border-style - Border style of inline code and `pre` blocks: `dotted`, `dashed`, `solid` or `none`. Defaults to `dotted`.
  * @cssprop --esp-code-border-color - Border color of inline code and `pre` blocks. Defaults to `var(--esp-color-border)`.
- * @cssprop --esp-code-background - Background of inline code. Defaults to `var(--esp-color-layer-1)`.
+ * @cssprop --esp-code-background - Background of inline code and `tag` list numbers. Defaults to `var(--esp-color-layer-1)`.
+ * @cssprop --esp-pre-background - Background of preformatted blocks. Defaults to `var(--esp-color-layer-1)`.
+ * @cssprop --esp-pre-color - Text color of preformatted blocks. Setting either pre color or background in the theme fits the text toward APCA Lc 75. When neither is set, blocks inherit their text color unless consumer CSS sets it.
+ * @cssprop --esp-pre-shadow - Shadow of preformatted blocks. Theme values are `none` or elevation steps `1`, `2` and `3`. Defaults to `none` unless consumer CSS sets a shadow.
  * @cssprop --esp-shadow-1-geometry - Offsets and optional blur of the first elevation step, as `<inline> <block> [<blur>]` in `px`, `rem` or `em`. Defaults to `1px 1px 4px`.
  * @cssprop --esp-shadow-2-geometry - Offsets and optional blur of the second elevation step. Defaults to `0 2px 8px`.
  * @cssprop --esp-shadow-3-geometry - Offsets and optional blur of the third elevation step. Defaults to `0 6px 20px`.

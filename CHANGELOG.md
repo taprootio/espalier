@@ -1,3 +1,9 @@
+# 7.11.0
+
+Style preformatted code blocks independently in each color scheme.
+
+- Set `--esp-pre-background`, `--esp-pre-color` and `--esp-pre-shadow` in theme `componentProperties` to style code blocks. Espalier fits their text toward APCA Lc 75 against the block background and uses the theme's elevation steps for the shadow.
+
 # 7.10.0
 
 Ease button movement like cards, add a filled button border color, and name a derived outline hover fill in the fit lint.
