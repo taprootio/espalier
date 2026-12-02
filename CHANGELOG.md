@@ -1,3 +1,9 @@
+# 7.12.0
+
+Keep the layout and elevation of a box with the surrounding surface visible.
+
+- Add `transparent` to `esp-box` to leave its background color and image unpainted. The box keeps its padding and shadow, and fields inside it follow the surrounding surface.
+
 # 7.11.0
 
 Style preformatted code blocks independently in each color scheme.

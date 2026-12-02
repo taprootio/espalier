@@ -1,12 +1,25 @@
-var l=function(t,e,s,i){var a=arguments.length,o=a<3?e:i===null?i=Object.getOwnPropertyDescriptor(e,s):i,n;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")o=Reflect.decorate(t,e,s,i);else for(var p=t.length-1;p>=0;p--)(n=t[p])&&(o=(a<3?n(o):a>3?n(e,s,o):n(e,s))||o);return a>3&&o&&Object.defineProperty(e,s,o),o};import{paintedSurface as c}from"../shared/surface-layer.js";import{css as b,html as v}from"lit";import{customElement as u,property as x}from"lit/decorators.js";import{classMap as f}from"lit/directives/class-map.js";import{EspalierElementBase as d}from"../shared/esp-element-base.js";let r=class extends d{constructor(){super(...arguments),this.fullScreen=!1}render(){const{fullScreen:e}=this;return v`
+var l=function(s,e,t,a){var i=arguments.length,o=i<3?e:a===null?a=Object.getOwnPropertyDescriptor(e,t):a,n;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")o=Reflect.decorate(s,e,t,a);else for(var p=s.length-1;p>=0;p--)(n=s[p])&&(o=(i<3?n(o):i>3?n(e,t,o):n(e,t))||o);return i>3&&o&&Object.defineProperty(e,t,o),o};import{paintedSurface as b}from"../shared/surface-layer.js";import{css as v,html as h}from"lit";import{customElement as u,property as d}from"lit/decorators.js";import{classMap as f}from"lit/directives/class-map.js";import{EspalierElementBase as c}from"../shared/esp-element-base.js";let r=class extends c{constructor(){super(...arguments),this.fullScreen=!1,this.transparent=!1}render(){const{fullScreen:e}=this;return h`
       <div class=${f({"esp-box":!0,"full-screen":e})}>
         <div part="box">
           <slot></slot>
         </div>
       </div>
-    `}};r.styles=[...d.styles,c(1),b`
+    `}};r.styles=[...c.styles,b(1),v`
       :host {
         display: block;
+      }
+
+      :host([transparent]) {
+        
+        --_esp-surface-layer: inherit !important;
+      }
+
+      :host([transparent]) .esp-box {
+        background-color: transparent;
+      }
+
+      :host([transparent]) .esp-box::before {
+        display: none;
       }
 
       .esp-box {
@@ -76,4 +89,4 @@ var l=function(t,e,s,i){var a=arguments.length,o=a<3?e:i===null?i=Object.getOwnP
           }
         }
       }
-    `],l([x({attribute:"full-screen",type:Boolean})],r.prototype,"fullScreen",void 0),r=l([u("esp-box")],r);export{r as EspalierBox};
+    `],l([d({attribute:"full-screen",type:Boolean})],r.prototype,"fullScreen",void 0),l([d({type:Boolean,reflect:!0})],r.prototype,"transparent",void 0),r=l([u("esp-box")],r);export{r as EspalierBox};

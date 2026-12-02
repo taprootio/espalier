@@ -5,6 +5,8 @@ import { EspalierElementBase } from "../shared/esp-element-base.js";
  *
  * A field fills one layer above the surface it sits on.
  * Use `surface-layer="1|2|3|4"` to select the default painted layer.
+ * Add `transparent` to keep the box's layout and elevation while its
+ * contents follow the surrounding surface.
  *
  * ```html
  * <esp-box>
@@ -41,11 +43,11 @@ import { EspalierElementBase } from "../shared/esp-element-base.js";
  * </esp-box>
  * ```
  *
- * @cssprop --esp-color-box-background - The background color of the box.
- * @cssprop --esp-box-background - Adds a layer in the background of the box. Intended for background images or gradients.
- * @cssprop --esp-box-background-opacity - The opacity of the background layer. Defaults to `--esp-box-background-image-opacity`, then `1`.
- * @cssprop --esp-box-background-image - The theme's box background image, painted when `--esp-box-background` is unset. Defaults to `none`.
- * @cssprop --esp-box-background-image-opacity - The theme's opacity for that image. Defaults to `1`.
+ * @cssprop --esp-color-box-background - The background color of a painted box. Transparent boxes leave the surrounding surface visible.
+ * @cssprop --esp-box-background - A background image or gradient for painted boxes.
+ * @cssprop --esp-box-background-opacity - The opacity of a painted box's background layer. Defaults to `--esp-box-background-image-opacity`, then `1`.
+ * @cssprop --esp-box-background-image - The theme's image for a painted box when `--esp-box-background` is unset. Defaults to `none`.
+ * @cssprop --esp-box-background-image-opacity - The theme's opacity for that painted background image. Defaults to `1`.
  * @cssprop --esp-size-box-padding - The padding inside the box.
  * @cssprop --esp-box-shadow - The box's drop shadow: `none`, `1`, `2` or `3` as a theme elevation step. Defaults to `1`.
  *
@@ -176,6 +178,12 @@ export declare class EspalierBox extends EspalierElementBase {
      * @type {boolean}
      */
     fullScreen: boolean;
+    /**
+     * Remove the box's background color and image while keeping its padding,
+     * elevation and full-screen behavior. Controls inside use the ancestor's
+     * surface depth even when this box declares a `surface-layer`.
+     */
+    transparent: boolean;
     protected render(): import("lit-html").TemplateResult<1>;
     static styles: import("lit").CSSResult[];
 }

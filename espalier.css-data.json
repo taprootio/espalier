@@ -147,19 +147,19 @@
     },
     {
       "name": "--esp-box-background",
-      "description": "Adds a layer in the background of the box. Intended for background images or gradients."
+      "description": "A background image or gradient for painted boxes."
     },
     {
       "name": "--esp-box-background-image",
-      "description": "The theme's box background image, painted when `--esp-box-background` is unset. Defaults to `none`."
+      "description": "The theme's image for a painted box when `--esp-box-background` is unset. Defaults to `none`."
     },
     {
       "name": "--esp-box-background-image-opacity",
-      "description": "The theme's opacity for that image. Defaults to `1`."
+      "description": "The theme's opacity for that painted background image. Defaults to `1`."
     },
     {
       "name": "--esp-box-background-opacity",
-      "description": "The opacity of the background layer. Defaults to `--esp-box-background-image-opacity`, then `1`."
+      "description": "The opacity of a painted box's background layer. Defaults to `--esp-box-background-image-opacity`, then `1`."
     },
     {
       "name": "--esp-box-shadow",
@@ -323,7 +323,7 @@
     },
     {
       "name": "--esp-color-box-background",
-      "description": "The background color of the box."
+      "description": "The background color of a painted box. Transparent boxes leave the surrounding surface visible."
     },
     {
       "name": "--esp-color-burger",
