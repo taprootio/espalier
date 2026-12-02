@@ -9954,6 +9954,34 @@
       "description": "Padding inside the panel area."
     },
     {
+      "name": "--esp-table-border-width",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Border width of rich-text tables' outer frame and of each stacked row card, from `0` to `0.25rem`. Espalier declares it and emits it only when a theme sets it; the consumer that renders tables paints with it and supplies `0.0625rem` as its own fallback.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0.0625rem",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.25
+    },
+    {
+      "name": "--esp-table-shadow",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Shadow of rich-text tables' outer frame and of each stacked row card: `none`, `1`, `2` or `3` as a theme elevation step. Espalier declares it and emits it only when a theme sets it; the consumer that renders tables paints with it and supplies `none` as its own fallback.",
+      "settable": true,
+      "syntax": "elevation",
+      "default": "none",
+      "allowedValues": [
+        "none",
+        "1",
+        "2",
+        "3"
+      ],
+      "paintOnly": true
+    },
+    {
       "name": "--esp-toaster-gap",
       "category": "component",
       "component": "esp-toaster",

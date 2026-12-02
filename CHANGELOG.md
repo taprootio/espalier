@@ -1,3 +1,9 @@
+# 7.13.0
+
+Theme the border width and shadow of rich-text tables.
+
+- Set `--esp-table-border-width` (from `0` to `0.25rem`) and `--esp-table-shadow` (`none`, `1`, `2` or `3` as a theme elevation step) in theme `componentProperties`. The site that renders rich-text tables paints its table frame and stacked row cards with them, so a theme sets the table's edge and depth once. Espalier emits neither property when a theme leaves it out, and the consumer supplies its own fallback. Taproot applies them, with `0.0625rem` and `none` as fallbacks, from the Taproot release that adopts 7.13.0; until then, setting them has no effect on Taproot tables.
+
 # 7.12.0
 
 Keep the layout and elevation of a box with the surrounding surface visible.

@@ -2270,6 +2270,14 @@
       "description": "Padding inside the panel area."
     },
     {
+      "name": "--esp-table-border-width",
+      "description": "Border width of rich-text tables' outer frame and of each stacked row card, from `0` to `0.25rem`. Espalier declares it and emits it only when a theme sets it; the consumer that renders tables paints with it and supplies `0.0625rem` as its own fallback."
+    },
+    {
+      "name": "--esp-table-shadow",
+      "description": "Shadow of rich-text tables' outer frame and of each stacked row card: `none`, `1`, `2` or `3` as a theme elevation step. Espalier declares it and emits it only when a theme sets it; the consumer that renders tables paints with it and supplies `none` as its own fallback."
+    },
+    {
       "name": "--esp-toaster-gap",
       "description": "Gap between stacked toasts. Defaults to `var(--esp-size-tiny-to-small)`."
     },
