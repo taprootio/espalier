@@ -9954,6 +9954,30 @@
       "description": "Padding inside the panel area."
     },
     {
+      "name": "--esp-table-border-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of the table frame and of each stacked row card.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-border)"
+    },
+    {
+      "name": "--esp-table-border-style",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Line style of the table frame and stacked cards: `solid`, `dashed`, `dotted` or `double`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "solid",
+      "allowedValues": [
+        "solid",
+        "dashed",
+        "dotted",
+        "double"
+      ]
+    },
+    {
       "name": "--esp-table-border-width",
       "category": "component",
       "component": "esp-root",
@@ -9964,6 +9988,117 @@
       "unit": "rem",
       "min": 0,
       "max": 0.25
+    },
+    {
+      "name": "--esp-table-grid-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of the lines between body cells.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-border)"
+    },
+    {
+      "name": "--esp-table-grid-style",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Line style between body cells: `solid`, `dashed`, `dotted`, `double` or `none`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "solid",
+      "allowedValues": [
+        "solid",
+        "dashed",
+        "dotted",
+        "double",
+        "none"
+      ]
+    },
+    {
+      "name": "--esp-table-grid-width",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Width of the lines between body cells, from `0` to `0.25rem`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0.0625rem",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.25
+    },
+    {
+      "name": "--esp-table-header-divider-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of the lines between header cells.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-border)"
+    },
+    {
+      "name": "--esp-table-header-divider-style",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Line style between header cells: `solid`, `dashed`, `dotted`, `double` or `none`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "solid",
+      "allowedValues": [
+        "solid",
+        "dashed",
+        "dotted",
+        "double",
+        "none"
+      ]
+    },
+    {
+      "name": "--esp-table-header-divider-width",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Width of the lines between header cells, from `0` to `0.25rem`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0.0625rem",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.25
+    },
+    {
+      "name": "--esp-table-header-separator-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Color of the rule under the header row.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-border)"
+    },
+    {
+      "name": "--esp-table-header-separator-style",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Line style of the rule under the header row: `solid`, `dashed`, `dotted`, `double` or `none`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "solid",
+      "allowedValues": [
+        "solid",
+        "dashed",
+        "dotted",
+        "double",
+        "none"
+      ]
+    },
+    {
+      "name": "--esp-table-header-separator-width",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Width of the rule under the header row, from `0` to `0.5rem`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0.0625rem",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.5
     },
     {
       "name": "--esp-table-shadow",

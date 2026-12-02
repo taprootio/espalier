@@ -1,3 +1,9 @@
+# 7.14.0
+
+Style the frame, body grid, header dividers and header separator of rich-text tables separately.
+
+- Set `--esp-table-border-style` and `--esp-table-border-color` beside `--esp-table-border-width` for the table frame and its stacked row cards, and a width, style and color for each of `--esp-table-grid-*` (lines between body cells), `--esp-table-header-divider-*` (lines between header cells) and `--esp-table-header-separator-*` (the rule under the header row) in theme `componentProperties`, per scheme. Styles are `solid`, `dashed`, `dotted`, `double` or `none`; the frame has no `none`, so set its width to `0` to remove it. Author the colors as a semantic color name or an anchor-and-lightness mapping; a brand hex goes in `anchors`. Espalier emits each property only when a theme sets it, and the site that renders rich-text tables paints them with today's `0.0625rem` solid line in the zone border color as its fallback. Taproot applies them from the Taproot release that adopts 7.14.0; until then, setting them has no effect on Taproot tables.
+
 # 7.13.0
 
 Theme the border width and shadow of rich-text tables.

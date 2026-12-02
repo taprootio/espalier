@@ -2270,8 +2270,52 @@
       "description": "Padding inside the panel area."
     },
     {
+      "name": "--esp-table-border-color",
+      "description": "Color of the table frame and of each stacked row card."
+    },
+    {
+      "name": "--esp-table-border-style",
+      "description": "Line style of the table frame and stacked cards: `solid`, `dashed`, `dotted` or `double`."
+    },
+    {
       "name": "--esp-table-border-width",
       "description": "Border width of rich-text tables' outer frame and of each stacked row card, from `0` to `0.25rem`. Espalier declares it and emits it only when a theme sets it; the consumer that renders tables paints with it and supplies `0.0625rem` as its own fallback."
+    },
+    {
+      "name": "--esp-table-grid-color",
+      "description": "Color of the lines between body cells."
+    },
+    {
+      "name": "--esp-table-grid-style",
+      "description": "Line style between body cells: `solid`, `dashed`, `dotted`, `double` or `none`."
+    },
+    {
+      "name": "--esp-table-grid-width",
+      "description": "Width of the lines between body cells, from `0` to `0.25rem`."
+    },
+    {
+      "name": "--esp-table-header-divider-color",
+      "description": "Color of the lines between header cells."
+    },
+    {
+      "name": "--esp-table-header-divider-style",
+      "description": "Line style between header cells: `solid`, `dashed`, `dotted`, `double` or `none`."
+    },
+    {
+      "name": "--esp-table-header-divider-width",
+      "description": "Width of the lines between header cells, from `0` to `0.25rem`."
+    },
+    {
+      "name": "--esp-table-header-separator-color",
+      "description": "Color of the rule under the header row."
+    },
+    {
+      "name": "--esp-table-header-separator-style",
+      "description": "Line style of the rule under the header row: `solid`, `dashed`, `dotted`, `double` or `none`."
+    },
+    {
+      "name": "--esp-table-header-separator-width",
+      "description": "Width of the rule under the header row, from `0` to `0.5rem`."
     },
     {
       "name": "--esp-table-shadow",

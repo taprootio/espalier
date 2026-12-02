@@ -89,6 +89,17 @@ export type { SchemeEvents } from "../shared/bus-events.js";
  * @cssprop --esp-pre-shadow - Shadow of preformatted blocks. Theme values are `none` or elevation steps `1`, `2` and `3`. Defaults to `none` unless consumer CSS sets a shadow.
  * @cssprop --esp-table-border-width - Border width of rich-text tables' outer frame and of each stacked row card, from `0` to `0.25rem`. Espalier declares it and emits it only when a theme sets it; the consumer that renders tables paints with it and supplies `0.0625rem` as its own fallback.
  * @cssprop --esp-table-shadow - Shadow of rich-text tables' outer frame and of each stacked row card: `none`, `1`, `2` or `3` as a theme elevation step. Espalier declares it and emits it only when a theme sets it; the consumer that renders tables paints with it and supplies `none` as its own fallback.
+ * @cssprop --esp-table-border-style - Line style of the table frame and stacked cards: `solid`, `dashed`, `dotted` or `double`.
+ * @cssprop --esp-table-border-color - Color of the table frame and of each stacked row card.
+ * @cssprop --esp-table-grid-width - Width of the lines between body cells, from `0` to `0.25rem`.
+ * @cssprop --esp-table-grid-style - Line style between body cells: `solid`, `dashed`, `dotted`, `double` or `none`.
+ * @cssprop --esp-table-grid-color - Color of the lines between body cells.
+ * @cssprop --esp-table-header-divider-width - Width of the lines between header cells, from `0` to `0.25rem`.
+ * @cssprop --esp-table-header-divider-style - Line style between header cells: `solid`, `dashed`, `dotted`, `double` or `none`.
+ * @cssprop --esp-table-header-divider-color - Color of the lines between header cells.
+ * @cssprop --esp-table-header-separator-width - Width of the rule under the header row, from `0` to `0.5rem`.
+ * @cssprop --esp-table-header-separator-style - Line style of the rule under the header row: `solid`, `dashed`, `dotted`, `double` or `none`.
+ * @cssprop --esp-table-header-separator-color - Color of the rule under the header row.
  * @cssprop --esp-shadow-1-geometry - Offsets and optional blur of the first elevation step, as `<inline> <block> [<blur>]` in `px`, `rem` or `em`. Defaults to `1px 1px 4px`.
  * @cssprop --esp-shadow-2-geometry - Offsets and optional blur of the second elevation step. Defaults to `0 2px 8px`.
  * @cssprop --esp-shadow-3-geometry - Offsets and optional blur of the third elevation step. Defaults to `0 6px 20px`.
