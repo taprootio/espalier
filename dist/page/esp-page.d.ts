@@ -196,6 +196,14 @@ export interface PageWorkspaceResizeDetail {
  * and right edges of the content surface. On by default; casts into the
  * gutters and is clipped away when the surface fills the viewport, so it
  * only shows above the cap. Set to `none` to remove it.
+ * @cssprop --esp-page-sheet-max-width - Raw hook, not a theme property. In a `contained` `kind="site"` page,
+ * sets the width of the sheet that holds the header, main and footer, centered on the canvas. Unset keeps the
+ * full-width page. The radius and inset below do nothing without it, and below `50em` the sheet is full width.
+ * @cssprop --esp-page-sheet-radius - Corner radius of the sheet, when `--esp-page-sheet-max-width` is set.
+ * Defaults to `0`. A fixed header sits above the sheet and is not rounded.
+ * @cssprop --esp-page-sheet-block-inset - Canvas space above and below the sheet, when
+ * `--esp-page-sheet-max-width` is set. Defaults to `0`. Under a fixed header it adds to the header's reserved
+ * offset. Set `--esp-page-surface-shadow` to lift the sheet, for example `var(--esp-shadow-2)`.
  * @cssprop --esp-page-surface-border - An optional border on the inline
  * edges of the surface, for themes preferring a hairline over a shadow.
  * Defaults to `none` (e.g. `1px solid var(--esp-color-border)`). Combine
@@ -503,6 +511,10 @@ export declare class EspalierPage extends EspalierElementBase {
      * identically to the default full-bleed chrome. Designed for
      * `header-position="normal"` or `"sticky"`; a fixed header cannot be
      * banded to the surface.
+     *
+     * On `kind="site"` it also carries the page sheet: the three
+     * `--esp-page-sheet-*` hooks take effect only together with this
+     * attribute. A fixed header stays full width above the sheet.
      */
     contained: boolean;
     /**

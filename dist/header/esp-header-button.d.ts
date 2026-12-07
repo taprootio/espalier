@@ -33,6 +33,11 @@ import { LitElement } from "lit";
  * </esp-header>
  * ```
  *
+ * A theme's `componentProperties` can set the button's fill, ink, frame, shape and shadow. A theme-authored fill
+ * or shadow shows in tall header chrome, which blanks the default fill and shadow and a raw declaration of
+ * either. A shape or shadow insets the button inside its fixed box, which keeps its width and the header's
+ * height. A closed burger's lines adopt the fitted ink at rest.
+ *
  * The host carries no role of its own. The native `<button>` in its shadow
  * root is the single interactive owner of the action, so `aria-label`,
  * `aria-controls` and `aria-expanded` set on the host are forwarded to it
@@ -45,11 +50,16 @@ import { LitElement } from "lit";
  * `aria-expanded` carry values rather than references and are unaffected.
  *
  * @event {CustomEvent} esp-clicked - Dispatched when the button is clicked. The event bubbles and is composed.
- * @cssprop --esp-header-button-background - The background color of the button. Defaults to `var(--esp-color-layer-3)`.
+ * @cssprop --esp-header-button-background - Button fill, fitted to the color and shown in tall chrome. Defaults to `var(--esp-color-layer-3)`.
+ * @cssprop --esp-header-button-border-color - Frame color on every side. With only a width set, it is `var(--esp-color-border)`.
+ * @cssprop --esp-header-button-border-width - Frame width, from `0` to `0.25rem`. With only a color set, it is `0.0625rem`.
+ * @cssprop --esp-header-button-shape - Shape: `pill`, `theme` or `square`. Sets `--esp-header-button-border-radius`. Defaults to `square`.
+ * @cssprop --esp-header-button-border-radius - Corner radius of the button, from `--esp-header-button-shape`. Defaults to `0`.
+ * @cssprop --esp-header-button-shadow - Shadow of the button as a theme elevation step: `none`, `1`, `2` or `3`. Shows in tall chrome.
  * @cssprop --esp-header-button-background-hover - The background color of the button on hover. Defaults to `var(--esp-color-layer-4)`.
  * @cssprop --esp-header-button-box-shadow - The box shadow of the button. Defaults to `0px 0px 3px 0px var(--esp-color-shadow)`.
- * @cssprop --esp-header-button-border-left - The left border of the button. Defaults to `1px dotted var(--esp-color-border)`.
- * @cssprop --esp-header-button-color - The text and icon color of the button. Defaults to `var(--esp-color-text)`.
+ * @cssprop --esp-header-button-border-left - The left border of the button. Defaults to `1px dotted var(--esp-color-border)`. A border color or width replaces it with a full solid frame.
+ * @cssprop --esp-header-button-color - Icon color, fitted to the fill. A closed burger adopts it. Defaults to `var(--esp-color-text)`.
  * @docPageTitle Header Button
  * @docUrl /components/header/button
  * @menuGroup Navigation

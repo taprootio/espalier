@@ -362,6 +362,40 @@
       "paintOnly": true
     },
     {
+      "name": "--esp-breadcrumb-background",
+      "category": "component",
+      "component": "esp-breadcrumb",
+      "description": "Resting fill of every crumb, which also fits the link and current-page inks. Unset draws none.",
+      "settable": true,
+      "syntax": "color"
+    },
+    {
+      "name": "--esp-breadcrumb-border-color",
+      "category": "component",
+      "component": "esp-breadcrumb",
+      "description": "Border color of every crumb. With only a width set, it is `var(--esp-color-border)`.",
+      "settable": true,
+      "syntax": "color"
+    },
+    {
+      "name": "--esp-breadcrumb-border-radius",
+      "category": "component",
+      "component": "esp-breadcrumb",
+      "description": "Crumb corner radius, from `--esp-breadcrumb-shape`. Defaults to `0`."
+    },
+    {
+      "name": "--esp-breadcrumb-border-width",
+      "category": "component",
+      "component": "esp-breadcrumb",
+      "description": "Crumb border width, from `0` to `0.25rem`. With only a color set, it is `0.0625rem`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.25
+    },
+    {
       "name": "--esp-breadcrumb-color",
       "category": "component",
       "component": "esp-breadcrumb",
@@ -436,12 +470,41 @@
       "max": 6
     },
     {
+      "name": "--esp-breadcrumb-shape",
+      "category": "component",
+      "component": "esp-breadcrumb",
+      "description": "Crumb shape: `pill`, `theme` or `square`. Sets `--esp-breadcrumb-border-radius`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "theme",
+      "allowedValues": [
+        "pill",
+        "theme",
+        "square"
+      ],
+      "paintOnly": true,
+      "derives": {
+        "property": "--esp-breadcrumb-border-radius",
+        "values": {
+          "pill": "999px",
+          "theme": "var(--esp-size-border-radius)",
+          "square": "0"
+        }
+      }
+    },
+    {
       "name": "--esp-button-border-color",
       "category": "component",
       "component": "esp-button",
       "description": "Border color of a filled button, including intent buttons, at rest. Hover and focus lighten it as they lighten the field border. Unset uses `--esp-field-border-color`, then the zone's border color. It does not reach `outline` buttons, which use `--esp-button-outline-border-color`, or `incognito` buttons, which have no border. A raw CSS declaration paints, as `--esp-button-border-width` does.",
       "settable": true,
       "syntax": "color"
+    },
+    {
+      "name": "--esp-button-border-radius",
+      "category": "component",
+      "component": "esp-button",
+      "description": "Corner radius of the button, from `--esp-button-shape`. Defaults to `var(--esp-size-border-radius)`."
     },
     {
       "name": "--esp-button-border-width",
@@ -597,6 +660,29 @@
       "description": "Color of the theme elevation steps in `--esp-button-shadow` and `--esp-button-hover-shadow`, in place of the zone's shadow color. A raw shadow keeps its own color, and the focus glow keeps the zone's shadow color. Unset keeps the zone's shadow color. Takes effect only through a theme's `componentProperties`, which bakes the color into each step; a raw CSS declaration does nothing.",
       "settable": true,
       "syntax": "color"
+    },
+    {
+      "name": "--esp-button-shape",
+      "category": "component",
+      "component": "esp-button",
+      "description": "Button shape: `pill`, `theme` or `square`. Sets `--esp-button-border-radius`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "theme",
+      "allowedValues": [
+        "pill",
+        "theme",
+        "square"
+      ],
+      "paintOnly": true,
+      "derives": {
+        "property": "--esp-button-border-radius",
+        "values": {
+          "pill": "999px",
+          "theme": "var(--esp-size-border-radius)",
+          "square": "0"
+        }
+      }
     },
     {
       "name": "--esp-byline-color",
@@ -1004,6 +1090,14 @@
         },
         {
           "token": "--esp-color-background",
+          "component": "esp-page",
+          "part": "esp-page-surface",
+          "state": "site-sheet",
+          "label": "site sheet paper background",
+          "folder": "page"
+        },
+        {
+          "token": "--esp-color-background",
           "component": "esp-section",
           "part": "esp-section",
           "state": "default",
@@ -1104,6 +1198,14 @@
           "state": "neutral",
           "label": "badge neutral border color",
           "folder": "badge"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-breadcrumb",
+          "part": "crumb",
+          "state": "default",
+          "label": "crumb themed border",
+          "folder": "breadcrumbs"
         },
         {
           "token": "--esp-color-border",
@@ -1367,6 +1469,14 @@
           "part": "header",
           "state": "default",
           "label": "header extended border value",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-header-button",
+          "part": "button",
+          "state": "default",
+          "label": "button themed frame",
           "folder": "header"
         },
         {
@@ -1909,7 +2019,7 @@
       "name": "--esp-color-burger",
       "category": "component",
       "component": "esp-burger",
-      "description": "The color of the burger lines when closed."
+      "description": "The color of the burger lines when closed. Inside a header button it defaults to the `--esp-header-button-color` a theme authored and fitted to the button fill; otherwise it is the text color."
     },
     {
       "name": "--esp-color-burger-hover",
@@ -6343,6 +6453,22 @@
         },
         {
           "token": "--esp-color-text",
+          "component": "esp-burger",
+          "part": "line",
+          "state": "hover",
+          "label": "line frame-hover stroke",
+          "folder": "burger"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-burger",
+          "part": "close-glyph",
+          "state": "open-hover",
+          "label": "close glyph frame-hover stroke",
+          "folder": "burger"
+        },
+        {
+          "token": "--esp-color-text",
           "component": "esp-button",
           "part": "incognito",
           "state": "default",
@@ -8207,7 +8333,10 @@
       "name": "--esp-header-button-background",
       "category": "component",
       "component": "esp-header-button",
-      "description": "The background color of the button. Defaults to `var(--esp-color-layer-3)`."
+      "description": "Button fill, fitted to the color and shown in tall chrome. Defaults to `var(--esp-color-layer-3)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-layer-3)"
     },
     {
       "name": "--esp-header-button-background-hover",
@@ -8216,10 +8345,36 @@
       "description": "The background color of the button on hover. Defaults to `var(--esp-color-layer-4)`."
     },
     {
+      "name": "--esp-header-button-border-color",
+      "category": "component",
+      "component": "esp-header-button",
+      "description": "Frame color on every side. With only a width set, it is `var(--esp-color-border)`.",
+      "settable": true,
+      "syntax": "color"
+    },
+    {
       "name": "--esp-header-button-border-left",
       "category": "component",
       "component": "esp-header-button",
-      "description": "The left border of the button. Defaults to `1px dotted var(--esp-color-border)`."
+      "description": "The left border of the button. Defaults to `1px dotted var(--esp-color-border)`. A border color or width replaces it with a full solid frame."
+    },
+    {
+      "name": "--esp-header-button-border-radius",
+      "category": "component",
+      "component": "esp-header-button",
+      "description": "Corner radius of the button, from `--esp-header-button-shape`. Defaults to `0`."
+    },
+    {
+      "name": "--esp-header-button-border-width",
+      "category": "component",
+      "component": "esp-header-button",
+      "description": "Frame width, from `0` to `0.25rem`. With only a color set, it is `0.0625rem`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.25
     },
     {
       "name": "--esp-header-button-box-shadow",
@@ -8243,7 +8398,12 @@
       "name": "--esp-header-button-color",
       "category": "component",
       "component": "esp-header-button",
-      "description": "The text and icon color of the button. Defaults to `var(--esp-color-text)`."
+      "description": "Icon color, fitted to the fill. A closed burger adopts it. Defaults to `var(--esp-color-text)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-text)",
+      "pairsWith": "--esp-header-button-background",
+      "targetLc": 75
     },
     {
       "name": "--esp-header-button-open-color",
@@ -8256,6 +8416,44 @@
       "category": "component",
       "component": "esp-header",
       "description": "The hover color of the burger button when the menu is open. Defaults to `var(--esp-color-headings-hover)`."
+    },
+    {
+      "name": "--esp-header-button-shadow",
+      "category": "component",
+      "component": "esp-header-button",
+      "description": "Shadow of the button as a theme elevation step: `none`, `1`, `2` or `3`. Shows in tall chrome.",
+      "settable": true,
+      "syntax": "elevation",
+      "allowedValues": [
+        "none",
+        "1",
+        "2",
+        "3"
+      ],
+      "paintOnly": true
+    },
+    {
+      "name": "--esp-header-button-shape",
+      "category": "component",
+      "component": "esp-header-button",
+      "description": "Shape: `pill`, `theme` or `square`. Sets `--esp-header-button-border-radius`. Defaults to `square`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "square",
+      "allowedValues": [
+        "pill",
+        "theme",
+        "square"
+      ],
+      "paintOnly": true,
+      "derives": {
+        "property": "--esp-header-button-border-radius",
+        "values": {
+          "pill": "999px",
+          "theme": "var(--esp-size-border-radius)",
+          "square": "0"
+        }
+      }
     },
     {
       "name": "--esp-header-button-stroke-width",
@@ -8455,6 +8653,39 @@
       "default": "transparent"
     },
     {
+      "name": "--esp-heading-glow-blur",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Blur of the heading glow, from `0` to `2rem`. Defaults to `0.5rem`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0.5rem",
+      "unit": "rem",
+      "min": 0,
+      "max": 2,
+      "paintOnly": true
+    },
+    {
+      "name": "--esp-heading-glow-color",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Glow color for h1 to h4 headings, one soft text shadow. Unset paints none.",
+      "settable": true,
+      "syntax": "color"
+    },
+    {
+      "name": "--esp-heading-glow-opacity",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Strength of the heading glow color, from `0` to `1`. Defaults to `0.6`.",
+      "settable": true,
+      "syntax": "number",
+      "default": "0.6",
+      "min": 0,
+      "max": 1,
+      "paintOnly": true
+    },
+    {
       "name": "--esp-heading-mark-height",
       "category": "component",
       "component": "esp-root",
@@ -8483,7 +8714,16 @@
       "name": "--esp-image-border",
       "category": "component",
       "component": "esp-image",
-      "description": "Border; defaults to `2px solid var(--esp-color-border)` or none in banner mode."
+      "description": "Border; defaults to `2px solid var(--esp-image-border-color)` or none in banner mode. Wins over the color."
+    },
+    {
+      "name": "--esp-image-border-color",
+      "category": "component",
+      "component": "esp-image",
+      "description": "Color of the default frame; banner mode stays borderless. Defaults to `var(--esp-color-border)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-border)"
     },
     {
       "name": "--esp-image-border-radius",
@@ -8519,7 +8759,9 @@
       "name": "--esp-image-overlay-color",
       "category": "component",
       "component": "esp-image",
-      "description": "Overlay text color; defaults to the theme heading color when the banner polarity matches the scheme."
+      "description": "Banner overlay text color, per scheme. Not fitted: the scrim sets legibility. Raw CSS wins.",
+      "settable": true,
+      "syntax": "color"
     },
     {
       "name": "--esp-image-overlay-gap",
@@ -8684,22 +8926,85 @@
       "description": "The background color of the image preview area."
     },
     {
+      "name": "--esp-info-background",
+      "category": "component",
+      "component": "esp-info",
+      "description": "Card fill; the message color is fitted to it. Unset, the intent sets it.",
+      "settable": true,
+      "syntax": "color"
+    },
+    {
+      "name": "--esp-info-border-color",
+      "category": "component",
+      "component": "esp-info",
+      "description": "Frame color and icon strip fill. Unset, the intent sets it.",
+      "settable": true,
+      "syntax": "color"
+    },
+    {
+      "name": "--esp-info-border-style",
+      "category": "component",
+      "component": "esp-info",
+      "description": "Frame style: `solid`, `dashed`, `dotted` or `double`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "solid",
+      "allowedValues": [
+        "solid",
+        "dashed",
+        "dotted",
+        "double"
+      ]
+    },
+    {
+      "name": "--esp-info-border-width",
+      "category": "component",
+      "component": "esp-info",
+      "description": "Frame width, from `0` to `0.25rem`. `double` shows two lines from `0.1875rem`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "1px",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.25
+    },
+    {
+      "name": "--esp-info-color",
+      "category": "component",
+      "component": "esp-info",
+      "description": "Message color, fitted to the card fill. Unset, the intent sets it.",
+      "settable": true,
+      "syntax": "color",
+      "pairsWith": "--esp-info-background",
+      "targetLc": 75
+    },
+    {
       "name": "--esp-info-color-background",
       "category": "component",
       "component": "esp-info",
-      "description": "The background color of the info box."
+      "description": "The background color of the info box. Raw CSS; it wins over `--esp-info-background`."
     },
     {
       "name": "--esp-info-color-border",
       "category": "component",
       "component": "esp-info",
-      "description": "The border color of the info box."
+      "description": "The border color of the info box. Raw CSS; it wins over `--esp-info-border-color`."
     },
     {
       "name": "--esp-info-color-text",
       "category": "component",
       "component": "esp-info",
-      "description": "The text color of the info box"
+      "description": "The text color of the info box. Raw CSS; it wins over `--esp-info-color`."
+    },
+    {
+      "name": "--esp-info-icon-color",
+      "category": "component",
+      "component": "esp-info",
+      "description": "Icon color on the strip, fitted to the border color. Unset keeps the intent's.",
+      "settable": true,
+      "syntax": "color",
+      "pairsWith": "--esp-info-border-color",
+      "targetLc": 60
     },
     {
       "name": "--esp-l-accent",
@@ -9252,6 +9557,24 @@
       "description": "Arrow-key resize step. Defaults to `1rem`."
     },
     {
+      "name": "--esp-page-sheet-block-inset",
+      "category": "component",
+      "component": "esp-page",
+      "description": "Canvas space above and below the sheet, when `--esp-page-sheet-max-width` is set. Defaults to `0`. Under a fixed header it adds to the header's reserved offset. Set `--esp-page-surface-shadow` to lift the sheet, for example `var(--esp-shadow-2)`."
+    },
+    {
+      "name": "--esp-page-sheet-max-width",
+      "category": "component",
+      "component": "esp-page",
+      "description": "Raw hook, not a theme property. In a `contained` `kind=\"site\"` page, sets the width of the sheet that holds the header, main and footer, centered on the canvas. Unset keeps the full-width page. The radius and inset below do nothing without it, and below `50em` the sheet is full width."
+    },
+    {
+      "name": "--esp-page-sheet-radius",
+      "category": "component",
+      "component": "esp-page",
+      "description": "Corner radius of the sheet, when `--esp-page-sheet-max-width` is set. Defaults to `0`. A fixed header sits above the sheet and is not rounded."
+    },
+    {
       "name": "--esp-page-sticky-header-top",
       "category": "component",
       "component": "esp-page",
@@ -9612,6 +9935,17 @@
       "paintOnly": true
     },
     {
+      "name": "--esp-shadow-1-opacity",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Strength of the first elevation step's shadow color, from `0` to `1`. Unset keeps the step as is.",
+      "settable": true,
+      "syntax": "number",
+      "min": 0,
+      "max": 1,
+      "paintOnly": true
+    },
+    {
       "name": "--esp-shadow-2",
       "category": "root-theme",
       "description": ""
@@ -9630,6 +9964,17 @@
       "paintOnly": true
     },
     {
+      "name": "--esp-shadow-2-opacity",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Strength of the second elevation step's shadow color, from `0` to `1`. Unset keeps the step.",
+      "settable": true,
+      "syntax": "number",
+      "min": 0,
+      "max": 1,
+      "paintOnly": true
+    },
+    {
       "name": "--esp-shadow-3",
       "category": "root-theme",
       "description": ""
@@ -9645,6 +9990,17 @@
       "unit": "rem",
       "min": -3,
       "max": 3,
+      "paintOnly": true
+    },
+    {
+      "name": "--esp-shadow-3-opacity",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Strength of the third elevation step's shadow color, from `0` to `1`. Unset keeps the step.",
+      "settable": true,
+      "syntax": "number",
+      "min": 0,
+      "max": 1,
       "paintOnly": true
     },
     {

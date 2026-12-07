@@ -11,6 +11,8 @@ export declare function toneReferenceName(reference: unknown): string | null;
 export declare function isLightnessKey(reference: unknown): reference is LightnessKey;
 /** True for an ordinary record whose entries can be merged by key. */
 export declare function isObjectRecord(value: unknown): value is Record<string, unknown>;
+/** A record built from JSON or an object literal: not an array, `null` or a class instance. */
+export declare function isPlainRecord(value: unknown): value is Record<string, unknown>;
 export declare function isThemeSlug(name: string): boolean;
 export declare function isThemeTone(name: string, tone: unknown): tone is number;
 export declare function isColorSource(value: unknown): value is ColorSource;

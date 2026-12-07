@@ -80,6 +80,8 @@ export type ButtonIconPosition = "left" | "right";
  * @csspart label - The text label, excluding icons and new-tab cues.
  * @cssprop --esp-button-padding - The padding inside the button label and icon areas.
  * @cssprop --esp-button-incognito-padding - The padding for the incognito button style.
+ * @cssprop --esp-button-shape - Button shape: `pill`, `theme` or `square`. Sets `--esp-button-border-radius`.
+ * @cssprop --esp-button-border-radius - Corner radius of the button, from `--esp-button-shape`. Defaults to `var(--esp-size-border-radius)`.
  * @cssprop --esp-button-border-width - The button's border width, from `0` to `0.5rem`. Defaults to `--esp-field-border-width`, then `1px`.
  * @cssprop --esp-button-shadow - The button's resting shadow, drawn as a drop shadow. Set `none`, `1`, `2` or `3` in `componentProperties`, or raw CSS: `none` or `<x> <y> <blur> <color>` with no spread. Defaults to `none`. An `outline` button casts it only on a theme fill (`--esp-button-outline-background`): a drop shadow copies everything painted, so a transparent outline button would print its label twice.
  * @cssprop --esp-button-shadow-color - Color of the theme elevation steps in `--esp-button-shadow` and `--esp-button-hover-shadow`, in place of the zone's shadow color. A raw shadow keeps its own color, and the focus glow keeps the zone's shadow color. Unset keeps the zone's shadow color. Takes effect only through a theme's `componentProperties`, which bakes the color into each step; a raw CSS declaration does nothing.

@@ -1,3 +1,21 @@
+# 7.15.0
+
+Let themes lower contrast targets, tune chroma per context, style more components, shape the site page and request optical sizes.
+
+- Set `contrastTargets` at the theme root or in a context to lower a paired ink's APCA target from its default toward Lc 60: `typeOverline`, `typeCaption`, `typeLabel`, `typeLead`, `text`, `link`, `linkHover` and `dangerText`. A theme only lowers a target, never raises it, and `actionText` is not settable. A lowered ink still holds WCAG 2 AA 4.5:1, so on a mid-tone ground it can land short of the declared Lc, and the fit report and `apca-target-unmet` lint say so. A context's map merges over the root's per token. A lowered row in the fit report carries `apca.targetFrom` (`theme` or `context`). A theme that declares no targets compiles as it did in 7.14.0.
+- Set `chroma` (a `{ min, max }` range per semantic color) in a context. A context's range replaces the root's for that color only, and layered themes merge per color.
+- Set `--esp-info-background`, `--esp-info-color`, `--esp-info-border-color`, `--esp-info-border-width`, `--esp-info-border-style` and `--esp-info-icon-color` for `esp-info` cards, with the text color fitted to an authored fill.
+- Set `--esp-button-shape`, `--esp-breadcrumb-shape` and `--esp-header-button-shape` to `pill`, `theme` or `square`.
+- Set `--esp-breadcrumb-background`, `--esp-breadcrumb-border-color` and `--esp-breadcrumb-border-width` to fill and frame breadcrumbs. The link and current-page inks are fitted to an authored fill.
+- Set `--esp-header-button-background`, `--esp-header-button-color`, `--esp-header-button-border-color`, `--esp-header-button-border-width` and `--esp-header-button-shadow` to frame and fill header buttons. A pill or shadow insets the button but never clips its glyph. An authored fill, frame and shadow survive tall chrome, and the focus ring is checked against the fill and the border. Use shadow elevation 1 or 2 on header buttons: a step-3 shadow can be clipped by the header in a standard header.
+- Set `--esp-image-border-color` and `--esp-image-overlay-color` for an image's frame and banner overlay.
+- Set `--esp-shadow-1-opacity`, `--esp-shadow-2-opacity` and `--esp-shadow-3-opacity` to tune each elevation step's opacity.
+- Set `--esp-heading-glow-color`, `--esp-heading-glow-blur` and `--esp-heading-glow-opacity` to give headings (h1 to h4) a glow. A context can turn it off or back on, and an author's own heading shadow wins when the glow is off.
+- Set `--esp-page-sheet-max-width` on a `contained` `kind="site"` `esp-page` to show its header, main and footer as one centered sheet, with `--esp-page-sheet-radius` for its corners and `--esp-page-sheet-block-inset` for the canvas above and below. These are page properties, not theme properties. The page's background image paints on the sheet itself, and the canvas image shows in the gutters. The sheet is full width below the compact breakpoint, and an open flyout or preview takes the width it needs.
+- Each font in `css/fonts/font-definitions.json` records its variable `axes` (`{ tag, min, max }` per axis, in Google's order) when it has any; static fonts gain nothing. `googleFontStylesheetUrl(family, weight, axes)` takes them and requests a family's whole `opsz` range, so large text uses the optical-size master. Without `axes` the URL is unchanged. Google serves no `opsz` range for Cal Sans, so it is requested weight-only.
+- The theme fit report gains an optional `inks` array on a component property row, listing the further inks fitted to the same fill.
+- Taproot applies these from the Taproot release that adopts 7.15.0; until then, setting them has no effect on Taproot pages.
+
 # 7.14.0
 
 Style the frame, body grid, header dividers and header separator of rich-text tables separately.

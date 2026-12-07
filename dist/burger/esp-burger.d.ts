@@ -7,7 +7,7 @@ import { LitElement } from "lit";
  * <esp-burger></esp-burger>
  * ```
  *
- * @cssprop --esp-color-burger - The color of the burger lines when closed.
+ * @cssprop --esp-color-burger - The color of the burger lines when closed. Inside a header button it defaults to the `--esp-header-button-color` a theme authored and fitted to the button fill; otherwise it is the text color.
  * @cssprop --esp-color-burger-hover - The hover color of the burger lines when closed.
  * @cssprop --esp-color-burger-opened - The color of the burger lines when open.
  * @cssprop --esp-color-burger-opened-hover - The hover color of the burger lines when open.

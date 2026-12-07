@@ -1,10 +1,12 @@
 /** DOM-free theme types, defaults, codec, layering and resolution. */
 import { type DataPalette, type DataRamps, type PartialDataRamps } from "./data-colors.js";
+import { type ContrastTargetSources, type ContrastTargets } from "./token-pairings.js";
 import { type SemanticColorName } from "./semantic-color-names.js";
 export { ANCHOR_SLUG_PATTERN, COLOR_SOURCES, LIGHTNESS_KEYS, isLightnessKey, isObjectRecord, toneReferenceName, } from "./theme-mapping-grammar.js";
 export { isSemanticColorName, semanticToCSS, SEMANTIC_COLOR_NAMES } from "./semantic-color-names.js";
 export type { SemanticColorName } from "./semantic-color-names.js";
 export { TOKEN_PAIRINGS } from "./token-pairings.js";
+export type { ContrastTargetSources, ContrastTargets } from "./token-pairings.js";
 /** A key in the lightness ramp.  Each maps to a perceptual role. */
 export type LightnessKey = "surface" | "raised1" | "raised2" | "raised3" | "raised4" | "accent" | "muted" | "text" | "border" | "ink" | "shadow";
 /** Lightness values (0–1) for every ramp position. */
@@ -220,6 +222,13 @@ export type ThemeContext = ThemeRoles & {
     lightness?: Partial<LightnessMap>;
     tones?: PartialThemeTones;
     semanticMappings?: Partial<SemanticMappings>;
+    /**
+     * Chroma ranges for this zone. A token's range replaces the inherited root range for that token
+     * only (ESP0285).
+     */
+    chroma?: Partial<Record<SemanticColorName, ChromaRange>>;
+    /** APCA targets this zone lowers for paired inks, merged over the root's per token (ESP0285). */
+    contrastTargets?: ContrastTargets;
     /** Component values authored for this context. */
     componentProperties?: ComponentProperties;
 };
@@ -540,6 +549,23 @@ export interface EspalierTheme {
     tones: ThemeTones;
     /** Per-semantic-token chroma min / max. */
     chroma: Record<SemanticColorName, ChromaRange>;
+    /**
+     * Lower APCA targets for paired inks, by token (ESP0285, ADR-030). Each value runs from Lc 60
+     * to the token's default; a theme lowers a target and never raises it, and the fit still holds
+     * WCAG AA 4.5:1. Unset, every target is the default. A context may declare its own.
+     *
+     * @example
+     * ```jsonc
+     * "contrastTargets": { "typeCaption": 60, "link": 60 }
+     * ```
+     */
+    contrastTargets?: ContrastTargets;
+    /**
+     * Where each target in {@link contrastTargets} was declared, on a resolved theme. Derived by
+     * `mergeTheme` and never authored: a zone's compile reads it to say whether the theme or the
+     * context lowered a target.
+     */
+    contrastTargetSources?: ContrastTargetSources;
     /** Maps each semantic token to its color source + lightness. */
     semanticMappings: SemanticMappings;
     /** Component values authored for this scheme. */
@@ -657,6 +683,12 @@ export declare const DEFAULT_DARK_LIGHTNESS: Readonly<LightnessMap>;
 export declare const DEFAULT_SEMANTIC_MAPPINGS: Readonly<SemanticMappings>;
 /** Maximum OKLCH chroma (theoretical ceiling). */
 export declare const MAX_CHROMA = 0.4;
+/**
+ * Whether `value` is a usable chroma band: a plain record with finite `min` ≥ 0 and `max` in
+ * 0–{@link MAX_CHROMA}, `min` ≤ `max`. Validation and the runtime merge agree on this one rule
+ * (ESP0285), so a band `validateTheme` refuses never reaches color derivation.
+ */
+export declare function isValidChromaBand(value: unknown): value is ChromaRange;
 /** Built-in authored stack for body and UI text. */
 export declare const DEFAULT_BODY_FONT_FAMILY = "system-ui, sans-serif";
 /** Built-in authored family for code and monospace text. */
@@ -732,9 +764,14 @@ export declare function explicitMappingTokens(theme: EspalierTheme): Set<Semanti
  *
  * @param defaults The fully-resolved base theme.
  * @param overrides User-supplied partial overrides.
+ * @param options `zone` marks a context compile (ESP0285): the overrides' `chroma` and
+ *   `contrastTargets` are the zone's, so a `text` band does not widen the unbound type inks and
+ *   the targets are recorded as declared by the context.
  * @returns A new fully-resolved {@link EspalierTheme}.
  */
-export declare function mergeTheme(defaults: EspalierTheme, overrides: PartialTheme): EspalierTheme;
+export declare function mergeTheme(defaults: EspalierTheme, overrides: PartialTheme, options?: {
+    zone?: boolean;
+}): EspalierTheme;
 /**
  * Compile a named context over a resolved theme — the exact theme a
  * `context="<name>"` zone renders (ESP0175).
@@ -755,7 +792,7 @@ export declare function resolveContextTheme(theme: EspalierTheme, name: string):
  * and therefore need key-by-key merging instead of wholesale
  * replacement when combining two {@link PartialTheme} objects.
  */
-export declare const NESTED_THEME_KEYS: readonly ["anchors", "angles", "componentProperties", "contexts", "dataPalette", "dataRamps", "intents", "roles", "chroma", "lightness", "tones", "semanticHues", "semanticMappings", "variantChroma"];
+export declare const NESTED_THEME_KEYS: readonly ["anchors", "angles", "componentProperties", "contexts", "contrastTargets", "dataPalette", "dataRamps", "intents", "roles", "chroma", "lightness", "tones", "semanticHues", "semanticMappings", "variantChroma"];
 /**
  * Deep-merge two {@link PartialTheme} objects.
  *

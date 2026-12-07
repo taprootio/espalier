@@ -11,7 +11,7 @@
  * None of these functions touch the DOM or network — they operate
  * entirely on data.
  */
-import type { FontPickerFont } from "../font-picker/font-types.js";
+import type { FontAxis, FontPickerFont } from "../font-picker/font-types.js";
 /**
  * Human-readable labels for the nine standard CSS `font-weight`
  * values (100–900).
@@ -97,10 +97,17 @@ export type RuntimeGoogleFontLinkOptions = {
     owner: string;
     family: string;
     weight?: string;
+    /** Catalog axes for the family; only `opsz` changes the requested stylesheet. */
+    axes?: ReadonlyArray<FontAxis>;
     enabled?: boolean;
 };
-/** Build the canonical Google Fonts CSS2 URL used by roots and pickers. */
-export declare function googleFontStylesheetUrl(family: string, weight?: string): string;
+/**
+ * Build the canonical Google Fonts CSS2 URL used by roots and pickers. A family
+ * whose `axes` include `opsz` also asks for the whole optical-size range, with
+ * axis tags in Google's required order (`opsz` before `wght`). Other axes are an
+ * authored choice, so they are never requested here.
+ */
+export declare function googleFontStylesheetUrl(family: string, weight?: string, axes?: ReadonlyArray<FontAxis>): string;
 /**
  * Create, update, or remove one document-global Google Fonts stylesheet link.
  * The caller owns only its stable key, so unrelated roots and picker instances

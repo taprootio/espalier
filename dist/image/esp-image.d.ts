@@ -358,7 +358,8 @@ export { parseImageRatio };
  * @csspart scrim - The decorative legibility layer.
  * @csspart texture - The procedural and consumer-supplied texture layers.
  * @csspart overlay - The positioned semantic overlay region.
- * @cssprop --esp-image-border - Border; defaults to `2px solid var(--esp-color-border)` or none in banner mode.
+ * @cssprop --esp-image-border - Border; defaults to `2px solid var(--esp-image-border-color)` or none in banner mode. Wins over the color.
+ * @cssprop --esp-image-border-color - Color of the default frame; banner mode stays borderless. Defaults to `var(--esp-color-border)`.
  * @cssprop --esp-image-border-radius - Corner radius; defaults to `var(--esp-size-border-radius)` or zero in banner mode.
  * @cssprop --esp-image-object-position - Final object-position override.
  * @cssprop --esp-image-compact-width - Component-width threshold; defaults to `40rem`.
@@ -385,7 +386,7 @@ export { parseImageRatio };
  * @cssprop --esp-image-banner-block-size - A soft height target for a banner: it replaces the ratio as the banner height (viewport-fill banners), and copy that would not fit grows the banner past it. In the compact band it sizes only the image box. Unlike `block-size`, it never clips copy. Defaults to none.
  * @cssprop --esp-image-static-ratio - Read only by the static `banner-static.css` stylesheet before upgrade: the `ratio` value, e.g. `3 / 1`. A server sets it inline beside the attribute.
  * @cssprop --esp-image-static-compact-ratio - Read only by the static `banner-static.css` stylesheet before upgrade: the `compact-ratio` value, if any.
- * @cssprop --esp-image-overlay-color - Overlay text color; defaults to the theme heading color when the banner polarity matches the scheme.
+ * @cssprop --esp-image-overlay-color - Banner overlay text color, per scheme. Not fitted: the scrim sets legibility. Raw CSS wins.
  * @cssprop --esp-image-overlay-text-shadow - Overlay text shadow; defaults to a soft polarity-matched halo. Set to `none` to disable.
  * @docPageTitle Image
  * @docUrl /components/image

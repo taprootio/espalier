@@ -75,6 +75,9 @@ export type { SchemeEvents } from "../shared/bus-events.js";
  * @cssprop --esp-heading-2-mark-color - Color of a text-decoration mark beneath native light-DOM h2 headings. Unset by default. Theme `componentProperties` only; a raw CSS declaration paints nothing.
  * @cssprop --esp-heading-3-mark-color - Color of a text-decoration mark beneath native light-DOM h3 headings. Unset by default. Theme `componentProperties` only; a raw CSS declaration paints nothing.
  * @cssprop --esp-heading-4-mark-color - Color of a text-decoration mark beneath native light-DOM h4 headings. Unset by default. Theme `componentProperties` only; a raw CSS declaration paints nothing.
+ * @cssprop --esp-heading-glow-color - Glow color for h1 to h4 headings, one soft text shadow. Unset paints none.
+ * @cssprop --esp-heading-glow-blur - Blur of the heading glow, from `0` to `2rem`. Defaults to `0.5rem`.
+ * @cssprop --esp-heading-glow-opacity - Strength of the heading glow color, from `0` to `1`. Defaults to `0.6`.
  * @cssprop --esp-heading-mark-height - Thickness of the heading mark, from `0` (no visible mark) through thin underlines to `0.6em` (a highlighter). Defaults to `0.35em`.
  * @cssprop --esp-ordered-list-marker-style - Numbering style of native light-DOM ordered lists: `decimal`, `decimal-leading-zero`, `lower-alpha`, `upper-alpha`, `lower-roman` or `upper-roman`. Defaults to `decimal`.
  * @cssprop --esp-list-marker-color - Color of list bullets and numbers. Defaults to the list item's text color.
@@ -103,6 +106,9 @@ export type { SchemeEvents } from "../shared/bus-events.js";
  * @cssprop --esp-shadow-1-geometry - Offsets and optional blur of the first elevation step, as `<inline> <block> [<blur>]` in `px`, `rem` or `em`. Defaults to `1px 1px 4px`.
  * @cssprop --esp-shadow-2-geometry - Offsets and optional blur of the second elevation step. Defaults to `0 2px 8px`.
  * @cssprop --esp-shadow-3-geometry - Offsets and optional blur of the third elevation step. Defaults to `0 6px 20px`.
+ * @cssprop --esp-shadow-1-opacity - Strength of the first elevation step's shadow color, from `0` to `1`. Unset keeps the step as is.
+ * @cssprop --esp-shadow-2-opacity - Strength of the second elevation step's shadow color, from `0` to `1`. Unset keeps the step.
+ * @cssprop --esp-shadow-3-opacity - Strength of the third elevation step's shadow color, from `0` to `1`. Unset keeps the step.
  * @cssprop --esp-font-brand - Consumer-authored brand family. Emitted only when configured; brand recipes otherwise fall back through headings to `--esp-font-body`.
  * @cssprop --esp-font-menu - Consumer-authored navigation family. Emitted only when configured; menu items otherwise fall back to `--esp-font-body`, never to headings.
  * @cssprop --esp-font-weight-menu - Font weight for horizontal navigation menu items. Defaults to `bold`.

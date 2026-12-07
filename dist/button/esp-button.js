@@ -52,7 +52,8 @@ var s=function(c,e,r,n){var l=arguments.length,o=l<3?e:n===null?n=Object.getOwnP
           </div>
         `}};t.styles=[...v.styles,A,f`
       :host {
-        --_esp-button-radius: var(--esp-size-border-radius);
+        
+        --_esp-button-radius: var(--esp-button-border-radius, var(--esp-size-border-radius));
       }
 
       :host([collapsed]) {

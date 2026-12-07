@@ -1,30 +1,50 @@
-var a=function(i,e,r,n){var s=arguments.length,o=s<3?e:n===null?n=Object.getOwnPropertyDescriptor(e,r):n,l;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")o=Reflect.decorate(i,e,r,n);else for(var c=i.length-1;c>=0;c--)(l=i[c])&&(o=(s<3?l(o):s>3?l(e,r,o):l(e,r))||o);return s>3&&o&&Object.defineProperty(e,r,o),o};import{LitElement as h,css as u,html as b,nothing as p}from"lit";import{customElement as v,eventOptions as m,property as d}from"lit/decorators.js";import{ref as f}from"lit/directives/ref.js";import{getIconHrefForHost as g}from"../shared/intent-values.js";import{SlottedIconController as x}from"../shared/slotted-icon-controller.js";import{renderSpriteIcon as S}from"../shared/svgs/render-sprite-icon.js";import{DocumentSpriteController as y}from"../shared/document-sprite.js";import{ESP_EVENTS as E}from"../shared/events.js";import{insetNavigationFocusOutline as w}from"../menu/navigation-focus-outline.js";let t=class extends h{constructor(){super(),this.iconSlot=new x(this),this.ariaLabel=null,this.ariaControls=null,this.ariaExpanded=null,this.icon="",new y(this)}handleClick(e){this.dispatchEvent(new CustomEvent(E.CLICKED,{detail:{},bubbles:!0,composed:!0}))}render(){const e=g(this.icon,this),r=this.iconSlot.hasSlottedIcon(":scope > *");return b`<button
+var a=function(s,e,o,n){var i=arguments.length,r=i<3?e:n===null?n=Object.getOwnPropertyDescriptor(e,o):n,h;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")r=Reflect.decorate(s,e,o,n);else for(var p=s.length-1;p>=0;p--)(h=s[p])&&(r=(i<3?h(r):i>3?h(e,o,r):h(e,o))||r);return i>3&&r&&Object.defineProperty(e,o,r),r};import{LitElement as u,css as c,html as b,nothing as d}from"lit";import{customElement as v,eventOptions as m,property as l}from"lit/decorators.js";import{ref as f}from"lit/directives/ref.js";import{getIconHrefForHost as g}from"../shared/intent-values.js";import{SlottedIconController as x}from"../shared/slotted-icon-controller.js";import{renderSpriteIcon as w}from"../shared/svgs/render-sprite-icon.js";import{DocumentSpriteController as _}from"../shared/document-sprite.js";import{ESP_EVENTS as S}from"../shared/events.js";import{insetNavigationFocusOutline as k}from"../menu/navigation-focus-outline.js";let t=class extends u{constructor(){super(),this.iconSlot=new x(this),this.ariaLabel=null,this.ariaControls=null,this.ariaExpanded=null,this.icon="",new _(this)}handleClick(e){this.dispatchEvent(new CustomEvent(S.CLICKED,{detail:{},bubbles:!0,composed:!0}))}render(){const e=g(this.icon,this),o=this.iconSlot.hasSlottedIcon(":scope > *");return b`<button
       @click=${this.handleClick}
-      aria-label=${this.ariaLabel??p}
-      aria-controls=${this.ariaControls??p}
-      aria-expanded=${this.ariaExpanded??p}
+      aria-label=${this.ariaLabel??d}
+      aria-controls=${this.ariaControls??d}
+      aria-expanded=${this.ariaExpanded??d}
     >
       <slot ${f(this.iconSlot.slotRef)} @slotchange=${this.iconSlot.handleSlotChange}></slot>
-      ${!r&&e?S(e):p}
-    </button>`}};t.styles=u`
+      ${!o&&e?w(e):d}
+    </button>`}};t.styles=c`
     :host {
       position: relative;
       display: block;
+      box-sizing: border-box;
       height: var(--esp-header-height, calc(4.5 * var(--esp-size-small)));
       overflow: hidden;
+      
+      
+      --_esp-header-button-inset: min(
+        var(--_esp-header-button-shape-on, var(--_esp-header-button-shadow-on)) var(--esp-size-small),
+        max(0px, calc((0.85 * var(--esp-header-height, calc(4.5 * var(--esp-size-small))) - var(--esp-size-medium) - 2 * var(--esp-header-button-border-width, 0.0625rem)) / 2))
+      );
+      padding: var(--_esp-header-button-inset, 0px);
+      
+      --_esp-header-button-burger-ink: var(--_esp-header-button-ink-on) var(--esp-header-button-color, transparent);
     }
 
     button {
+      
+      --_esp-header-button-frame: var(--_esp-header-button-border-color-on, var(--_esp-header-button-border-width-on))
+        var(--esp-header-button-border-width, 0.0625rem) solid var(--esp-header-button-border-color, var(--esp-color-border));
       box-sizing: border-box;
       display: grid;
       background: var(--_esp-header-button-background, var(--esp-header-button-background, var(--esp-color-layer-3)));
-      box-shadow: var(--_esp-header-button-box-shadow, var(--esp-header-button-box-shadow, 0px 0px 3px 0px var(--esp-color-shadow)));
-      width: calc(0.85 * var(--esp-header-height, calc(4.5 * var(--esp-size-small))));
-      height: var(--esp-header-height, calc(4.5 * var(--esp-size-small)));
+      box-shadow: var(
+        --_esp-header-button-box-shadow,
+        var(--esp-header-button-box-shadow, var(--esp-header-button-shadow, 0px 0px 3px 0px var(--esp-color-shadow)))
+      );
+      width: calc(0.85 * var(--esp-header-height, calc(4.5 * var(--esp-size-small))) - 2 * var(--_esp-header-button-inset, 0px));
+      height: calc(var(--esp-header-height, calc(4.5 * var(--esp-size-small))) - 2 * var(--_esp-header-button-inset, 0px));
       overflow: hidden;
       place-content: center;
-      border: none;
-      border-left: var(--_esp-header-button-border-left, var(--esp-header-button-border-left, 1px dotted var(--esp-color-border)));
+      border: var(--_esp-header-button-frame, none);
+      border-radius: var(--esp-header-button-border-radius, 0);
+      border-left: var(
+        --_esp-header-button-frame,
+        var(--_esp-header-button-border-left, var(--esp-header-button-border-left, 1px dotted var(--esp-color-border)))
+      );
       cursor: pointer;
       transition:
         background-color 0.5s ease,
@@ -38,11 +58,13 @@ var a=function(i,e,r,n){var s=arguments.length,o=s<3?e:n===null?n=Object.getOwnP
       }
 
       &:focus-visible {
-        ${w}
+        ${k}
       }
 
       &:hover {
+        
+        --_esp-header-button-hovered: ;
         background: var(--_esp-header-button-background-hover, var(--esp-header-button-background-hover, var(--esp-color-layer-4)));
       }
     }
-  `,a([d({attribute:"aria-label",type:String})],t.prototype,"ariaLabel",void 0),a([d({attribute:"aria-controls",type:String})],t.prototype,"ariaControls",void 0),a([d({attribute:"aria-expanded",type:String})],t.prototype,"ariaExpanded",void 0),a([d({type:String})],t.prototype,"icon",void 0),a([m({capture:!1,passive:!0})],t.prototype,"handleClick",null),t=a([v("esp-header-button")],t);export{t as EspalierHeaderButton};
+  `,a([l({attribute:"aria-label",type:String})],t.prototype,"ariaLabel",void 0),a([l({attribute:"aria-controls",type:String})],t.prototype,"ariaControls",void 0),a([l({attribute:"aria-expanded",type:String})],t.prototype,"ariaExpanded",void 0),a([l({type:String})],t.prototype,"icon",void 0),a([m({capture:!1,passive:!0})],t.prototype,"handleClick",null),t=a([v("esp-header-button")],t);export{t as EspalierHeaderButton};

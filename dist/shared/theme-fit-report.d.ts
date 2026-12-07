@@ -57,8 +57,13 @@ export interface ThemeFitApcaAction {
     from: string;
     /** The emitted value. */
     to: string;
-    /** The minimum |Lc| the pairing requires. */
+    /** The minimum |Lc| the pairing requires: the declared target when the theme lowered it. */
     targetLc: number;
+    /**
+     * Who lowered `targetLc` below its table default. Present only for a lowered target, so a
+     * report for a theme that declares none is unchanged (ESP0285).
+     */
+    targetFrom?: "theme" | "context";
     /** The semantic token supplying the background. */
     against: SemanticColorName;
     /** That background's value. */
@@ -172,6 +177,8 @@ export interface ThemeFitComponentProperty {
     targetLc?: number;
     /** On a fill with a fitted label ink, that ink and its contrast on the fill. */
     ink?: ThemeFitComponentInk;
+    /** Further inks fitted to the same fill, after `ink` (the breadcrumb's current-page crumb, ESP0286). */
+    inks?: ThemeFitComponentInk[];
 }
 /**
  * A theme's fit report — the stable JSON shape the docs site renders.
@@ -274,7 +281,7 @@ export interface ThemeFitDataPaletteLint {
     message: string;
 }
 /** Runtime validation/comparison vocabulary used by the exported field descriptors. */
-export type ThemeFitFieldKind = "anchor" | "anchor-record" | "apca" | "boolean" | "component-apca" | "component-ink" | "component-property-array" | "component-property-name" | "component-property-value" | "contrast-ground" | "data-palette-record" | "explicit" | "fit-lint-id" | "fit-lint-token-array" | "lint-array" | "message" | "number" | "optional-token-array" | "paint-record" | "pairing" | "palette-lint-id" | "palette-lint-record" | "report-array" | "scheme" | "semantic" | "semantic-array" | "series-pair" | "simulation" | "string" | "string-array" | "token-array" | "warning";
+export type ThemeFitFieldKind = "anchor" | "anchor-record" | "apca" | "boolean" | "component-apca" | "component-ink" | "component-ink-array" | "component-property-array" | "component-property-name" | "component-property-value" | "contrast-ground" | "data-palette-record" | "explicit" | "fit-lint-id" | "fit-lint-token-array" | "lint-array" | "message" | "number" | "optional-token-array" | "paint-record" | "pairing" | "palette-lint-id" | "palette-lint-record" | "report-array" | "scheme" | "semantic" | "semantic-array" | "series-pair" | "simulation" | "string" | "string-array" | "target-origin" | "token-array" | "warning";
 /** One runtime field descriptor used by fit-suite validation and comparison. */
 export interface ThemeFitFieldDescriptor<Field extends PropertyKey = PropertyKey> {
     readonly field: Field;
@@ -290,6 +297,8 @@ export declare const THEME_FIT_DATA_PALETTE_LINT_IDS: readonly ThemeFitDataPalet
 export declare const THEME_FIT_EXPLICIT_VALUES: readonly NonNullable<ThemeFitToken["explicit"]>[];
 /** Every stable role-paired-ink provenance value. */
 export declare const THEME_FIT_PAIRING_VALUES: readonly NonNullable<ThemeFitToken["pairing"]>[];
+/** Every stable declared-target origin. */
+export declare const THEME_FIT_TARGET_ORIGIN_VALUES: readonly NonNullable<ThemeFitApcaAction["targetFrom"]>[];
 type ThemeFitLintSeverity = ThemeFitLint["severity"] | ThemeFitDataPaletteLint["severity"];
 /** Every stable fit-suite lint severity. */
 export declare const THEME_FIT_LINT_SEVERITIES: readonly ThemeFitLintSeverity[];

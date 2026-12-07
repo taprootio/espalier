@@ -6,6 +6,7 @@ export type DestroyEspalierInfo = {
 /**
  * Shows an informational or status message.
  *
+ * The card's colors come from its intent unless a theme's `componentProperties` or raw CSS sets them.
  * A field fills one layer above the surface it sits on.
  *
  * ```html
@@ -24,12 +25,18 @@ export type DestroyEspalierInfo = {
  * </esp-info>
  * ```
  *
+ * @cssprop --esp-info-background - Card fill; the message color is fitted to it. Unset, the intent sets it.
+ * @cssprop --esp-info-color - Message color, fitted to the card fill. Unset, the intent sets it.
+ * @cssprop --esp-info-border-color - Frame color and icon strip fill. Unset, the intent sets it.
+ * @cssprop --esp-info-border-width - Frame width, from `0` to `0.25rem`. `double` shows two lines from `0.1875rem`.
+ * @cssprop --esp-info-border-style - Frame style: `solid`, `dashed`, `dotted` or `double`.
+ * @cssprop --esp-info-icon-color - Icon color on the strip, fitted to the border color. Unset keeps the intent's.
  * @cssprop --esp-info-color-border - The border color of the
- * info box.
+ * info box. Raw CSS; it wins over `--esp-info-border-color`.
  * @cssprop --esp-info-color-background - The background color
- * of the info box.
+ * of the info box. Raw CSS; it wins over `--esp-info-background`.
  * @cssprop --esp-info-color-text - The text color of the info
- * box
+ * box. Raw CSS; it wins over `--esp-info-color`.
  *
  * ```html
  * <style>

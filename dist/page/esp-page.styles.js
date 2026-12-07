@@ -1,4 +1,115 @@
-import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as i}from"../shared/esp-element-base.js";import{COMPACT_VIEWPORT_MEDIA_QUERY as t}from"../shared/responsive.js";const n=[...i.styles,a`
+import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"../shared/esp-element-base.js";import{COMPACT_VIEWPORT_MEDIA_QUERY as t}from"../shared/responsive.js";const n=a`
+  @media not ${e(t)} {
+    :host([kind="site"][contained][data-sheet-active]) {
+      --_esp-page-sheet-radius: var(--esp-page-sheet-radius, 0px);
+      --_esp-page-sheet-inset: var(--esp-page-sheet-block-inset, 0px);
+      --_esp-page-main-track: minmax(0, calc(var(--esp-page-sheet-max-width, 100%) - var(--_esp-page-sheet-side-width, 0px)));
+      --_esp-page-gutter-left: 1fr;
+      --_esp-page-gutter-right: 1fr;
+    }
+
+    
+    :host([kind="site"][contained][data-sheet-active][flyout-open]),
+    :host([kind="site"][contained][data-sheet-active][preview-reclaiming]) {
+      --_esp-page-main-track: minmax(var(--_esp-page-main-min-width), 1fr);
+      --_esp-page-gutter-left: 0fr;
+      --_esp-page-gutter-right: 0fr;
+    }
+
+    
+    :host([kind="site"][contained][data-sheet-active]) .esp-page {
+      box-sizing: border-box;
+      padding-block: var(--_esp-page-sheet-inset);
+    }
+
+    
+    :host([kind="site"][contained][data-sheet-active]) .esp-page > .esp-page-canvas--left {
+      grid-column: full;
+      margin-block: calc(-1 * var(--_esp-page-sheet-inset));
+    }
+
+    :host([kind="site"][contained][data-sheet-active]) .esp-page > .esp-page-canvas--right {
+      display: none;
+    }
+
+    
+    :host([kind="site"][contained][data-sheet-active]) .esp-page.fixed-header > .esp-page-canvas--left {
+      margin-block: calc(var(--_esp-page-fixed-header-offset) - var(--_esp-page-sheet-inset)) calc(-1 * var(--_esp-page-sheet-inset));
+    }
+
+    
+    :host([kind="site"][contained][data-sheet-active]) .esp-page > .esp-page-surface {
+      background: var(--esp-page-main-background, var(--esp-page-background, var(--esp-color-background)));
+      border-radius: var(--_esp-page-sheet-radius);
+    }
+
+    
+    :host([kind="site"][contained][data-sheet-active]) .esp-page:before {
+      display: none;
+    }
+
+    :host([kind="site"][contained][data-sheet-active]) .esp-page > .esp-page-surface {
+      position: relative;
+    }
+
+    :host([kind="site"][contained][data-sheet-active]) .esp-page > .esp-page-surface:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: var(--esp-page-background-image-opacity, 1);
+      background-image: var(--esp-page-background-image, none);
+    }
+
+    :host([kind="site"][contained][data-sheet-active]) .esp-page > div.esp-page-main {
+      background: transparent;
+    }
+
+    
+    :host([kind="site"][contained][data-sheet-active]) .esp-page:not(.fixed-header) > div.esp-page-top {
+      clip-path: inset(0 0 -100vh 0 round var(--_esp-page-sheet-radius) var(--_esp-page-sheet-radius) 0 0);
+    }
+
+    
+    :host([kind="site"][contained][data-sheet-active]:not([descendant-flyout-overlay-open])) .esp-page > div.esp-page-main {
+      --_esp-sheet-clip-top: -100vh;
+      --_esp-sheet-clip-bottom: -100vh;
+      --_esp-sheet-top-radius: 0px;
+      --_esp-sheet-bottom-radius: 0px;
+    }
+
+    :host([kind="site"][contained][data-sheet-active]:not([descendant-flyout-overlay-open])) .esp-page.fixed-header > div.esp-page-main,
+    :host([kind="site"][contained][data-sheet-active][data-sheet-no-header]:not([descendant-flyout-overlay-open])) .esp-page > div.esp-page-main {
+      --_esp-sheet-clip-top: 0px;
+      --_esp-sheet-top-radius: var(--_esp-page-sheet-radius);
+    }
+
+    :host([kind="site"][contained][data-sheet-active][data-sheet-no-footer]:not([descendant-flyout-overlay-open])) .esp-page > div.esp-page-main {
+      --_esp-sheet-clip-bottom: 0px;
+      --_esp-sheet-bottom-radius: var(--_esp-page-sheet-radius);
+    }
+
+    :host([kind="site"][contained][data-sheet-active]:not([descendant-flyout-overlay-open])) .esp-page.fixed-header > div.esp-page-main,
+    :host([kind="site"][contained][data-sheet-active][data-sheet-no-header]:not([descendant-flyout-overlay-open])) .esp-page > div.esp-page-main,
+    :host([kind="site"][contained][data-sheet-active][data-sheet-no-footer]:not([descendant-flyout-overlay-open])) .esp-page > div.esp-page-main {
+      clip-path: inset(
+        var(--_esp-sheet-clip-top) 0 var(--_esp-sheet-clip-bottom) 0 round var(--_esp-sheet-top-radius)
+          var(--_esp-sheet-top-radius) var(--_esp-sheet-bottom-radius) var(--_esp-sheet-bottom-radius)
+      );
+    }
+
+    :host([kind="site"][contained][data-sheet-active]) .esp-page > div.esp-page-footer {
+      clip-path: inset(-100vh 0 0 0 round 0 0 var(--_esp-page-sheet-radius) var(--_esp-page-sheet-radius));
+    }
+  }
+
+  @media ${e(t)} {
+    
+    :host([kind="site"][contained][data-sheet-active]) .esp-page > .esp-page-surface {
+      box-shadow: none;
+    }
+  }
+`,p=[...s.styles,a`
     :host {
       --_esp-surface-layer: initial;
       --_esp-page-resolved-max-width: var(--esp-page-main-max-width, 1536px);
@@ -520,6 +631,7 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as i}from"..
       > .esp-page-main-min-width-probe,
       > .esp-page-main-configured-max-width-probe,
       > .esp-page-main-max-width-probe,
+      > .esp-page-sheet-width-probe,
       > .esp-page-resize-step-probe,
       > .esp-page-resize-large-step-probe {
         position: absolute;
@@ -539,6 +651,10 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as i}from"..
 
       > .esp-page-preview-default-width-probe {
         inline-size: var(--esp-page-preview-default-width, 0px);
+      }
+
+      > .esp-page-sheet-width-probe {
+        inline-size: var(--esp-page-sheet-max-width, 0px);
       }
 
       > .esp-page-flyout-min-width-probe {
@@ -760,4 +876,4 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as i}from"..
         transition: none;
       }
     }
-  `];export{n as pageStyles};
+  `];export{n as pageSheetStyles,p as pageStyles};

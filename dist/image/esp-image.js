@@ -74,7 +74,7 @@ var n=function(d,e,t,r){var a=arguments.length,i=a<3?e:r===null?r=Object.getOwnP
         aspect-ratio: var(--_esp-image-aspect-ratio, auto);
         border: var(
           --esp-image-border,
-          var(--_esp-image-border-default, 2px solid var(--esp-color-border))
+          var(--_esp-image-border-default, 2px solid var(--esp-image-border-color, var(--esp-color-border)))
         );
         box-sizing: border-box;
         border-radius: var(

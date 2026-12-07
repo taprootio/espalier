@@ -4,6 +4,12 @@
  * code so `shared/font-helpers` and `shared/font-stacks` can consume it
  * without importing the component.
  */
+/** One variable axis a family supports, tagged as Google spells it (`opsz`, `wght`, `SOFT`). */
+export type FontAxis = {
+    tag: string;
+    min: number;
+    max: number;
+};
 export type GoogleFont = {
     family: string;
     variants: string[];
@@ -13,6 +19,8 @@ export type GoogleFont = {
     files?: Record<string, string>;
     category: FontCategory;
     kind: string;
+    /** Present only for variable families; recorded by the catalog builder from `METADATA.pb`. */
+    axes?: ReadonlyArray<FontAxis>;
 };
 export type FontCategory = "serif" | "sans-serif" | "display" | "handwriting" | "monospace" | "not-display";
 /**

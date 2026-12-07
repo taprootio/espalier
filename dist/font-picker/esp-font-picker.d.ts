@@ -5,7 +5,7 @@ import { type EspalierFormField } from "../form-item/esp-form-item.js";
 import { type PropertyValues } from "lit";
 import { type FontCategory, type FontPickerFont, type FontSource, type GoogleFont } from "./font-types.js";
 import type { EspalierRoot } from "../root/esp-root.js";
-export { DEVICE_DEFAULT_WEIGHTS, SYSTEM_TEXT_WEIGHTS, WEB_SAFE_FONTS, type FontCategory, type FontPickerFont, type FontPickerValueChangedDetail, type FontSource, type GoogleFont, type WebSafeCategory, type WebSafeFont, } from "./font-types.js";
+export { DEVICE_DEFAULT_WEIGHTS, SYSTEM_TEXT_WEIGHTS, WEB_SAFE_FONTS, type FontAxis, type FontCategory, type FontPickerFont, type FontPickerValueChangedDetail, type FontSource, type GoogleFont, type WebSafeCategory, type WebSafeFont, } from "./font-types.js";
 /**
  * Load the catalog configured on `root`. With no argument, use the first
  * light-DOM root. Callers sharing a catalog URL share its request and result.
