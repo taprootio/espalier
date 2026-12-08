@@ -8,6 +8,11 @@ export interface PaintColor {
 }
 /** Parse absolute CSS paint, retaining its declared alpha. */
 export declare function parsePaintColor(value: string): PaintColor | null;
+/**
+ * Serialize a color without rounding, so `parsePaintColor` gives back the channels a ratio was measured
+ * on. A ground is reported this way so a tool can show or re-measure it exactly (ESP0290).
+ */
+export declare function formatPaintColor({ r, g, b, alpha }: PaintColor): string;
 /** Change the lightness channel of a relative OKLCH color. */
 export declare function derivePaintLightness(value: string | undefined, lightness: (original: number) => number): PaintColor | null;
 /** Composite foreground over background using CSS source-over alpha. */

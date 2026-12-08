@@ -33,6 +33,10 @@ import { LitElement } from "lit";
  * </esp-header>
  * ```
  *
+ * The header's own theme toggle and menu button can be drawn plain with `--esp-header-theme-toggle-style` and
+ * `--esp-header-menu-button-style`: a bare icon with no fill, frame or shadow, in a box of at least `2.75rem`.
+ * The header passes a private marker to those two controls only, so a button you slot into `buttons` stays framed.
+ *
  * A theme's `componentProperties` can set the button's fill, ink, frame, shape and shadow. A theme-authored fill
  * or shadow shows in tall header chrome, which blanks the default fill and shadow and a raw declaration of
  * either. A shape or shadow insets the button inside its fixed box, which keeps its width and the header's

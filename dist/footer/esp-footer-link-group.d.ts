@@ -16,6 +16,16 @@ import { EspalierElementBase } from "../shared/esp-element-base.js";
  * Set inline-align, block-align or text-align for a local override, adding
  * -wrapped or -stacked for narrower profiles. Unset values inherit footer
  * context; a nested group can override its column without changing its tracks.
+ * Set `layout="inline"` to lay the links out as one wrapping row instead of a column:
+ *
+ * ```html
+ * <esp-footer-link-group layout="inline" heading="Legal">
+ *   <a href="/terms">Terms</a>
+ *   <a href="/privacy">Privacy</a>
+ *   <a href="/accessibility">Accessibility</a>
+ * </esp-footer-link-group>
+ * ```
+ *
  * See [footer reference](/components/footer/) for sparse inheritance,
  * logical placement and caller-owned content hooks.
  *
@@ -68,6 +78,11 @@ export declare class EspalierFooterLinkGroup extends EspalierElementBase {
      * “Footer links” without rendering an empty heading.
      */
     heading: string;
+    /**
+     * How the links lie: `stack` (default) is a column and `inline` is a row that wraps. An unrecognized value
+     * behaves as `stack`. It is unrelated to `esp-footer`'s observed `layout` (wide, wrapped, stacked).
+     */
+    layout: "stack" | "inline";
     protected render(): import("lit-html").TemplateResult<1>;
     static styles: import("lit").CSSResult[];
 }

@@ -25,6 +25,10 @@ export interface PageWorkspaceResizeDetail {
 /**
  * Arranges a page's header, navigation, main content, and footer.
  *
+ * Paint order, back to front: the page background and its image, the canvas gutters, the surface, the
+ * `decoration` slot, then main and the asides, the footer region and the header. In a `contained`
+ * `kind="site"` sheet the page image paints on the sheet and the decoration layer is full width above it.
+ *
  * @slot header - Global navigation content (typically an `esp-header`).
  *
  * ```html
@@ -94,6 +98,25 @@ export interface PageWorkspaceResizeDetail {
  * @slot footer - Content to place in the footer. Slot `esp-footer` directly
  * to receive the page's surface-alignment custom-property contract. A wrapper
  * can preserve landmark semantics but does not receive that direct contract.
+ * @slot decoration - Decorative artwork painted between the page background and the page content, such as
+ * margin ornaments that bleed past the content column. It is never content: the layer is `aria-hidden` and
+ * `inert` (slotted elements leave the tab order), ignores pointer events and is hidden under
+ * `forced-colors: active`. The layer spans the whole page, from the top of the main row to the bottom, and clips its children, so slotted content never
+ * changes the page's size or causes scroll. Position slotted elements yourself against the layer: a child at
+ * `top: 0` starts at the top of main, which clears the header at default clearance only: a fixed header taller
+ * than its reserved offset, or a sticky header with a positive `--esp-page-sticky-header-top`, can overlap the art
+ * before any scrolling. The layer scrolls with main, so a sticky or fixed header can cover art
+ * once the page scrolls. A header whose `--esp-page-header-z-index` is `2` or lower paints under it. In a
+ * `kind="site"` sheet the layer is full width and paints above the sheet's paper, so art can cross the sheet
+ * edge into the canvas.
+ *
+ * ```html
+ * <esp-page kind="site">
+ *   <div slot="decoration" style="position: absolute; top: 4rem; left: -3rem; width: 8rem; height: 8rem;
+ *     border-radius: 50%; background: var(--esp-color-layer-2);"></div>
+ *   <section>Page content</section>
+ * </esp-page>
+ * ```
  * @slot - The main page content. The main content region applies
  * `contain: inline-size` so child components cannot push the
  * content well wider than its grid column. In `narrow` mode,
@@ -180,10 +203,18 @@ export interface PageWorkspaceResizeDetail {
  * display behind page content. Defaults to `none`.
  * @cssprop --esp-page-background-image-opacity - The opacity of the
  * background image layer. Defaults to `1`.
+ * @cssprop --esp-page-background-image-size - The size of the page background image: `auto`, `cover`,
+ * `contain`, or one or two lengths. A theme sets it per scheme with `pageBackgroundImageSize`. Defaults to `auto`.
+ * @cssprop --esp-page-background-image-blend-mode - How the page background image blends with the page color.
+ * Theme-driven: a theme sets it per scheme with `pageBackgroundImageBlendMode`, and the theme also turns on the
+ * page-color backing the image blends with. A raw `multiply` declaration without the theme field leaves that
+ * backing transparent, so nothing blends with the page color. Blend one tileable grayscale texture over any
+ * paper color. A blend darkens or lightens the paper, so for a fixed paper tone prepare a tinted transparent
+ * image instead. Defaults to `normal`.
  * @cssprop --esp-page-canvas-background - The background color of the
  * canvas gutters (the outer regions revealed when the viewport exceeds
  * the cap). Defaults to `transparent`, so gutters match the page until
- * styled and narrow viewports are unaffected.
+ * styled and narrow viewports are unaffected. A theme can set it per scheme.
  * @cssprop --esp-page-canvas-background-image - A background image for the
  * canvas gutters, mirroring the page background-image knob. Defaults to
  * `none`.
@@ -209,6 +240,10 @@ export interface PageWorkspaceResizeDetail {
  * Defaults to `none` (e.g. `1px solid var(--esp-color-border)`). Combine
  * with `--esp-page-surface-shadow: none` to switch the content frame
  * from a drop shadow to a hairline, or turn both off for no frame.
+ * @cssprop --esp-page-footer-background - The paint behind the footer region. Defaults to the page background,
+ * which covers the page image and canvas where footer content does not fill the region. Set `transparent` to
+ * show the page image, canvas and decoration behind slotted footer content. A standard `esp-footer` still paints
+ * its own surface.
  * @cssprop --esp-page-main-background - The background of the main
  * content well. Defaults to `transparent` (the well shows the page
  * background). Set it to give the content well its own card color, or
@@ -258,6 +293,7 @@ export interface PageWorkspaceResizeDetail {
  *
  * @csspart canvas - The two canvas gutter regions flanking the surface.
  * @csspart surface - The surface backdrop carrying the edge shadow/border.
+ * @csspart decoration - The decoration layer that holds the `decoration` slot.
  * @csspart preview - The persistent preview complementary landmark.
  * @csspart preview-content - The sticky wrapper around preview content.
  * @csspart main-preview-resize-handle - Separator between main and preview.

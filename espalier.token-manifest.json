@@ -1098,6 +1098,22 @@
         },
         {
           "token": "--esp-color-background",
+          "component": "esp-page",
+          "part": "esp-page",
+          "state": "blend",
+          "label": "page image blend backing color",
+          "folder": "page"
+        },
+        {
+          "token": "--esp-color-background",
+          "component": "esp-page",
+          "part": "esp-page-surface",
+          "state": "site-sheet-blend",
+          "label": "site sheet image blend backing color",
+          "folder": "page"
+        },
+        {
+          "token": "--esp-color-background",
           "component": "esp-section",
           "part": "esp-section",
           "state": "default",
@@ -1398,6 +1414,14 @@
           "state": "default",
           "label": "stage border",
           "folder": "focus-picker"
+        },
+        {
+          "token": "--esp-color-border",
+          "component": "esp-footer",
+          "part": "bottom",
+          "state": "default",
+          "label": "bottom row rule",
+          "folder": "footer"
         },
         {
           "token": "--esp-color-border",
@@ -6756,6 +6780,22 @@
         },
         {
           "token": "--esp-color-text",
+          "component": "esp-header-button",
+          "part": "host",
+          "state": "default",
+          "label": "plain control ink fallback",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-text",
+          "component": "esp-header",
+          "part": "menu-toggle",
+          "state": "open",
+          "label": "plain close control ink fallback",
+          "folder": "header"
+        },
+        {
+          "token": "--esp-color-text",
           "component": "esp-help-provider",
           "part": "host",
           "state": "default",
@@ -7724,7 +7764,79 @@
       "name": "--esp-footer-border",
       "category": "component",
       "component": "esp-footer",
-      "description": "Block-start footer border. Defaults to `1px solid var(--esp-color-border)`."
+      "description": "Block-start footer border shorthand. Still honored, and wins over the width, style and color below. Defaults to `1px solid var(--esp-color-border)`."
+    },
+    {
+      "name": "--esp-footer-border-color",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Color of the footer's top border. Defaults to `var(--esp-color-border)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-border)"
+    },
+    {
+      "name": "--esp-footer-border-style",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Style of the footer's top border: `solid`, `dashed`, `dotted` or `double`. Defaults to `solid`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "solid",
+      "allowedValues": [
+        "solid",
+        "dashed",
+        "dotted",
+        "double"
+      ]
+    },
+    {
+      "name": "--esp-footer-border-width",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Width of the footer's top border, from `0` to `0.25rem`. Defaults to `1px`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "1px",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.25
+    },
+    {
+      "name": "--esp-footer-bottom-border-color",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Color of the rule above the bottom row. Defaults to `var(--esp-color-border)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-border)"
+    },
+    {
+      "name": "--esp-footer-bottom-border-style",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Style of the rule above the bottom row: `solid`, `dashed`, `dotted` or `double`. Defaults to `solid`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "solid",
+      "allowedValues": [
+        "solid",
+        "dashed",
+        "dotted",
+        "double"
+      ]
+    },
+    {
+      "name": "--esp-footer-bottom-border-width",
+      "category": "component",
+      "component": "esp-footer",
+      "description": "Width of the rule above the bottom row, from `0` to `0.25rem`. Defaults to `0`, no rule.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.25
     },
     {
       "name": "--esp-footer-bottom-font-size",
@@ -8510,6 +8622,30 @@
       "description": "The height of the header bar. Defaults to `calc(4.5 * var(--esp-size-small))`."
     },
     {
+      "name": "--esp-header-menu-button-style",
+      "category": "component",
+      "component": "esp-header",
+      "description": "Menu button look: `button` or `plain`, a bare icon. Defaults to `button`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "button",
+      "allowedValues": [
+        "button",
+        "plain"
+      ]
+    },
+    {
+      "name": "--esp-header-plain-icon-color",
+      "category": "component",
+      "component": "esp-header",
+      "description": "Icon color of a plain control, fitted to the header. Defaults to `var(--esp-color-text)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-text)",
+      "pairsWith": "--esp-color-layer-2",
+      "targetLc": 60
+    },
+    {
       "name": "--esp-header-progress-background",
       "category": "component",
       "component": "esp-header",
@@ -8547,6 +8683,19 @@
         "3"
       ],
       "paintOnly": true
+    },
+    {
+      "name": "--esp-header-theme-toggle-style",
+      "category": "component",
+      "component": "esp-header",
+      "description": "Theme toggle look: `button` or `plain`, a bare icon. Defaults to `button`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "button",
+      "allowedValues": [
+        "button",
+        "plain"
+      ]
     },
     {
       "name": "--esp-header-topbar-height",
@@ -9408,15 +9557,27 @@
       "description": "The background image to display behind page content. Defaults to `none`."
     },
     {
+      "name": "--esp-page-background-image-blend-mode",
+      "category": "root-theme",
+      "description": "How the page background image blends with the page color. Theme-driven: a theme sets it per scheme with `pageBackgroundImageBlendMode`, and the theme also turns on the page-color backing the image blends with. A raw `multiply` declaration without the theme field leaves that backing transparent, so nothing blends with the page color. Blend one tileable grayscale texture over any paper color. A blend darkens or lightens the paper, so for a fixed paper tone prepare a tinted transparent image instead. Defaults to `normal`."
+    },
+    {
       "name": "--esp-page-background-image-opacity",
       "category": "root-theme",
       "description": "The opacity of the background image layer. Defaults to `1`."
     },
     {
+      "name": "--esp-page-background-image-size",
+      "category": "root-theme",
+      "description": "The size of the page background image: `auto`, `cover`, `contain`, or one or two lengths. A theme sets it per scheme with `pageBackgroundImageSize`. Defaults to `auto`."
+    },
+    {
       "name": "--esp-page-canvas-background",
       "category": "component",
       "component": "esp-page",
-      "description": "The background color of the canvas gutters (the outer regions revealed when the viewport exceeds the cap). Defaults to `transparent`, so gutters match the page until styled and narrow viewports are unaffected."
+      "description": "The background color of the canvas gutters (the outer regions revealed when the viewport exceeds the cap). Defaults to `transparent`, so gutters match the page until styled and narrow viewports are unaffected. A theme can set it per scheme.",
+      "settable": true,
+      "syntax": "color"
     },
     {
       "name": "--esp-page-canvas-background-attachment",
@@ -9459,6 +9620,12 @@
       "category": "component",
       "component": "esp-page",
       "description": "Minimum in-grid help width. Defaults to `20rem`."
+    },
+    {
+      "name": "--esp-page-footer-background",
+      "category": "component",
+      "component": "esp-page",
+      "description": "The paint behind the footer region. Defaults to the page background, which covers the page image and canvas where footer content does not fill the region. Set `transparent` to show the page image, canvas and decoration behind slotted footer content. A standard `esp-footer` still paints its own surface."
     },
     {
       "name": "--esp-page-header-expanded-size",

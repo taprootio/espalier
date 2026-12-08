@@ -171,6 +171,17 @@ export interface ThemeFitComponentProperty {
     authored: ComponentPropertyValue | null;
     resolved: string;
     overridesRoot: boolean;
+    /**
+     * On a context surface, true when the context authors neither this row's ink nor its ground, so the
+     * row is the root's value carried in. The lint skips it; the row stays so tools still list it. Absent
+     * on the root surface and on rows the context authors (ESP0290).
+     */
+    inherited?: true;
+    /**
+     * On a fill with several fitted inks, the `property` of each ink the context does not author, when
+     * only some are inherited. The lint skips those pairs (ESP0290).
+     */
+    inheritedInks?: string[];
     requested?: string;
     adjusted?: boolean;
     apca?: ThemeFitComponentApca;
@@ -281,7 +292,7 @@ export interface ThemeFitDataPaletteLint {
     message: string;
 }
 /** Runtime validation/comparison vocabulary used by the exported field descriptors. */
-export type ThemeFitFieldKind = "anchor" | "anchor-record" | "apca" | "boolean" | "component-apca" | "component-ink" | "component-ink-array" | "component-property-array" | "component-property-name" | "component-property-value" | "contrast-ground" | "data-palette-record" | "explicit" | "fit-lint-id" | "fit-lint-token-array" | "lint-array" | "message" | "number" | "optional-token-array" | "paint-record" | "pairing" | "palette-lint-id" | "palette-lint-record" | "report-array" | "scheme" | "semantic" | "semantic-array" | "series-pair" | "simulation" | "string" | "string-array" | "target-origin" | "token-array" | "warning";
+export type ThemeFitFieldKind = "anchor" | "anchor-record" | "apca" | "boolean" | "component-apca" | "component-ink" | "component-ink-array" | "component-property-array" | "component-property-name" | "component-property-value" | "contrast-ground" | "data-palette-record" | "explicit" | "fit-lint-id" | "fit-lint-token-array" | "inherited-flag" | "inherited-inks" | "lint-array" | "message" | "number" | "optional-token-array" | "paint-record" | "pairing" | "palette-lint-id" | "palette-lint-record" | "report-array" | "scheme" | "semantic" | "semantic-array" | "series-pair" | "simulation" | "string" | "string-array" | "target-origin" | "token-array" | "warning";
 /** One runtime field descriptor used by fit-suite validation and comparison. */
 export interface ThemeFitFieldDescriptor<Field extends PropertyKey = PropertyKey> {
     readonly field: Field;

@@ -228,7 +228,13 @@ import "./esp-footer-link-group.js";
  * @cssprop --esp-footer-brand-hover-background - Hovered configured-brand background. Defaults to `--esp-footer-link-hover-bg`, so other footer links are unaffected.
  * @cssprop --esp-footer-brand-hover-transform - Hovered configured-brand transform, animated like the header brand and dropped under reduced motion. Defaults to `none`. A hook, not a settable property: Taproot drives it from its footer `brandHoverGrow` setting, like the header hook.
  * @cssprop --esp-footer-focus-outline - Focus-visible outline for footer links. Defaults to a 2px solid outline in the footer link color.
- * @cssprop --esp-footer-border - Block-start footer border. Defaults to `1px solid var(--esp-color-border)`.
+ * @cssprop --esp-footer-border - Block-start footer border shorthand. Still honored, and wins over the width, style and color below. Defaults to `1px solid var(--esp-color-border)`.
+ * @cssprop --esp-footer-border-width - Width of the footer's top border, from `0` to `0.25rem`. Defaults to `1px`.
+ * @cssprop --esp-footer-border-style - Style of the footer's top border: `solid`, `dashed`, `dotted` or `double`. Defaults to `solid`.
+ * @cssprop --esp-footer-border-color - Color of the footer's top border. Defaults to `var(--esp-color-border)`.
+ * @cssprop --esp-footer-bottom-border-width - Width of the rule above the bottom row, from `0` to `0.25rem`. Defaults to `0`, no rule.
+ * @cssprop --esp-footer-bottom-border-style - Style of the rule above the bottom row: `solid`, `dashed`, `dotted` or `double`. Defaults to `solid`.
+ * @cssprop --esp-footer-bottom-border-color - Color of the rule above the bottom row. Defaults to `var(--esp-color-border)`.
  * @cssprop --esp-footer-padding-block - Content block padding. Defaults to `var(--esp-size-padding-page)`.
  * @cssprop --esp-footer-padding-inline - Content inline padding. Defaults to `var(--esp-size-padding-page)`.
  * @cssprop --esp-footer-section-gap - Gap between media, primary, and bottom regions. Defaults to `var(--esp-size-big)`.

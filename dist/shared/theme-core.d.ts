@@ -7,6 +7,18 @@ export { isSemanticColorName, semanticToCSS, SEMANTIC_COLOR_NAMES } from "./sema
 export type { SemanticColorName } from "./semantic-color-names.js";
 export { TOKEN_PAIRINGS } from "./token-pairings.js";
 export type { ContrastTargetSources, ContrastTargets } from "./token-pairings.js";
+/**
+ * The page background image's blend modes (ESP0288). A short list: each one reads well over a tileable
+ * grayscale texture and over any paper color.
+ */
+export declare const PAGE_BACKGROUND_IMAGE_BLEND_MODES: readonly string[];
+export declare function isPageBackgroundImageBlendMode(value: unknown): value is string;
+/**
+ * True for a page background image size a theme may author (ESP0288): `auto`, `cover`, `contain`, or one or
+ * two non-negative lengths (or `auto`). Anything else is refused so a theme cannot inject other declarations.
+ * `esp-root` calls this at emit time because it does not run `validateTheme`.
+ */
+export declare function isPageBackgroundImageSize(value: unknown): value is string;
 /** A key in the lightness ramp.  Each maps to a perceptual role. */
 export type LightnessKey = "surface" | "raised1" | "raised2" | "raised3" | "raised4" | "accent" | "muted" | "text" | "border" | "ink" | "shadow";
 /** Lightness values (0–1) for every ramp position. */
@@ -614,6 +626,16 @@ export interface EspalierTheme {
     pageBackgroundImage?: string;
     /** Opacity (0–1) for the page background image. */
     pageBackgroundImageOpacity?: number;
+    /**
+     * Size of the page background image (ESP0288): `auto`, `cover`, `contain`, or one or two lengths (rem, em, %,
+     * vw, vh, px) or `auto`. Unset keeps `auto`.
+     */
+    pageBackgroundImageSize?: string;
+    /**
+     * How the page background image blends with the page color (ESP0288): `normal`, `multiply`, `screen`,
+     * `overlay` or `soft-light`. Unset keeps `normal`.
+     */
+    pageBackgroundImageBlendMode?: string;
     /** Optional CSS `background-image` for `esp-box` surfaces. */
     boxBackgroundImage?: string;
     /** Opacity (0–1) for the box background image. */

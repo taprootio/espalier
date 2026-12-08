@@ -1,4 +1,4 @@
-var p=function(i,e,s,o){var t=arguments.length,r=t<3?e:o===null?o=Object.getOwnPropertyDescriptor(e,s):o,n;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")r=Reflect.decorate(i,e,s,o);else for(var l=i.length-1;l>=0;l--)(n=i[l])&&(r=(t<3?n(r):t>3?n(e,s,r):n(e,s))||r);return t>3&&r&&Object.defineProperty(e,s,r),r};import{LitElement as u,css as m,html as h}from"lit";import{classMap as v}from"lit/directives/class-map.js";import{customElement as C,property as c}from"lit/decorators.js";import{ESP_EVENTS as d}from"../shared/events.js";let a=class extends u{constructor(){super(...arguments),this.menuOpen=!1,this.presentationOnly=!1}render(){const{menuOpen:e}=this,s=e?"Close menu":"Open menu",t=h`
+var p=function(n,e,s,o){var t=arguments.length,r=t<3?e:o===null?o=Object.getOwnPropertyDescriptor(e,s):o,i;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")r=Reflect.decorate(n,e,s,o);else for(var l=n.length-1;l>=0;l--)(i=n[l])&&(r=(t<3?i(r):t>3?i(e,s,r):i(e,s))||r);return t>3&&r&&Object.defineProperty(e,s,r),r};import{LitElement as u,css as v,html as h}from"lit";import{classMap as m}from"lit/directives/class-map.js";import{customElement as C,property as d}from"lit/decorators.js";import{ESP_EVENTS as c}from"../shared/events.js";let a=class extends u{constructor(){super(...arguments),this.menuOpen=!1,this.presentationOnly=!1}render(){const{menuOpen:e}=this,s=e?"Close menu":"Open menu",t=h`
       <svg>
         <defs>
           <filter id="animate-button">
@@ -13,7 +13,7 @@ var p=function(i,e,s,o){var t=arguments.length,r=t<3?e:o===null?o=Object.getOwnP
           </filter>
         </defs>
       </svg>
-      <div class=${v({plate:!0,active:e})}>
+      <div class=${m({plate:!0,active:e})}>
         <svg class="esp-burger" version="1.1" viewBox="0 0 100 100">
           <path
             class="line line1"
@@ -47,7 +47,7 @@ var p=function(i,e,s,o){var t=arguments.length,r=t<3?e:o===null?o=Object.getOwnP
       </div>
     `;return this.presentationOnly?h`<div class="animated-mb" aria-hidden="true">${t}</div>`:h`<button class="animated-mb" @click=${this.toggleMenu} aria-label=${s}>
       ${t}
-    </button>`}toggleMenu(){this.menuOpen=!this.menuOpen,this.menuOpen?this.dispatchEvent(new CustomEvent(d.BURGER_OPENED,{bubbles:!0,composed:!0})):this.dispatchEvent(new CustomEvent(d.BURGER_CLOSED,{bubbles:!0,composed:!0}))}};a.styles=m`
+    </button>`}toggleMenu(){this.menuOpen=!this.menuOpen,this.menuOpen?this.dispatchEvent(new CustomEvent(c.BURGER_OPENED,{bubbles:!0,composed:!0})):this.dispatchEvent(new CustomEvent(c.BURGER_CLOSED,{bubbles:!0,composed:!0}))}};a.styles=v`
     :host {
       height: var(--esp-header-height, calc(4.5 * var(--esp-size-small)));
       width: var(--esp-header-height, calc(4.5 * var(--esp-size-small)));
@@ -80,7 +80,7 @@ var p=function(i,e,s,o){var t=arguments.length,r=t<3?e:o===null?o=Object.getOwnP
 
       .line {
         fill: none;
-        stroke: var(--_esp-burger-hover-stroke, var(--esp-color-burger, var(--_esp-header-button-burger-ink, var(--esp-color-text))));
+        stroke: var(--_esp-header-button-plain-ink, var(--_esp-burger-hover-stroke, var(--esp-color-burger, var(--_esp-header-button-burger-ink, var(--esp-color-text)))));
         stroke-width: var(--esp-size-burger-stroke, 8px);
         stroke-linecap: round;
         stroke-linejoin: round;
@@ -94,7 +94,7 @@ var p=function(i,e,s,o){var t=arguments.length,r=t<3?e:o===null?o=Object.getOwnP
       }
 
       &:hover .line {
-        stroke: var(--esp-color-burger-hover, var(--esp-color-text));
+        stroke: var(--_esp-header-button-plain-ink, var(--esp-color-burger-hover, var(--esp-color-text)));
       }
 
       .x .line {
@@ -109,13 +109,13 @@ var p=function(i,e,s,o){var t=arguments.length,r=t<3?e:o===null?o=Object.getOwnP
       }
 
       .active .x .line {
-        stroke: var(--_esp-burger-opened-hover-stroke, var(--esp-color-burger-opened, var(--_esp-header-button-burger-ink, var(--esp-color-text))));
+        stroke: var(--_esp-header-button-plain-ink, var(--_esp-burger-opened-hover-stroke, var(--esp-color-burger-opened, var(--_esp-header-button-burger-ink, var(--esp-color-text)))));
         stroke-width: var(--esp-size-burger-stroke, 8px);
         transition: color cubic-bezier(0.075, 0.82, 0.165, 1) 500ms;
       }
 
       &:hover .active .x .line {
-        stroke: var(--esp-color-burger-opened-hover, var(--esp-color-text));
+        stroke: var(--_esp-header-button-plain-ink, var(--esp-color-burger-opened-hover, var(--esp-color-text)));
       }
 
       svg {
@@ -204,4 +204,4 @@ var p=function(i,e,s,o){var t=arguments.length,r=t<3?e:o===null?o=Object.getOwnP
         transition: transform 400ms 50ms;
       }
     }
-  `,p([c({attribute:"menu-open",type:Boolean})],a.prototype,"menuOpen",void 0),p([c({attribute:"presentation-only",type:Boolean})],a.prototype,"presentationOnly",void 0),a=p([C("esp-burger")],a);export{a as EspalierBurger};
+  `,p([d({attribute:"menu-open",type:Boolean})],a.prototype,"menuOpen",void 0),p([d({attribute:"presentation-only",type:Boolean})],a.prototype,"presentationOnly",void 0),a=p([C("esp-burger")],a);export{a as EspalierBurger};

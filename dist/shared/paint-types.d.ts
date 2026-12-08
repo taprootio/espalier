@@ -48,6 +48,11 @@ export interface PaintFitPair {
     kind: PaintKind;
     ratio: number;
     required: 3 | 4.5;
+    /**
+     * The ground the pair was measured on, as `color(srgb r g b / alpha)` with unrounded 0 to 1
+     * channels, so parsing it reproduces the measured ratio. Absent on a report written before ESP0290.
+     */
+    groundColor?: string;
 }
 export interface PaintFitSurfaceReport {
     role: string;
@@ -108,4 +113,11 @@ export interface PaintRegistration {
     entriesByRole: PaintEntriesByRole;
     targets: PaintTargetsByRole;
     derivations?: PaintDerivations;
+    /** One plain sentence per derivation this registration owns, keyed by derivation id (ESP0290). */
+    descriptions?: Readonly<Record<string, string>>;
+    /**
+     * Feature flags this registration adds from a surface's compiled theme values, so a theme's own setting
+     * selects entries without the caller naming it (ESP0289: a plain header control measures another pair).
+     */
+    deriveFlags?: (environment: PaintColorEnvironment) => readonly string[];
 }

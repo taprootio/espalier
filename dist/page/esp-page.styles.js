@@ -1,4 +1,4 @@
-import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"../shared/esp-element-base.js";import{COMPACT_VIEWPORT_MEDIA_QUERY as t}from"../shared/responsive.js";const n=a`
+import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as i}from"../shared/esp-element-base.js";import{COMPACT_VIEWPORT_MEDIA_QUERY as t}from"../shared/responsive.js";import{PLAIN_CONTROL_MIN_SIZE as s}from"../shared/plain-control-size.js";const d=a`
   @media not ${e(t)} {
     :host([kind="site"][contained][data-sheet-active]) {
       --_esp-page-sheet-radius: var(--esp-page-sheet-radius, 0px);
@@ -33,6 +33,11 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"..
     }
 
     
+    :host([kind="site"][contained][data-sheet-active]) .esp-page > .esp-page-decoration {
+      margin-bottom: calc(-1 * var(--_esp-page-sheet-inset));
+    }
+
+    
     :host([kind="site"][contained][data-sheet-active]) .esp-page.fixed-header > .esp-page-canvas--left {
       margin-block: calc(var(--_esp-page-fixed-header-offset) - var(--_esp-page-sheet-inset)) calc(-1 * var(--_esp-page-sheet-inset));
     }
@@ -59,6 +64,10 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"..
       border-radius: inherit;
       opacity: var(--esp-page-background-image-opacity, 1);
       background-image: var(--esp-page-background-image, none);
+      background-size: var(--esp-page-background-image-size, auto);
+      
+      background-blend-mode: var(--esp-page-background-image-blend-mode, normal);
+      background-color: var(--_esp-page-background-blend-on) var(--esp-page-main-background, var(--esp-page-background, var(--esp-color-background)));
     }
 
     :host([kind="site"][contained][data-sheet-active]) .esp-page > div.esp-page-main {
@@ -109,7 +118,7 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"..
       box-shadow: none;
     }
   }
-`,p=[...s.styles,a`
+`,l=[...i.styles,a`
     :host {
       --_esp-surface-layer: initial;
       --_esp-page-resolved-max-width: var(--esp-page-main-max-width, 1536px);
@@ -142,9 +151,16 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"..
         var(--_esp-page-surface-edge-shadow)
       );
       --_esp-page-surface-border: var(--esp-page-surface-border, none);
+      
+      --_esp-page-plain-reserve: max(
+        var(--_esp-page-plain-reserve-theme-toggle, 0px),
+        var(--_esp-page-plain-reserve-menu-button, 0px)
+      );
+      --_esp-page-plain-reserve-theme-toggle: var(--_esp-header-theme-toggle-plain-on) ${e(s)};
+      --_esp-page-plain-reserve-menu-button: var(--_esp-header-menu-button-plain-on) ${e(s)};
       --_esp-page-fixed-header-offset: var(
         --esp-page-fixed-header-offset,
-        var(--esp-header-height, calc(4.5 * var(--esp-size-small)))
+        max(var(--_esp-page-header-plain-reserve, var(--_esp-page-plain-reserve)), var(--esp-header-height, calc(4.5 * var(--esp-size-small))))
       );
 
       display: block;
@@ -476,6 +492,10 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"..
         bottom: 0;
         opacity: var(--esp-page-background-image-opacity, 1);
         background-image: var(--esp-page-background-image, none);
+        background-size: var(--esp-page-background-image-size, auto);
+        
+        background-blend-mode: var(--esp-page-background-image-blend-mode, normal);
+        background-color: var(--_esp-page-background-blend-on) var(--esp-page-background, var(--esp-color-background));
         z-index: 1;
       }
 
@@ -730,6 +750,22 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"..
       }
 
       
+      > .esp-page-decoration {
+        grid-column: full;
+        grid-row: content-start / footer-end;
+        z-index: 3;
+        position: relative;
+        pointer-events: none;
+        overflow: clip;
+        contain: size layout;
+      }
+
+      
+      slot[name="decoration"]::slotted(*) {
+        pointer-events: none;
+      }
+
+      
       .sticky-wrapper {
         will-change: top;
         display: block;
@@ -742,7 +778,8 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"..
         grid-column: full;
         grid-row: footer;
         z-index: 10;
-        background: var(--esp-page-background, var(--esp-color-background));
+        
+        background: var(--esp-page-footer-background, var(--esp-page-background, var(--esp-color-background)));
         
         contain: inline-size;
       }
@@ -779,6 +816,7 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"..
         > aside.esp-page-right,
         > div.esp-page-flyout,
         > .esp-page-surface,
+        > .esp-page-decoration,
         > .esp-page-canvas {
           margin-top: var(--_esp-page-fixed-header-offset);
         }
@@ -838,6 +876,7 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"..
     :host([data-header-geometry-pending]) .esp-page > aside.esp-page-right,
     :host([data-header-geometry-pending]) .esp-page > div.esp-page-flyout,
     :host([data-header-geometry-pending]) .esp-page > .esp-page-surface,
+    :host([data-header-geometry-pending]) .esp-page > .esp-page-decoration,
     :host([data-header-geometry-pending]) .esp-page > .esp-page-canvas { margin-top: 0; }
 
     .esp-page:has(esp-dialog[is-open="true"]) {
@@ -871,9 +910,16 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"..
       }
     }
 
+    
+    @media (forced-colors: active) {
+      .esp-page > .esp-page-decoration {
+        display: none;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .esp-page {
         transition: none;
       }
     }
-  `];export{n as pageSheetStyles,p as pageStyles};
+  `];export{d as pageSheetStyles,l as pageStyles};

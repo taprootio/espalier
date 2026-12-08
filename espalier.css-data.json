@@ -839,7 +839,31 @@
     },
     {
       "name": "--esp-footer-border",
-      "description": "Block-start footer border. Defaults to `1px solid var(--esp-color-border)`."
+      "description": "Block-start footer border shorthand. Still honored, and wins over the width, style and color below. Defaults to `1px solid var(--esp-color-border)`."
+    },
+    {
+      "name": "--esp-footer-border-color",
+      "description": "Color of the footer's top border. Defaults to `var(--esp-color-border)`."
+    },
+    {
+      "name": "--esp-footer-border-style",
+      "description": "Style of the footer's top border: `solid`, `dashed`, `dotted` or `double`. Defaults to `solid`."
+    },
+    {
+      "name": "--esp-footer-border-width",
+      "description": "Width of the footer's top border, from `0` to `0.25rem`. Defaults to `1px`."
+    },
+    {
+      "name": "--esp-footer-bottom-border-color",
+      "description": "Color of the rule above the bottom row. Defaults to `var(--esp-color-border)`."
+    },
+    {
+      "name": "--esp-footer-bottom-border-style",
+      "description": "Style of the rule above the bottom row: `solid`, `dashed`, `dotted` or `double`. Defaults to `solid`."
+    },
+    {
+      "name": "--esp-footer-bottom-border-width",
+      "description": "Width of the rule above the bottom row, from `0` to `0.25rem`. Defaults to `0`, no rule."
     },
     {
       "name": "--esp-footer-bottom-font-size",
@@ -1282,6 +1306,14 @@
       "description": "The height of the header bar. Defaults to `calc(4.5 * var(--esp-size-small))`."
     },
     {
+      "name": "--esp-header-menu-button-style",
+      "description": "Menu button look: `button` or `plain`, a bare icon. Defaults to `button`."
+    },
+    {
+      "name": "--esp-header-plain-icon-color",
+      "description": "Icon color of a plain control, fitted to the header. Defaults to `var(--esp-color-text)`."
+    },
+    {
       "name": "--esp-header-progress-background",
       "description": "Background color of the optional scroll progress bar. Defaults to `var(--esp-color-link)`."
     },
@@ -1300,6 +1332,10 @@
     {
       "name": "--esp-header-shadow",
       "description": "The box shadow of the header. Set `none`, `1`, `2` or `3` in `componentProperties` for a theme elevation step, or any raw CSS box shadow. Defaults to `0 0 2px var(--esp-color-shadow)`. A `contained` `esp-page` sets it to `none` on its slotted header, where the page surface's own shadow frames the bar, so a theme value inherited from the root or an enclosing context does not reach that header. A context set on the header itself declares its own value on the header, which wins over the page."
+    },
+    {
+      "name": "--esp-header-theme-toggle-style",
+      "description": "Theme toggle look: `button` or `plain`, a bare icon. Defaults to `button`."
     },
     {
       "name": "--esp-header-topbar-height",
@@ -1806,12 +1842,20 @@
       "description": "The background image to display behind page content. Defaults to `none`."
     },
     {
+      "name": "--esp-page-background-image-blend-mode",
+      "description": "How the page background image blends with the page color. Theme-driven: a theme sets it per scheme with `pageBackgroundImageBlendMode`, and the theme also turns on the page-color backing the image blends with. A raw `multiply` declaration without the theme field leaves that backing transparent, so nothing blends with the page color. Blend one tileable grayscale texture over any paper color. A blend darkens or lightens the paper, so for a fixed paper tone prepare a tinted transparent image instead. Defaults to `normal`."
+    },
+    {
       "name": "--esp-page-background-image-opacity",
       "description": "The opacity of the background image layer. Defaults to `1`."
     },
     {
+      "name": "--esp-page-background-image-size",
+      "description": "The size of the page background image: `auto`, `cover`, `contain`, or one or two lengths. A theme sets it per scheme with `pageBackgroundImageSize`. Defaults to `auto`."
+    },
+    {
       "name": "--esp-page-canvas-background",
-      "description": "The background color of the canvas gutters (the outer regions revealed when the viewport exceeds the cap). Defaults to `transparent`, so gutters match the page until styled and narrow viewports are unaffected."
+      "description": "The background color of the canvas gutters (the outer regions revealed when the viewport exceeds the cap). Defaults to `transparent`, so gutters match the page until styled and narrow viewports are unaffected. A theme can set it per scheme."
     },
     {
       "name": "--esp-page-canvas-background-attachment",
@@ -1840,6 +1884,10 @@
     {
       "name": "--esp-page-flyout-min-width",
       "description": "Minimum in-grid help width. Defaults to `20rem`."
+    },
+    {
+      "name": "--esp-page-footer-background",
+      "description": "The paint behind the footer region. Defaults to the page background, which covers the page image and canvas where footer content does not fill the region. Set `transparent` to show the page image, canvas and decoration behind slotted footer content. A standard `esp-footer` still paints its own surface."
     },
     {
       "name": "--esp-page-header-expanded-size",
