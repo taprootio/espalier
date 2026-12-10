@@ -69,6 +69,10 @@ import { EspalierElementBase } from "../shared/esp-element-base.js";
  * @csspart section - The full-bleed band.
  * @csspart well - The centered content well.
  * @cssprop --esp-section-background - The band's background. Defaults to the local `--esp-color-background`, which inside a `context` zone is the zone's canvas.
+ * @cssprop --esp-section-band-background - A transparent or semantic surface for an opted-in band. A host stylesheet can read it to choose the section's fill. Defaults to `var(--esp-color-layer-1)`.
+ * @cssprop --esp-section-band-border-width - A top divider width for an opted-in band, from `0` to `0.25rem`. A width of zero hides the divider. Defaults to `1px`.
+ * @cssprop --esp-section-band-border-style - A top divider style for an opted-in band: `solid`, `dashed`, `dotted`, `double` or `none`. Defaults to `dotted`.
+ * @cssprop --esp-section-band-border-color - A top divider color for an opted-in band. Defaults to `var(--esp-color-border)`.
  * @cssprop --esp-section-max-width - The content well's cap. Defaults to `var(--esp-page-well-max-width, 72rem)`; `none` lets content span the band.
  * @cssprop --esp-section-padding-block - Vertical rhythm above and below the well. Defaults to `var(--esp-size-section)`.
  * @cssprop --esp-section-padding-inline - Horizontal breathing room inside the band at narrow viewports. Defaults to `var(--esp-size-medium)`.

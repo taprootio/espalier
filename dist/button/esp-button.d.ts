@@ -80,6 +80,8 @@ export type ButtonIconPosition = "left" | "right";
  * @csspart label - The text label, excluding icons and new-tab cues.
  * @cssprop --esp-button-padding - The padding inside the button label and icon areas.
  * @cssprop --esp-button-incognito-padding - The padding for the incognito button style.
+ * @cssprop --esp-button-font-family - The button label's theme font family, `body` (default) or `heading`. Set through a theme's `componentProperties`.
+ * @cssprop --esp-button-font-size - The size of the button label and icon, from `0.75rem` to `2rem`. Defaults to the field font size.
  * @cssprop --esp-button-shape - Button shape: `pill`, `theme` or `square`. Sets `--esp-button-border-radius`.
  * @cssprop --esp-button-border-radius - Corner radius of the button, from `--esp-button-shape`. Defaults to `var(--esp-size-border-radius)`.
  * @cssprop --esp-button-border-width - The button's border width, from `0` to `0.5rem`. Defaults to `--esp-field-border-width`, then `1px`.

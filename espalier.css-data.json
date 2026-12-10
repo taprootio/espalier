@@ -70,6 +70,10 @@
       "description": "Text color of a neutral badge. Defaults to `var(--esp-color-text)`. The theme fits it against the neutral badge background at APCA Lc 75 when either property is set in the theme."
     },
     {
+      "name": "--esp-badge-font-family",
+      "description": "Badge font choice in theme componentProperties. Accepts `body` or `heading`. Defaults to body."
+    },
+    {
       "name": "--esp-badge-link-background",
       "description": "Resting fill of a linked badge. Defaults to `var(--esp-color-background)`."
     },
@@ -112,6 +116,10 @@
     {
       "name": "--esp-badge-shape",
       "description": "Shape of the badge shell in a theme's `componentProperties`: `pill` (`999px`), `theme` (the theme's border radius, `--esp-size-border-radius`) or `square` (`0`). It sets `--esp-badge-border-radius`. Defaults to `pill`."
+    },
+    {
+      "name": "--esp-badge-size",
+      "description": "Badge size in theme componentProperties. Accepts `small` or `medium`. The theme can enlarge a default-size badge. A badge with `size=\"medium\"` always uses medium sizing."
     },
     {
       "name": "--esp-blockquote-bar-color",
@@ -186,8 +194,28 @@
       "description": "The text color of the breadcrumb link. Defaults to `var(--esp-color-link)`, so a trail reads as navigation in the same ink as the links in the surrounding content."
     },
     {
+      "name": "--esp-breadcrumb-compact-gap",
+      "description": "Space between crumbs and their separators at 50em and narrower. Unset keeps the normal gap."
+    },
+    {
+      "name": "--esp-breadcrumb-compact-padding-block",
+      "description": "Block padding at 50em and narrower. Inherits normal padding when unset, or `0` with compact `unframed`."
+    },
+    {
+      "name": "--esp-breadcrumb-compact-padding-inline",
+      "description": "Inline padding at 50em and narrower. Inherits normal padding when unset, or `0` with compact `unframed`."
+    },
+    {
+      "name": "--esp-breadcrumb-compact-shape",
+      "description": "Use `pill`, `theme`, `square` or `unframed` at 50em and narrower. Set it in theme component properties. `unframed` removes the resting fill and border. Unset keeps the normal shape."
+    },
+    {
       "name": "--esp-breadcrumb-current-color",
       "description": "The text color of the current-page crumb, which is not a link. Defaults to `var(--esp-breadcrumb-color, var(--esp-color-headings))`, keeping the current page distinct from the links beside it."
+    },
+    {
+      "name": "--esp-breadcrumb-gap",
+      "description": "Space between crumbs and between each crumb label and its separator. Defaults to `var(--esp-size-tiny-to-small)`."
     },
     {
       "name": "--esp-breadcrumb-hover-background",
@@ -196,6 +224,14 @@
     {
       "name": "--esp-breadcrumb-hover-color",
       "description": "The text color on hover. Defaults to `var(--esp-color-link-hover)`."
+    },
+    {
+      "name": "--esp-breadcrumb-padding-block",
+      "description": "Block padding for linked and current-page crumbs. Defaults to `0`."
+    },
+    {
+      "name": "--esp-breadcrumb-padding-inline",
+      "description": "Inline padding for linked and current-page crumbs. Defaults to `var(--esp-size-tiny)` for framed crumbs and `0` for unframed crumbs."
     },
     {
       "name": "--esp-breadcrumb-separator-color",
@@ -236,6 +272,14 @@
     {
       "name": "--esp-button-focus-width",
       "description": "Width of the focus outline, from `0.0625rem` to `0.25rem`. Defaults to `0.125rem`. Applies only when `--esp-button-focus-color` is set."
+    },
+    {
+      "name": "--esp-button-font-family",
+      "description": "The button label's theme font family, `body` (default) or `heading`. Set through a theme's `componentProperties`."
+    },
+    {
+      "name": "--esp-button-font-size",
+      "description": "The size of the button label and icon, from `0.75rem` to `2rem`. Defaults to the field font size."
     },
     {
       "name": "--esp-button-group-divider",
@@ -1582,8 +1626,32 @@
       "description": "The text color of the info box. Raw CSS; it wins over `--esp-info-color`."
     },
     {
+      "name": "--esp-info-heading-size",
+      "description": "Theme font size for a message heading whose host stylesheet uses this property, from `0.75rem` to `4rem`. Defaults to the large type step."
+    },
+    {
       "name": "--esp-info-icon-color",
       "description": "Icon color on the strip, fitted to the border color. Unset keeps the intent's."
+    },
+    {
+      "name": "--esp-info-icon-display",
+      "description": "Icon strip display. Defaults to `grid`. Set `none` to hide the strip and give its space to the message."
+    },
+    {
+      "name": "--esp-info-icon-position",
+      "description": "The icon strip's position, `start` or `end`. Set through a theme's `componentProperties`. Defaults to `start`."
+    },
+    {
+      "name": "--esp-info-link-decoration",
+      "description": "Resting decoration of links inside the message: `none` or `underline`. Defaults to `underline`. Set through a theme's `componentProperties` to underline on hover and keyboard focus."
+    },
+    {
+      "name": "--esp-info-link-underline-offset",
+      "description": "Distance between a message link and its underline. Defaults to the surrounding text's offset, normally `auto`."
+    },
+    {
+      "name": "--esp-info-link-underline-thickness",
+      "description": "Thickness of a message link's underline. Defaults to `auto`."
     },
     {
       "name": "--esp-l-accent",
@@ -1832,6 +1900,10 @@
     {
       "name": "--esp-ordered-list-marker-style",
       "description": "Numbering style of native light-DOM ordered lists: `decimal`, `decimal-leading-zero`, `lower-alpha`, `upper-alpha`, `lower-roman` or `upper-roman`. Defaults to `decimal`."
+    },
+    {
+      "name": "--esp-overline-letter-spacing",
+      "description": "Optional tracking override for overline text. Accepts 0 to 0.3em in theme componentProperties."
     },
     {
       "name": "--esp-page-background",
@@ -2136,6 +2208,22 @@
     {
       "name": "--esp-section-background",
       "description": "The band's background. Defaults to the local `--esp-color-background`, which inside a `context` zone is the zone's canvas."
+    },
+    {
+      "name": "--esp-section-band-background",
+      "description": "A transparent or semantic surface for an opted-in band. A host stylesheet can read it to choose the section's fill. Defaults to `var(--esp-color-layer-1)`."
+    },
+    {
+      "name": "--esp-section-band-border-color",
+      "description": "A top divider color for an opted-in band. Defaults to `var(--esp-color-border)`."
+    },
+    {
+      "name": "--esp-section-band-border-style",
+      "description": "A top divider style for an opted-in band: `solid`, `dashed`, `dotted`, `double` or `none`. Defaults to `dotted`."
+    },
+    {
+      "name": "--esp-section-band-border-width",
+      "description": "A top divider width for an opted-in band, from `0` to `0.25rem`. A width of zero hides the divider. Defaults to `1px`."
     },
     {
       "name": "--esp-section-decoration-color",

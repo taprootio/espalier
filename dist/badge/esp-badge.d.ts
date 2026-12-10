@@ -38,6 +38,11 @@ export type EspalierBadgeSize = "small" | "medium";
  * @cssprop --esp-badge-color - Text color of a neutral badge. Defaults to
  * `var(--esp-color-text)`. The theme fits it against the neutral badge
  * background at APCA Lc 75 when either property is set in the theme.
+ * @cssprop --esp-badge-font-family - Badge font choice in theme
+ * componentProperties. Accepts `body` or `heading`. Defaults to body.
+ * @cssprop --esp-badge-size - Badge size in theme componentProperties.
+ * Accepts `small` or `medium`. The theme can enlarge a default-size badge.
+ * A badge with `size="medium"` always uses medium sizing.
  * @cssprop --esp-badge-link-background - Resting fill of a linked badge.
  * Defaults to `var(--esp-color-background)`.
  * @cssprop --esp-badge-link-border-color - Resting border of a linked badge.

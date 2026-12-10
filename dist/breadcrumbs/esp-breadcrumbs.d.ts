@@ -70,6 +70,10 @@ export * from "./esp-breadcrumb.js";
  *
  * @customElement esp-breadcrumbs
  * @slot - `<esp-breadcrumb>` items to display.
+ * @csspart nav - The breadcrumb trail container.
+ * @cssprop --esp-breadcrumb-gap - Space between crumbs and between each crumb label and its separator.
+ * Defaults to `var(--esp-size-tiny-to-small)`.
+ * @cssprop --esp-breadcrumb-compact-gap - Space between crumbs and their separators at 50em and narrower. Unset keeps the normal gap.
  * @cssprop --esp-breadcrumb-separator-color - The color of the separator icons. Defaults to
  * `color-mix(in oklch, var(--esp-breadcrumb-color, var(--esp-color-link)) 70%, transparent)`.
  * Set it on `esp-breadcrumbs` to recolor a whole trail or on one `esp-breadcrumb`

@@ -152,6 +152,8 @@ export type { SchemeEvents } from "../shared/bus-events.js";
  * @cssprop --esp-type-overline-font-size - Fluid font size for overline text.
  * @cssprop --esp-type-overline-font-weight - Font weight for overline text.
  * @cssprop --esp-type-overline-letter-spacing - Letter spacing for overline text.
+ * @cssprop --esp-overline-letter-spacing - Optional tracking override for
+ * overline text. Accepts 0 to 0.3em in theme componentProperties.
  * @cssprop --esp-type-overline-text-transform - Text transform for overline text.
  * @cssprop --esp-type-overline-color - Context-local color alias for overline text.
  * @cssprop --esp-type-label-font-size - Fluid font size for label text.

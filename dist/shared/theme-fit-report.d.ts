@@ -49,7 +49,7 @@
  * ```
  */
 import { type ColorVisionSimulation, type DataPalette, type DataSeriesKey } from "./data-colors.js";
-import { type ComponentPropertyValue, type EspalierTheme, type LightnessReference, type MappingSource, type PartialTheme, type SemanticColorName } from "./theme.js";
+import { type ComponentPropertyValue, type EspalierTheme, type LightnessReference, type MappingSource, type PartialTheme, type SemanticColorName, type ThemeContext } from "./theme.js";
 import type { PaintEntriesByRole, PaintFitReport, PaintFitSurface } from "./paint-types.js";
 /** What APCA enforcement did to one token. */
 export interface ThemeFitApcaAction {
@@ -212,6 +212,8 @@ export interface ThemeFitReport {
     componentProperties: ThemeFitComponentProperty[];
     /** The page tokens APCA enforcement moved. Footer moves live in footerTokens. */
     adjustedTokens: SemanticColorName[];
+    /** The purpose declared on the selected context, when present. */
+    purpose?: ThemeContext["purpose"];
 }
 /** One `console.table` row. */
 export interface ThemeFitRow {
@@ -292,7 +294,7 @@ export interface ThemeFitDataPaletteLint {
     message: string;
 }
 /** Runtime validation/comparison vocabulary used by the exported field descriptors. */
-export type ThemeFitFieldKind = "anchor" | "anchor-record" | "apca" | "boolean" | "component-apca" | "component-ink" | "component-ink-array" | "component-property-array" | "component-property-name" | "component-property-value" | "contrast-ground" | "data-palette-record" | "explicit" | "fit-lint-id" | "fit-lint-token-array" | "inherited-flag" | "inherited-inks" | "lint-array" | "message" | "number" | "optional-token-array" | "paint-record" | "pairing" | "palette-lint-id" | "palette-lint-record" | "report-array" | "scheme" | "semantic" | "semantic-array" | "series-pair" | "simulation" | "string" | "string-array" | "target-origin" | "token-array" | "warning";
+export type ThemeFitFieldKind = "anchor" | "anchor-record" | "apca" | "boolean" | "component-apca" | "component-ink" | "component-ink-array" | "component-property-array" | "component-property-name" | "component-property-value" | "context-purpose" | "contrast-ground" | "data-palette-record" | "explicit" | "fit-lint-id" | "fit-lint-token-array" | "inherited-flag" | "inherited-inks" | "lint-array" | "message" | "number" | "optional-token-array" | "paint-record" | "pairing" | "palette-lint-id" | "palette-lint-record" | "report-array" | "scheme" | "semantic" | "semantic-array" | "series-pair" | "simulation" | "string" | "string-array" | "target-origin" | "token-array" | "warning";
 /** One runtime field descriptor used by fit-suite validation and comparison. */
 export interface ThemeFitFieldDescriptor<Field extends PropertyKey = PropertyKey> {
     readonly field: Field;

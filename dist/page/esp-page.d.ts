@@ -153,6 +153,7 @@ export interface PageWorkspaceResizeDetail {
  * </esp-page>
  * ```
  *
+ * @csspart main - The main content track. Its overflow clips by default.
  * @csspart wrapper - The page wrapper. It defaults to a grid with a
  * height of 100vh. For the demo page, the height is set to 400px by
  * styling the CSS part:

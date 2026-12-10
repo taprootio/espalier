@@ -115,6 +115,18 @@
       "targetLc": 75
     },
     {
+      "name": "--esp-badge-font-family",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Badge font choice in theme componentProperties. Accepts `body` or `heading`. Defaults to body.",
+      "settable": true,
+      "syntax": "keyword",
+      "allowedValues": [
+        "body",
+        "heading"
+      ]
+    },
+    {
       "name": "--esp-badge-link-background",
       "category": "component",
       "component": "esp-badge",
@@ -231,6 +243,18 @@
           "square": "0"
         }
       }
+    },
+    {
+      "name": "--esp-badge-size",
+      "category": "component",
+      "component": "esp-badge",
+      "description": "Badge size in theme componentProperties. Accepts `small` or `medium`. The theme can enlarge a default-size badge. A badge with `size=\"medium\"` always uses medium sizing.",
+      "settable": true,
+      "syntax": "keyword",
+      "allowedValues": [
+        "small",
+        "medium"
+      ]
     },
     {
       "name": "--esp-blockquote-bar-color",
@@ -407,6 +431,53 @@
       "targetLc": 75
     },
     {
+      "name": "--esp-breadcrumb-compact-gap",
+      "category": "component",
+      "component": "esp-breadcrumbs",
+      "description": "Space between crumbs and their separators at 50em and narrower. Unset keeps the normal gap.",
+      "settable": true,
+      "syntax": "length",
+      "unit": "rem",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "--esp-breadcrumb-compact-padding-block",
+      "category": "component",
+      "component": "esp-breadcrumb",
+      "description": "Block padding at 50em and narrower. Inherits normal padding when unset, or `0` with compact `unframed`.",
+      "settable": true,
+      "syntax": "length",
+      "unit": "rem",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "--esp-breadcrumb-compact-padding-inline",
+      "category": "component",
+      "component": "esp-breadcrumb",
+      "description": "Inline padding at 50em and narrower. Inherits normal padding when unset, or `0` with compact `unframed`.",
+      "settable": true,
+      "syntax": "length",
+      "unit": "rem",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "--esp-breadcrumb-compact-shape",
+      "category": "component",
+      "component": "esp-breadcrumb",
+      "description": "Use `pill`, `theme`, `square` or `unframed` at 50em and narrower. Set it in theme component properties. `unframed` removes the resting fill and border. Unset keeps the normal shape.",
+      "settable": true,
+      "syntax": "keyword",
+      "allowedValues": [
+        "pill",
+        "theme",
+        "square",
+        "unframed"
+      ]
+    },
+    {
       "name": "--esp-breadcrumb-current-color",
       "category": "component",
       "component": "esp-breadcrumb",
@@ -416,6 +487,18 @@
       "default": "var(--esp-breadcrumb-color, var(--esp-color-headings))",
       "pairsWith": "--esp-color-background",
       "targetLc": 60
+    },
+    {
+      "name": "--esp-breadcrumb-gap",
+      "category": "component",
+      "component": "esp-breadcrumbs",
+      "description": "Space between crumbs and between each crumb label and its separator. Defaults to `var(--esp-size-tiny-to-small)`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "var(--esp-size-tiny-to-small)",
+      "unit": "rem",
+      "min": 0,
+      "max": 2
     },
     {
       "name": "--esp-breadcrumb-hover-background",
@@ -436,6 +519,29 @@
       "default": "var(--esp-color-link-hover)",
       "pairsWith": "--esp-breadcrumb-hover-background",
       "targetLc": 75
+    },
+    {
+      "name": "--esp-breadcrumb-padding-block",
+      "category": "component",
+      "component": "esp-breadcrumb",
+      "description": "Block padding for linked and current-page crumbs. Defaults to `0`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "0",
+      "unit": "rem",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "--esp-breadcrumb-padding-inline",
+      "category": "component",
+      "component": "esp-breadcrumb",
+      "description": "Inline padding for linked and current-page crumbs. Defaults to `var(--esp-size-tiny)` for framed crumbs and `0` for unframed crumbs.",
+      "settable": true,
+      "syntax": "length",
+      "unit": "rem",
+      "min": 0,
+      "max": 2
     },
     {
       "name": "--esp-breadcrumb-separator-color",
@@ -553,6 +659,31 @@
       "min": 0.0625,
       "max": 0.25,
       "paintOnly": true
+    },
+    {
+      "name": "--esp-button-font-family",
+      "category": "component",
+      "component": "esp-button",
+      "description": "The button label's theme font family, `body` (default) or `heading`. Set through a theme's `componentProperties`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "body",
+      "allowedValues": [
+        "body",
+        "heading"
+      ]
+    },
+    {
+      "name": "--esp-button-font-size",
+      "category": "component",
+      "component": "esp-button",
+      "description": "The size of the button label and icon, from `0.75rem` to `2rem`. Defaults to the field font size.",
+      "settable": true,
+      "syntax": "length",
+      "default": "var(--esp-size-font)",
+      "unit": "rem",
+      "min": 0.75,
+      "max": 2
     },
     {
       "name": "--esp-button-group-divider",
@@ -9146,6 +9277,18 @@
       "description": "The text color of the info box. Raw CSS; it wins over `--esp-info-color`."
     },
     {
+      "name": "--esp-info-heading-size",
+      "category": "component",
+      "component": "esp-info",
+      "description": "Theme font size for a message heading whose host stylesheet uses this property, from `0.75rem` to `4rem`. Defaults to the large type step.",
+      "settable": true,
+      "syntax": "length",
+      "default": "var(--esp-type-large)",
+      "unit": "rem",
+      "min": 0.75,
+      "max": 4
+    },
+    {
       "name": "--esp-info-icon-color",
       "category": "component",
       "component": "esp-info",
@@ -9154,6 +9297,78 @@
       "syntax": "color",
       "pairsWith": "--esp-info-border-color",
       "targetLc": 60
+    },
+    {
+      "name": "--esp-info-icon-display",
+      "category": "component",
+      "component": "esp-info",
+      "description": "Icon strip display. Defaults to `grid`. Set `none` to hide the strip and give its space to the message.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "grid",
+      "allowedValues": [
+        "grid",
+        "none"
+      ]
+    },
+    {
+      "name": "--esp-info-icon-position",
+      "category": "component",
+      "component": "esp-info",
+      "description": "The icon strip's position, `start` or `end`. Set through a theme's `componentProperties`. Defaults to `start`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "start",
+      "allowedValues": [
+        "start",
+        "end"
+      ]
+    },
+    {
+      "name": "--esp-info-link-decoration",
+      "category": "component",
+      "component": "esp-info",
+      "description": "Resting decoration of links inside the message: `none` or `underline`. Defaults to `underline`. Set through a theme's `componentProperties` to underline on hover and keyboard focus.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "underline",
+      "allowedValues": [
+        "none",
+        "underline"
+      ],
+      "paintOnly": true
+    },
+    {
+      "name": "--esp-info-link-underline-offset",
+      "category": "component",
+      "component": "esp-info",
+      "description": "Distance between a message link and its underline. Defaults to the surrounding text's offset, normally `auto`.",
+      "settable": true,
+      "syntax": "length | keyword",
+      "default": "auto",
+      "unit": "em",
+      "min": 0,
+      "max": 0.5,
+      "allowedValues": [
+        "auto"
+      ],
+      "paintOnly": true
+    },
+    {
+      "name": "--esp-info-link-underline-thickness",
+      "category": "component",
+      "component": "esp-info",
+      "description": "Thickness of a message link's underline. Defaults to `auto`.",
+      "settable": true,
+      "syntax": "length | keyword",
+      "default": "auto",
+      "unit": "em",
+      "min": 0,
+      "max": 0.2,
+      "allowedValues": [
+        "auto"
+      ],
+      "paintOnly": true
     },
     {
       "name": "--esp-l-accent",
@@ -9544,6 +9759,17 @@
         "lower-roman",
         "upper-roman"
       ]
+    },
+    {
+      "name": "--esp-overline-letter-spacing",
+      "category": "component",
+      "component": "esp-root",
+      "description": "Optional tracking override for overline text. Accepts 0 to 0.3em in theme componentProperties.",
+      "settable": true,
+      "syntax": "length",
+      "unit": "em",
+      "min": 0,
+      "max": 0.3
     },
     {
       "name": "--esp-page-background",
@@ -10014,6 +10240,60 @@
       "category": "component",
       "component": "esp-section",
       "description": "The band's background. Defaults to the local `--esp-color-background`, which inside a `context` zone is the zone's canvas."
+    },
+    {
+      "name": "--esp-section-band-background",
+      "category": "component",
+      "component": "esp-section",
+      "description": "A transparent or semantic surface for an opted-in band. A host stylesheet can read it to choose the section's fill. Defaults to `var(--esp-color-layer-1)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-layer-1)",
+      "allowedValues": [
+        "transparent",
+        "--esp-color-background",
+        "--esp-color-layer-1",
+        "--esp-color-layer-2",
+        "--esp-color-layer-3",
+        "--esp-color-layer-4"
+      ]
+    },
+    {
+      "name": "--esp-section-band-border-color",
+      "category": "component",
+      "component": "esp-section",
+      "description": "A top divider color for an opted-in band. Defaults to `var(--esp-color-border)`.",
+      "settable": true,
+      "syntax": "color",
+      "default": "var(--esp-color-border)"
+    },
+    {
+      "name": "--esp-section-band-border-style",
+      "category": "component",
+      "component": "esp-section",
+      "description": "A top divider style for an opted-in band: `solid`, `dashed`, `dotted`, `double` or `none`. Defaults to `dotted`.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "dotted",
+      "allowedValues": [
+        "solid",
+        "dashed",
+        "dotted",
+        "double",
+        "none"
+      ]
+    },
+    {
+      "name": "--esp-section-band-border-width",
+      "category": "component",
+      "component": "esp-section",
+      "description": "A top divider width for an opted-in band, from `0` to `0.25rem`. A width of zero hides the divider. Defaults to `1px`.",
+      "settable": true,
+      "syntax": "length",
+      "default": "1px",
+      "unit": "rem",
+      "min": 0,
+      "max": 0.25
     },
     {
       "name": "--esp-section-decoration-color",

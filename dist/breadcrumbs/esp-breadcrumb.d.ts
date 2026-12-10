@@ -30,8 +30,8 @@ import { LitElement } from "lit";
  * those readers:
  * `:not(:defined) > [slot="link"], :not(:defined) > [slot="brand-link"] { display: none; }`.
  *
- * A fill, border color or border width frames each crumb, link and current page alike, and adds inline
- * padding. The separators stay outside the frame.
+ * A fill, border color or border width frames each crumb, link and current page alike, and adds default
+ * inline padding. The separators stay outside the frame.
  *
  * @cssprop --esp-breadcrumb-color - The text color of the breadcrumb link. Defaults to
  * `var(--esp-color-link)`, so a trail reads as navigation in the same ink as the links in
@@ -41,6 +41,12 @@ import { LitElement } from "lit";
  * @cssprop --esp-breadcrumb-border-width - Crumb border width, from `0` to `0.25rem`. With only a color set, it is `0.0625rem`.
  * @cssprop --esp-breadcrumb-shape - Crumb shape: `pill`, `theme` or `square`. Sets `--esp-breadcrumb-border-radius`.
  * @cssprop --esp-breadcrumb-border-radius - Crumb corner radius, from `--esp-breadcrumb-shape`. Defaults to `0`.
+ * @cssprop --esp-breadcrumb-padding-block - Block padding for linked and current-page crumbs. Defaults to `0`.
+ * @cssprop --esp-breadcrumb-padding-inline - Inline padding for linked and current-page crumbs. Defaults to
+ * `var(--esp-size-tiny)` for framed crumbs and `0` for unframed crumbs.
+ * @cssprop --esp-breadcrumb-compact-padding-block - Block padding at 50em and narrower. Inherits normal padding when unset, or `0` with compact `unframed`.
+ * @cssprop --esp-breadcrumb-compact-padding-inline - Inline padding at 50em and narrower. Inherits normal padding when unset, or `0` with compact `unframed`.
+ * @cssprop --esp-breadcrumb-compact-shape - Use `pill`, `theme`, `square` or `unframed` at 50em and narrower. Set it in theme component properties. `unframed` removes the resting fill and border. Unset keeps the normal shape.
  * @cssprop --esp-breadcrumb-hover-color - The text color on hover. Defaults to
  * `var(--esp-color-link-hover)`.
  * @cssprop --esp-breadcrumb-hover-background - The background behind a hovered link.

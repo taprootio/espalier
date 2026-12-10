@@ -1,3 +1,24 @@
+# 7.18.0
+
+Fit breadcrumb trails on compact screens and keep artwork context checks focused on the paint they use.
+
+- At 50em and narrower, set compact breadcrumb padding, gap and shape without changing the desktop trail. Use the compact `unframed` shape to show plain links with separators.
+- Style trail alignment through the `esp-breadcrumbs` `nav` part.
+- Artwork contexts skip automatic contrast warnings for input and action controls while keeping content checks and requested paint assessments.
+
+# 7.17.0
+
+Give breadcrumb pills more room, style info cards and action controls, and declare contexts dedicated to artwork.
+
+- Set `--esp-breadcrumb-padding-block` and `--esp-breadcrumb-padding-inline` to size the space inside each crumb. Set `--esp-breadcrumb-gap` for the space between crumbs and their separators.
+- Set `--esp-info-link-decoration` for resting links, `--esp-info-link-underline-offset` and `--esp-info-link-underline-thickness` for the line, and `--esp-info-icon-display` to `none` to hide the icon strip. Configured link decoration underlines on hover and keyboard focus.
+- Set `--esp-info-icon-position` to `start` or `end` to move the strip with the writing direction. Host stylesheets can use `--esp-info-heading-size` for the message heading.
+- Set `purpose: "artwork"` on a named theme context used only to tint decoration. The context keeps its semantic color checks and explicit paint assessments.
+- Set `--esp-button-font-family` to `body` or `heading`, and `--esp-button-font-size` to a length from `0.75rem` to `2rem` for the label and icon.
+- Set `--esp-badge-font-family` to `body` or `heading`, and `--esp-badge-size` to `small` or `medium`, in a scheme or context. An explicitly medium badge keeps that size. `--esp-overline-letter-spacing` exposes an optional letter spacing override for an application's overline label.
+- A stylesheet can use `--esp-section-band-background` for an opted-in section such as a comments band. Choose `transparent` or a semantic surface. Set `--esp-section-band-border-width`, `--esp-section-band-border-style` and `--esp-section-band-border-color` for its top divider. A width of `0` or a style of `none` removes the divider.
+- `esp-page::part(main)` exposes the main content track for styling. Its overflow clips by default.
+
 # 7.16.0
 
 Draw art behind a page, set the header's theme toggle and menu button plain, rule the footer, lay a footer link group in a row, and lint a context only for what it authors.

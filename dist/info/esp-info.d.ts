@@ -30,6 +30,12 @@ export type DestroyEspalierInfo = {
  * @cssprop --esp-info-border-color - Frame color and icon strip fill. Unset, the intent sets it.
  * @cssprop --esp-info-border-width - Frame width, from `0` to `0.25rem`. `double` shows two lines from `0.1875rem`.
  * @cssprop --esp-info-border-style - Frame style: `solid`, `dashed`, `dotted` or `double`.
+ * @cssprop --esp-info-icon-display - Icon strip display. Defaults to `grid`. Set `none` to hide the strip and give its space to the message.
+ * @cssprop --esp-info-icon-position - The icon strip's position, `start` or `end`. Set through a theme's `componentProperties`. Defaults to `start`.
+ * @cssprop --esp-info-heading-size - Theme font size for a message heading whose host stylesheet uses this property, from `0.75rem` to `4rem`. Defaults to the large type step.
+ * @cssprop --esp-info-link-decoration - Resting decoration of links inside the message: `none` or `underline`. Defaults to `underline`. Set through a theme's `componentProperties` to underline on hover and keyboard focus.
+ * @cssprop --esp-info-link-underline-offset - Distance between a message link and its underline. Defaults to the surrounding text's offset, normally `auto`.
+ * @cssprop --esp-info-link-underline-thickness - Thickness of a message link's underline. Defaults to `auto`.
  * @cssprop --esp-info-icon-color - Icon color on the strip, fitted to the border color. Unset keeps the intent's.
  * @cssprop --esp-info-color-border - The border color of the
  * info box. Raw CSS; it wins over `--esp-info-border-color`.

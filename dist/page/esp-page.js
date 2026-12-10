@@ -25,7 +25,7 @@ var P=function(T,e,t,i){var s=arguments.length,r=s<3?e:i===null?i=Object.getOwnP
             ></slot>
           </div>
         </aside>
-        <div class="esp-page-main">
+        <div part="main" class="esp-page-main">
           <slot></slot>
         </div>
         <aside

@@ -231,6 +231,8 @@ export type ThemeRoles = {
  * override a tone and pin a token locally. Each record layers by name.
  */
 export type ThemeContext = ThemeRoles & {
+    /** Declares an artwork-only context so the fit report skips speculative component contrast lints. */
+    purpose?: "artwork";
     lightness?: Partial<LightnessMap>;
     tones?: PartialThemeTones;
     semanticMappings?: Partial<SemanticMappings>;
