@@ -8705,6 +8705,19 @@
       "description": "The stroke width of the burger button lines. Defaults to `0.45rem`."
     },
     {
+      "name": "--esp-header-button-style",
+      "category": "component",
+      "component": "esp-header",
+      "description": "Look of the theme toggle, menu button and slotted header buttons. Set `button` (the default) or `plain` in a theme's `componentProperties`. Plain buttons draw bare icons and keep a target at least `2.75rem` in each dimension.",
+      "settable": true,
+      "syntax": "keyword",
+      "default": "button",
+      "allowedValues": [
+        "button",
+        "plain"
+      ]
+    },
+    {
       "name": "--esp-header-color",
       "category": "component",
       "component": "esp-header",
@@ -8751,19 +8764,6 @@
       "category": "component",
       "component": "esp-header",
       "description": "The height of the header bar. Defaults to `calc(4.5 * var(--esp-size-small))`."
-    },
-    {
-      "name": "--esp-header-menu-button-style",
-      "category": "component",
-      "component": "esp-header",
-      "description": "Menu button look: `button` or `plain`, a bare icon. Defaults to `button`.",
-      "settable": true,
-      "syntax": "keyword",
-      "default": "button",
-      "allowedValues": [
-        "button",
-        "plain"
-      ]
     },
     {
       "name": "--esp-header-plain-icon-color",
@@ -8814,19 +8814,6 @@
         "3"
       ],
       "paintOnly": true
-    },
-    {
-      "name": "--esp-header-theme-toggle-style",
-      "category": "component",
-      "component": "esp-header",
-      "description": "Theme toggle look: `button` or `plain`, a bare icon. Defaults to `button`.",
-      "settable": true,
-      "syntax": "keyword",
-      "default": "button",
-      "allowedValues": [
-        "button",
-        "plain"
-      ]
     },
     {
       "name": "--esp-header-topbar-height",

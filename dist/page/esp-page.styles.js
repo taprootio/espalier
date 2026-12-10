@@ -1,4 +1,4 @@
-import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as i}from"../shared/esp-element-base.js";import{COMPACT_VIEWPORT_MEDIA_QUERY as t}from"../shared/responsive.js";import{PLAIN_CONTROL_MIN_SIZE as s}from"../shared/plain-control-size.js";const d=a`
+import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as s}from"../shared/esp-element-base.js";import{COMPACT_VIEWPORT_MEDIA_QUERY as t}from"../shared/responsive.js";import{PLAIN_CONTROL_MIN_SIZE as i}from"../shared/plain-control-size.js";const d=a`
   @media not ${e(t)} {
     :host([kind="site"][contained][data-sheet-active]) {
       --_esp-page-sheet-radius: var(--esp-page-sheet-radius, 0px);
@@ -118,7 +118,7 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as i}from"..
       box-shadow: none;
     }
   }
-`,l=[...i.styles,a`
+`,l=[...s.styles,a`
     :host {
       --_esp-surface-layer: initial;
       --_esp-page-resolved-max-width: var(--esp-page-main-max-width, 1536px);
@@ -152,15 +152,10 @@ import{css as a,unsafeCSS as e}from"lit";import{EspalierElementBase as i}from"..
       );
       --_esp-page-surface-border: var(--esp-page-surface-border, none);
       
-      --_esp-page-plain-reserve: max(
-        var(--_esp-page-plain-reserve-theme-toggle, 0px),
-        var(--_esp-page-plain-reserve-menu-button, 0px)
-      );
-      --_esp-page-plain-reserve-theme-toggle: var(--_esp-header-theme-toggle-plain-on) ${e(s)};
-      --_esp-page-plain-reserve-menu-button: var(--_esp-header-menu-button-plain-on) ${e(s)};
+      --_esp-page-plain-reserve: var(--_esp-header-button-plain-on) ${e(i)};
       --_esp-page-fixed-header-offset: var(
         --esp-page-fixed-header-offset,
-        max(var(--_esp-page-header-plain-reserve, var(--_esp-page-plain-reserve)), var(--esp-header-height, calc(4.5 * var(--esp-size-small))))
+        max(var(--_esp-page-header-plain-reserve, var(--_esp-page-plain-reserve, 0px)), var(--esp-header-height, calc(4.5 * var(--esp-size-small))))
       );
 
       display: block;

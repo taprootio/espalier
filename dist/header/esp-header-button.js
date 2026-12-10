@@ -1,11 +1,11 @@
-var o=function(n,e,a,i){var s=arguments.length,r=s<3?e:i===null?i=Object.getOwnPropertyDescriptor(e,a):i,h;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")r=Reflect.decorate(n,e,a,i);else for(var p=n.length-1;p>=0;p--)(h=n[p])&&(r=(s<3?h(r):s>3?h(e,a,r):h(e,a))||r);return s>3&&r&&Object.defineProperty(e,a,r),r};import{LitElement as u,css as b,html as c,nothing as l,unsafeCSS as v}from"lit";import{customElement as m,eventOptions as f,property as d}from"lit/decorators.js";import{ref as _}from"lit/directives/ref.js";import{getIconHrefForHost as g}from"../shared/intent-values.js";import{SlottedIconController as w}from"../shared/slotted-icon-controller.js";import{renderSpriteIcon as x}from"../shared/svgs/render-sprite-icon.js";import{DocumentSpriteController as k}from"../shared/document-sprite.js";import{ESP_EVENTS as S}from"../shared/events.js";import{insetNavigationFocusOutline as y}from"../menu/navigation-focus-outline.js";import{PLAIN_CONTROL_MIN_SIZE as E}from"../shared/plain-control-size.js";let t=class extends u{constructor(){super(),this.iconSlot=new w(this),this.ariaLabel=null,this.ariaControls=null,this.ariaExpanded=null,this.icon="",new k(this)}handleClick(e){this.dispatchEvent(new CustomEvent(S.CLICKED,{detail:{},bubbles:!0,composed:!0}))}render(){const e=g(this.icon,this),a=this.iconSlot.hasSlottedIcon(":scope > *");return c`<button
+var o=function(n,e,a,i){var s=arguments.length,r=s<3?e:i===null?i=Object.getOwnPropertyDescriptor(e,a):i,h;if(typeof Reflect=="object"&&typeof Reflect.decorate=="function")r=Reflect.decorate(n,e,a,i);else for(var p=n.length-1;p>=0;p--)(h=n[p])&&(r=(s<3?h(r):s>3?h(e,a,r):h(e,a))||r);return s>3&&r&&Object.defineProperty(e,a,r),r};import{LitElement as u,css as b,html as c,nothing as d,unsafeCSS as v}from"lit";import{customElement as m,eventOptions as f,property as l}from"lit/decorators.js";import{ref as _}from"lit/directives/ref.js";import{getIconHrefForHost as g}from"../shared/intent-values.js";import{SlottedIconController as w}from"../shared/slotted-icon-controller.js";import{renderSpriteIcon as x}from"../shared/svgs/render-sprite-icon.js";import{DocumentSpriteController as k}from"../shared/document-sprite.js";import{ESP_EVENTS as S}from"../shared/events.js";import{insetNavigationFocusOutline as y}from"../menu/navigation-focus-outline.js";import{PLAIN_CONTROL_MIN_SIZE as E}from"../shared/plain-control-size.js";let t=class extends u{constructor(){super(),this.iconSlot=new w(this),this.ariaLabel=null,this.ariaControls=null,this.ariaExpanded=null,this.icon="",new k(this)}handleClick(e){this.dispatchEvent(new CustomEvent(S.CLICKED,{detail:{},bubbles:!0,composed:!0}))}render(){const e=g(this.icon,this),a=this.iconSlot.hasSlottedIcon(":scope > *");return c`<button
       @click=${this.handleClick}
-      aria-label=${this.ariaLabel??l}
-      aria-controls=${this.ariaControls??l}
-      aria-expanded=${this.ariaExpanded??l}
+      aria-label=${this.ariaLabel??d}
+      aria-controls=${this.ariaControls??d}
+      aria-expanded=${this.ariaExpanded??d}
     >
       <slot ${_(this.iconSlot.slotRef)} @slotchange=${this.iconSlot.handleSlotChange}></slot>
-      ${!a&&e?x(e):l}
+      ${!a&&e?x(e):d}
     </button>`}};t.styles=b`
     :host {
       position: relative;
@@ -32,6 +32,10 @@ var o=function(n,e,a,i){var s=arguments.length,r=s<3?e:i===null?i=Object.getOwnP
       --_esp-header-button-burger-ink: var(--_esp-header-button-ink-on) var(--esp-header-button-color, transparent);
       
       --_esp-header-button-plain-ink: var(--_esp-header-button-plain) var(--_esp-header-button-plain-ink-value, var(--esp-color-text));
+    }
+
+    :host([hidden]:not([hidden="until-found"])) {
+      display: none;
     }
 
     button {
@@ -93,4 +97,4 @@ var o=function(n,e,a,i){var s=arguments.length,r=s<3?e:i===null?i=Object.getOwnP
         background: var(--_esp-header-button-plain-fill, var(--_esp-header-button-background-hover, var(--esp-header-button-background-hover, var(--esp-color-layer-4))));
       }
     }
-  `,o([d({attribute:"aria-label",type:String})],t.prototype,"ariaLabel",void 0),o([d({attribute:"aria-controls",type:String})],t.prototype,"ariaControls",void 0),o([d({attribute:"aria-expanded",type:String})],t.prototype,"ariaExpanded",void 0),o([d({type:String})],t.prototype,"icon",void 0),o([f({capture:!1,passive:!0})],t.prototype,"handleClick",null),t=o([m("esp-header-button")],t);export{t as EspalierHeaderButton};
+  `,o([l({attribute:"aria-label",type:String})],t.prototype,"ariaLabel",void 0),o([l({attribute:"aria-controls",type:String})],t.prototype,"ariaControls",void 0),o([l({attribute:"aria-expanded",type:String})],t.prototype,"ariaExpanded",void 0),o([l({type:String})],t.prototype,"icon",void 0),o([f({capture:!1,passive:!0})],t.prototype,"handleClick",null),t=o([m("esp-header-button")],t);export{t as EspalierHeaderButton};

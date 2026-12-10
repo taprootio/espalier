@@ -279,8 +279,7 @@ export interface EspThemeToggleEventDetail {
  * @cssprop --esp-header-button-open-color - The color of the burger button when the menu is open. Defaults to `var(--esp-color-text)`.
  * @cssprop --esp-header-button-open-hover-color - The hover color of the burger button when the menu is open. Defaults to `var(--esp-color-headings-hover)`.
  * @cssprop --esp-header-button-stroke-width - The stroke width of the burger button lines. Defaults to `0.45rem`.
- * @cssprop --esp-header-theme-toggle-style - Theme toggle look: `button` or `plain`, a bare icon. Defaults to `button`.
- * @cssprop --esp-header-menu-button-style - Menu button look: `button` or `plain`, a bare icon. Defaults to `button`.
+ * @cssprop --esp-header-button-style - Look of the theme toggle, menu button and slotted header buttons. Set `button` (the default) or `plain` in a theme's `componentProperties`. Plain buttons draw bare icons and keep a target at least `2.75rem` in each dimension.
  * @cssprop --esp-header-plain-icon-color - Icon color of a plain control, fitted to the header. Defaults to `var(--esp-color-text)`.
  * @csspart brand - The brand region. Style it to set text properties such as `font-synthesis` on the brand.
  * @docPageTitle Header
@@ -485,9 +484,8 @@ export declare class EspalierHeader extends EspalierElementBase {
      */
     fullBleedContent: boolean;
     /**
-     * True while a plain control that the bar actually shows (the theme toggle when visible, the menu button when the
-     * navigation collapses) makes the bar grow to the 2.75rem target. `esp-page` reads it to reserve the same height
-     * for a legacy fixed header, so a hidden plain burger adds nothing (ESP0289).
+     * True when the bar reserves the minimum height for a visible plain button. A legacy fixed `esp-page` reads
+     * the bar's own reserve because the header can use a different theme context.
      */
     get plainReserveActive(): boolean;
     /**

@@ -1,3 +1,10 @@
+# 8.0.0
+
+Choose one look for the theme toggle, menu button and slotted header buttons, including search.
+
+- Set `--esp-header-button-style` to `plain` for bare icons with fitted ink, visible keyboard focus and a minimum `2.75rem` target. Short fixed headers reserve space for visible plain buttons. The default `button` keeps the framed look.
+- Replace `--esp-header-theme-toggle-style` and `--esp-header-menu-button-style` with `--esp-header-button-style` in each light and dark theme and in each context that sets a header button style. If the old settings differed, choose one style for all buttons in that header. Both old keys have been removed.
+
 # 7.18.0
 
 Fit breadcrumb trails on compact screens and keep artwork context checks focused on the paint they use.

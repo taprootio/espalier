@@ -1318,6 +1318,10 @@
       "description": "The stroke width of the burger button lines. Defaults to `0.45rem`."
     },
     {
+      "name": "--esp-header-button-style",
+      "description": "Look of the theme toggle, menu button and slotted header buttons. Set `button` (the default) or `plain` in a theme's `componentProperties`. Plain buttons draw bare icons and keep a target at least `2.75rem` in each dimension."
+    },
+    {
       "name": "--esp-header-color",
       "description": "The text/icon color inherited by header controls. Defaults to `var(--esp-color-text)`."
     },
@@ -1350,10 +1354,6 @@
       "description": "The height of the header bar. Defaults to `calc(4.5 * var(--esp-size-small))`."
     },
     {
-      "name": "--esp-header-menu-button-style",
-      "description": "Menu button look: `button` or `plain`, a bare icon. Defaults to `button`."
-    },
-    {
       "name": "--esp-header-plain-icon-color",
       "description": "Icon color of a plain control, fitted to the header. Defaults to `var(--esp-color-text)`."
     },
@@ -1376,10 +1376,6 @@
     {
       "name": "--esp-header-shadow",
       "description": "The box shadow of the header. Set `none`, `1`, `2` or `3` in `componentProperties` for a theme elevation step, or any raw CSS box shadow. Defaults to `0 0 2px var(--esp-color-shadow)`. A `contained` `esp-page` sets it to `none` on its slotted header, where the page surface's own shadow frames the bar, so a theme value inherited from the root or an enclosing context does not reach that header. A context set on the header itself declares its own value on the header, which wins over the page."
-    },
-    {
-      "name": "--esp-header-theme-toggle-style",
-      "description": "Theme toggle look: `button` or `plain`, a bare icon. Defaults to `button`."
     },
     {
       "name": "--esp-header-topbar-height",
